@@ -1,6 +1,7 @@
 // Serves the ANIN site (the /anin folder) at the root of anin.heaveventures.com.
 // All other hosts fall through to the normal static site, except that the old
-// heaveventures.com/anin/* paths redirect to the subdomain.
+// heaveventures.com/anin/* paths redirect to the subdomain, and the old
+// heaveventures.com/slush26 page redirects to the Slush event on ANIN.
 
 const ANIN_HOST = 'anin.heaveventures.com';
 const MAIN_HOSTS = ['heaveventures.com', 'www.heaveventures.com'];
@@ -40,6 +41,11 @@ export async function onRequest({ request, env, next }) {
   if (MAIN_HOSTS.includes(host) && (url.pathname === '/anin' || url.pathname.startsWith('/anin/'))) {
     const rest = (url.pathname.slice('/anin'.length) || '/').replace(/\.html$/, '').replace(/\/index$/, '/');
     return Response.redirect('https://' + ANIN_HOST + rest + url.search, 301);
+  }
+
+  // The former Slush 2026 page now lives under ANIN.
+  if (MAIN_HOSTS.includes(host) && (url.pathname === '/slush26' || url.pathname.startsWith('/slush26/'))) {
+    return Response.redirect('https://' + ANIN_HOST + '/events#slush-2026', 301);
   }
 
   return next();
