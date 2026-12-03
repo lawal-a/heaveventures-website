@@ -120,7 +120,7 @@
       e.preventDefault();
       const btn = document.getElementById('nn-submit'), label = document.getElementById('nn-label');
       label.textContent = 'Submitting...'; btn.disabled = true;
-      const data = Object.fromEntries(new FormData(e.target)); data.source = 'nnin';
+      const data = Object.fromEntries(new FormData(e.target)); data.source = 'anin';
       try {
         await fetch(SHEET_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data) });
         document.getElementById('nn-form').classList.add('hidden');
