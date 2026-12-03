@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — ANIN</title>
+  <meta name="description" content="About the African Nordic Innovation Network, a Heave Ventures programme." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        fontFamily: { serif: ['Newsreader', 'Georgia', 'serif'] },
+        colors: {
+          'nn-bg': '#FFFFFF', 'nn-green': '#008751', 'nn-ice': '#1B4F9C',
+          'nn-gold': '#F5C542', 'nn-cream': '#0B1118'
+        }
+      } }
+    }
+  </script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,300;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    html { font-size: 16px; }
+    @media (min-width:1536px){ html { font-size: 18px; } }
+    @media (min-width:1920px){ html { font-size: 21px; } }
+    @media (min-width:2400px){ html { font-size: 25px; } }
+    @media (min-width:3000px){ html { font-size: 30px; } }
+    body { font-family: 'Inter', sans-serif; }
+    .font-serif-news { font-family: 'Newsreader', serif; }
+    .fade-up { opacity:0; transform:translateY(24px); }
+    .bg-culture { background-image:url('/bg-culture.svg'); background-size:400px 400px; opacity:.055; }
+    .nn-input { background:#fff; border:1px solid rgba(11,17,24,.2); border-radius:4px; padding:13px 16px; font-size:.875rem; color:#0B1118; width:100%; outline:none; transition:border-color .2s; }
+    .nn-input::placeholder { color: rgba(11,17,24,.4); }
+    .nn-input:focus { border-color: rgba(27,79,156,.7); }
+    select.nn-input option { background:#fff; color:#0B1118; }
+  </style>
+</head>
+<body class="bg-nn-bg text-nn-cream antialiased overflow-x-hidden selection:bg-nn-green selection:text-white">
+  <div class="fixed inset-0 pointer-events-none z-0">
+    <div class="absolute -top-40 -left-40 w-[620px] h-[620px] rounded-full bg-nn-green/10 blur-[130px]"></div>
+    <div class="absolute top-[30%] -right-40 w-[560px] h-[560px] rounded-full bg-[#1B4F9C]/10 blur-[130px]"></div>
+    <div class="absolute inset-0 bg-culture"></div>
+  </div>
+  <header class="fixed top-0 inset-x-0 z-50 border-b border-nn-cream/10 bg-nn-bg/75 backdrop-blur-md">
+    <div class="w-full px-6 md:px-12 lg:px-20 2xl:px-32 h-20 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-3">
+        <span class="block w-14 h-14"><svg viewBox="0 0 140 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <g transform="rotate(-24 70 66)">
+    <rect x="68.5" y="8" width="3" height="116" rx="1.5" fill="#0B1118"/>
+    <circle cx="70" cy="7" r="3.2" fill="#0B1118"/>
+    <g>
+      <rect x="26" y="14" width="43" height="30" fill="#0B6B3A"/>
+      <circle cx="47.5" cy="29" r="11" fill="none" stroke="#F5C542" stroke-width="2.4" stroke-dasharray="2.6 1.6"/>
+      <circle cx="47.5" cy="29" r="6.5" fill="#F4F1EA"/>
+      <circle cx="47.5" cy="29" r="3" fill="#0B6B3A"/>
+    </g>
+  </g>
+  <g transform="rotate(24 70 66)">
+    <rect x="68.5" y="8" width="3" height="116" rx="1.5" fill="#0B1118"/>
+    <circle cx="70" cy="7" r="3.2" fill="#0B1118"/>
+    <g>
+      <rect x="71" y="14" width="44" height="30" fill="#14346B"/>
+      <rect x="71" y="25" width="44" height="8" fill="#9CC4F2"/>
+      <rect x="83" y="14" width="8" height="30" fill="#9CC4F2"/>
+      <rect x="71" y="28" width="44" height="2" fill="#F5C542"/>
+      <rect x="86" y="14" width="2" height="30" fill="#F5C542"/>
+    </g>
+  </g>
+</svg></span>
+        <span class="leading-none"><span class="block text-lg font-semibold tracking-[0.18em]">ANIN</span><span class="block text-[10px] uppercase tracking-[0.2em] text-nn-cream/50 mt-1">African Nordic Innovation Network</span></span>
+      </a>
+      <nav class="hidden md:flex items-center gap-9"><a href="/" class="text-sm text-nn-cream/60 hover:text-nn-cream transition-colors">Home</a><a href="/events.html" class="text-sm text-nn-cream/60 hover:text-nn-cream transition-colors">Events</a><a href="/sectors.html" class="text-sm text-nn-cream/60 hover:text-nn-cream transition-colors">Sectors</a><a href="/articles.html" class="text-sm text-nn-cream/60 hover:text-nn-cream transition-colors">Articles</a><a href="/about.html" class="text-sm text-nn-cream font-medium transition-colors">About</a></nav>
+      <div class="flex items-center gap-3">
+        <a href="/register" class="hidden md:inline-block bg-nn-green hover:bg-[#00a063] text-white text-xs font-semibold uppercase tracking-widest px-5 py-3 rounded-[4px] transition-colors">Join the Network</a>
+        <button id="menu-btn" class="md:hidden p-2" aria-label="Menu"><iconify-icon icon="solar:hamburger-menu-linear" width="24"></iconify-icon></button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden border-t border-nn-cream/10 bg-nn-bg px-6 pb-6">
+      <a href="/" class="block py-3 text-lg text-nn-cream/70">Home</a><a href="/events.html" class="block py-3 text-lg text-nn-cream/70">Events</a><a href="/sectors.html" class="block py-3 text-lg text-nn-cream/70">Sectors</a><a href="/articles.html" class="block py-3 text-lg text-nn-cream/70">Articles</a><a href="/about.html" class="block py-3 text-lg text-nn-cream font-medium">About</a>
+      <a href="/register" class="mt-3 block text-center bg-nn-green text-white text-sm font-semibold py-3.5 rounded-[4px]">Join the Network</a>
+    </div>
+  </header>
+  <main class="relative z-10 pt-20">
+
+  <section class="w-full px-6 md:px-12 lg:px-20 2xl:px-32 pt-20 pb-16">
+    <div class="flex items-center gap-3 mb-6 fade-up"><iconify-icon icon="solar:flag-linear" width="18" class="text-nn-ice"></iconify-icon><span class="text-xs uppercase tracking-widest text-nn-cream/65 font-medium">About ANIN</span></div>
+    <h1 class="text-5xl md:text-6xl font-normal tracking-tight leading-[1.1] fade-up">Two ecosystems. <br/><span class="font-serif-news italic font-light text-nn-cream/65">One bridge.</span></h1>
+    <p class="mt-8 text-lg text-nn-cream/60 max-w-2xl leading-relaxed fade-up">The African Nordic Innovation Network (ANIN) is a programme of Heave Ventures. It exists to build lasting links between African and Nordic founders, investors, corporates and institutions. Our work began with the Slush startup delegation and grows from there into events, partnerships and publications.</p>
+  </section>
+  <section class="w-full px-6 md:px-12 lg:px-20 2xl:px-32 pb-24 grid md:grid-cols-3 gap-6">
+    <div class="border border-nn-cream/10 hover:border-nn-ice/40 rounded-[4px] bg-nn-bg/60 hover:bg-nn-ice/5 transition-all duration-500 p-10 fade-up"><iconify-icon icon="solar:link-round-linear" width="24" class="text-nn-ice"></iconify-icon><h3 class="mt-6 text-lg font-medium">Connect</h3><p class="mt-3 text-sm text-nn-cream/55 leading-relaxed">Warm introductions and curated rooms, rather than cold outreach.</p></div><div class="border border-nn-cream/10 hover:border-nn-ice/40 rounded-[4px] bg-nn-bg/60 hover:bg-nn-ice/5 transition-all duration-500 p-10 fade-up"><iconify-icon icon="solar:rocket-2-linear" width="24" class="text-nn-ice"></iconify-icon><h3 class="mt-6 text-lg font-medium">Enable</h3><p class="mt-3 text-sm text-nn-cream/55 leading-relaxed">Visa, logistics and programming support so founders can focus on the meetings that matter.</p></div><div class="border border-nn-cream/10 hover:border-nn-ice/40 rounded-[4px] bg-nn-bg/60 hover:bg-nn-ice/5 transition-all duration-500 p-10 fade-up"><iconify-icon icon="solar:chart-2-linear" width="24" class="text-nn-ice"></iconify-icon><h3 class="mt-6 text-lg font-medium">Inform</h3><p class="mt-3 text-sm text-nn-cream/55 leading-relaxed">Open, practical writing that helps both regions understand each other.</p></div>
+  </section>
+  <section class="border-t border-nn-cream/10 bg-nn-green/5">
+    <div class="w-full px-6 md:px-12 lg:px-20 2xl:px-32 py-20 flex flex-col md:flex-row md:items-center justify-between gap-8">
+      <div><h2 class="text-3xl font-normal tracking-tight">Run by Heave Ventures</h2><p class="mt-3 text-nn-cream/55 max-w-xl">Heave Ventures is based in Yaba, Lagos. Reach the team at <a class="text-nn-ice hover:underline" href="mailto:theteam@heaveventures.com">theteam@heaveventures.com</a>.</p></div>
+      <a href="/register" class="bg-nn-green hover:bg-[#00a063] text-white px-8 py-4 rounded-[4px] text-sm font-semibold transition-colors text-center">Join the Network</a>
+    </div>
+  </section>
+
+  </main>
+  <footer class="relative z-10 border-t border-nn-cream/10 mt-8">
+    <div class="w-full px-6 md:px-12 lg:px-20 2xl:px-32 py-14 grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div>
+        <div class="flex items-center gap-3 mb-4"><span class="block w-12 h-12"><svg viewBox="0 0 140 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <g transform="rotate(-24 70 66)">
+    <rect x="68.5" y="8" width="3" height="116" rx="1.5" fill="#0B1118"/>
+    <circle cx="70" cy="7" r="3.2" fill="#0B1118"/>
+    <g>
+      <rect x="26" y="14" width="43" height="30" fill="#0B6B3A"/>
+      <circle cx="47.5" cy="29" r="11" fill="none" stroke="#F5C542" stroke-width="2.4" stroke-dasharray="2.6 1.6"/>
+      <circle cx="47.5" cy="29" r="6.5" fill="#F4F1EA"/>
+      <circle cx="47.5" cy="29" r="3" fill="#0B6B3A"/>
+    </g>
+  </g>
+  <g transform="rotate(24 70 66)">
+    <rect x="68.5" y="8" width="3" height="116" rx="1.5" fill="#0B1118"/>
+    <circle cx="70" cy="7" r="3.2" fill="#0B1118"/>
+    <g>
+      <rect x="71" y="14" width="44" height="30" fill="#14346B"/>
+      <rect x="71" y="25" width="44" height="8" fill="#9CC4F2"/>
+      <rect x="83" y="14" width="8" height="30" fill="#9CC4F2"/>
+      <rect x="71" y="28" width="44" height="2" fill="#F5C542"/>
+      <rect x="86" y="14" width="2" height="30" fill="#F5C542"/>
+    </g>
+  </g>
+</svg></span><span class="font-semibold tracking-[0.18em]">ANIN</span></div>
+        <p class="text-sm text-nn-cream/55 max-w-sm leading-relaxed">African Nordic Innovation Network. A programme of Heave Ventures connecting founders, investors and institutions across Africa and the Nordics.</p>
+      </div>
+      <div class="text-sm flex flex-col gap-3 text-nn-cream/60">
+        <span class="text-[11px] uppercase tracking-widest text-nn-cream/40">Explore</span>
+        <a href="/events" class="hover:text-nn-cream">Events</a><a href="/articles" class="hover:text-nn-cream">Articles</a><a href="/about" class="hover:text-nn-cream">About</a><a href="/register" class="hover:text-nn-cream">Join the network</a>
+      </div>
+      <div class="text-sm flex flex-col gap-3 text-nn-cream/60">
+        <span class="text-[11px] uppercase tracking-widest text-nn-cream/40">Contact</span>
+        <a href="mailto:theteam@heaveventures.com" class="hover:text-nn-cream">theteam@heaveventures.com</a>
+        <a href="https://heaveventures.com" class="hover:text-nn-cream">heaveventures.com</a>
+        <span>Yaba, Lagos, Nigeria</span>
+      </div>
+    </div>
+    <div class="border-t border-nn-cream/10 py-5 text-center text-xs text-nn-cream/35">&copy; 2026 Heave Ventures. All rights reserved.</div>
+  </footer>
+  <script>
+    document.getElementById('menu-btn').addEventListener('click', () => document.getElementById('mobile-menu').classList.toggle('hidden'));
+    document.addEventListener('DOMContentLoaded', () => {
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.utils.toArray('.fade-up').forEach(el => gsap.to(el, { y:0, opacity:1, duration:.75, ease:'power3.out', scrollTrigger:{ trigger:el, start:'top 92%' } }));
+    });
+  </script>
+</body>
+</html>
