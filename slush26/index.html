@@ -78,14 +78,14 @@
       <div class="flex items-center gap-3">
         <a href="#packages" class="hidden md:block text-sm text-white/60 hover:text-white transition-colors font-medium">View Packages</a>
         <!-- Full label on desktop, icon-only on mobile -->
-        <a href="#register"
-           class="bg-[#1F6B3A] hover:bg-[#256b3e] text-white text-xs font-semibold uppercase tracking-widest rounded-[4px] transition-colors
+        <a role="link" aria-disabled="true" tabindex="-1"
+           class="pointer-events-none opacity-50 cursor-not-allowed bg-[#1F6B3A] hover:bg-[#256b3e] text-white text-xs font-semibold uppercase tracking-widest rounded-[4px] transition-colors
                   hidden md:flex items-center gap-2 px-5 py-2.5">
-          Register Interest
+          Registration Closed
         </a>
-        <a href="#register"
-           class="md:hidden bg-[#1F6B3A] hover:bg-[#256b3e] text-white text-xs font-semibold px-3.5 py-2.5 rounded-[4px] transition-colors flex items-center gap-1.5">
-          Apply
+        <a role="link" aria-disabled="true" tabindex="-1"
+           class="pointer-events-none opacity-50 cursor-not-allowed md:hidden bg-[#1F6B3A] hover:bg-[#256b3e] text-white text-xs font-semibold px-3.5 py-2.5 rounded-[4px] transition-colors flex items-center gap-1.5">
+          Registration Closed
           <iconify-icon icon="solar:arrow-right-linear" width="13"></iconify-icon>
         </a>
       </div>
@@ -131,9 +131,9 @@
     </p>
 
     <div class="flex flex-wrap gap-4 fade-up">
-      <a href="#register"
-         class="bg-[#6ee07e] hover:bg-white text-[#11151D] px-9 py-4 rounded-[4px] text-sm font-bold transition-colors flex items-center gap-2.5">
-        Register Your Interest
+      <a role="link" aria-disabled="true" tabindex="-1"
+         class="pointer-events-none opacity-50 cursor-not-allowed bg-[#6ee07e] hover:bg-white text-[#11151D] px-9 py-4 rounded-[4px] text-sm font-bold transition-colors flex items-center gap-2.5">
+        Registration Closed
         <iconify-icon icon="solar:arrow-right-linear" width="17"></iconify-icon>
       </a>
       <a href="#packages"
@@ -321,8 +321,8 @@
           </li>
         </ul>
 
-        <a href="#register" class="block text-center border border-white/25 hover:border-[#6ee07e] hover:bg-[#1F6B3A]/20 text-white text-sm font-semibold py-3.5 rounded-[4px] transition-all">
-          Apply for Tier 1
+        <a role="link" aria-disabled="true" tabindex="-1" class="pointer-events-none opacity-50 cursor-not-allowed block text-center border border-white/25 hover:border-[#6ee07e] hover:bg-[#1F6B3A]/20 text-white text-sm font-semibold py-3.5 rounded-[4px] transition-all">
+          Registration Closed
         </a>
       </div>
 
@@ -364,8 +364,8 @@
           </li>
         </ul>
 
-        <a href="#register" class="block text-center border border-white/25 hover:border-[#6ee07e] hover:bg-[#1F6B3A]/20 text-white text-sm font-semibold py-3.5 rounded-[4px] transition-all">
-          Apply for Tier 2
+        <a role="link" aria-disabled="true" tabindex="-1" class="pointer-events-none opacity-50 cursor-not-allowed block text-center border border-white/25 hover:border-[#6ee07e] hover:bg-[#1F6B3A]/20 text-white text-sm font-semibold py-3.5 rounded-[4px] transition-all">
+          Registration Closed
         </a>
       </div>
 
@@ -410,8 +410,8 @@
           </li>
         </ul>
 
-        <a href="#register" class="block text-center border border-white/25 hover:border-[#6ee07e] hover:bg-[#1F6B3A]/20 text-white text-sm font-semibold py-3.5 rounded-[4px] transition-all">
-          Apply for Tier 3
+        <a role="link" aria-disabled="true" tabindex="-1" class="pointer-events-none opacity-50 cursor-not-allowed block text-center border border-white/25 hover:border-[#6ee07e] hover:bg-[#1F6B3A]/20 text-white text-sm font-semibold py-3.5 rounded-[4px] transition-all">
+          Registration Closed
         </a>
       </div>
 
@@ -543,7 +543,7 @@
       <div class="bg-white/5 border border-white/12 rounded-[8px] p-8 md:p-10 fade-up">
         <h3 class="text-lg font-bold text-white mb-6">Register Your Interest</h3>
 
-        <form id="slush-form" class="flex flex-col gap-4">
+        <form id="slush-form" class="flex flex-col gap-4"><fieldset disabled class="contents">
           <div class="grid grid-cols-2 gap-4">
             <div class="flex flex-col gap-1.5">
               <label class="text-[11px] uppercase tracking-widest text-white/45 font-semibold">First Name <span class="text-[#6ee07e]">*</span></label>
@@ -593,16 +593,16 @@
             <textarea name="goals" rows="3" placeholder="Fundraising, partnerships, market expansion..." class="hv-input resize-none"></textarea>
           </div>
 
-          <button type="submit" id="slush-submit"
-            class="bg-[#6ee07e] hover:bg-white text-[#11151D] py-4 rounded-[4px] text-sm font-bold transition-colors flex items-center justify-center gap-2 mt-2">
-            <span id="slush-btn-label">Submit My Interest</span>
+          <button type="submit" id="slush-submit" disabled aria-disabled="true"
+            class="opacity-50 cursor-not-allowed pointer-events-none bg-[#6ee07e] hover:bg-white text-[#11151D] py-4 rounded-[4px] text-sm font-bold transition-colors flex items-center justify-center gap-2 mt-2">
+            <span id="slush-btn-label">Registration Closed</span>
             <iconify-icon icon="solar:arrow-right-linear" width="16"></iconify-icon>
           </button>
 
           <p class="text-[11px] text-white/30 text-center leading-relaxed">
             By submitting, you agree to be contacted by the Heave Ventures delegation team. No spam. Ever.
           </p>
-        </form>
+        </fieldset></form>
 
         <div id="slush-success" class="hidden flex-col items-center text-center py-12 gap-4">
           <iconify-icon icon="solar:check-circle-linear" width="48" class="text-[#6ee07e]"></iconify-icon>
@@ -653,6 +653,7 @@
 
     document.getElementById('slush-form').addEventListener('submit', async function(e) {
       e.preventDefault();
+      return; // Registration closed
       const btn   = document.getElementById('slush-submit');
       const label = document.getElementById('slush-btn-label');
       label.textContent = 'Submitting...';
