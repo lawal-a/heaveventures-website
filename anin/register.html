@@ -102,10 +102,10 @@
         <div class="flex flex-col gap-1.5"><label class="text-[11px] uppercase tracking-widest text-nn-cream/45 font-semibold">I am a <span class="text-nn-ice">*</span></label>
           <select name="role" required class="nn-input"><option value="">Select</option><option>Founder</option><option>Investor</option><option>Corporate / Enterprise</option><option>Government / Institution</option><option>Ecosystem partner</option><option>Other</option></select></div>
         <div class="flex flex-col gap-1.5"><label class="text-[11px] uppercase tracking-widest text-nn-cream/45 font-semibold">Interested in</label>
-          <select name="interest" class="nn-input"><option value="">Anything</option><option>Startup delegations</option><option>Events &amp; summits</option><option>Investment &amp; partnerships</option><option>Articles &amp; insights</option></select></div>
+          <select name="interest" class="nn-input"><option value="">Anything</option><option>Startup delegations</option><option>Events &amp; summits</option><option>Energy sector</option><option>Food &amp; agriculture</option><option>Investment &amp; partnerships</option><option>Articles &amp; insights</option></select></div>
         <div class="flex flex-col gap-1.5"><label class="text-[11px] uppercase tracking-widest text-nn-cream/45 font-semibold">Anything else?</label><textarea name="notes" rows="3" class="nn-input resize-none"></textarea></div>
         <button type="submit" id="nn-submit" class="bg-nn-green hover:bg-[#00a063] text-white py-4 rounded-[4px] text-sm font-semibold transition-colors flex items-center justify-center gap-2 mt-2"><span id="nn-label">Join the Network</span><iconify-icon icon="solar:arrow-right-linear" width="16"></iconify-icon></button>
-        <p class="text-[11px] text-nn-cream/35 text-center">By submitting you agree to be contacted by the Heave Ventures team. No spam.</p>
+        <p class="text-[11px] text-nn-cream/35 text-center">By submitting you agree to be contacted by the ANIN team. No spam.</p>
       </form>
       <div id="nn-success" class="hidden flex-col items-center text-center py-12 gap-4">
         <iconify-icon icon="solar:check-circle-linear" width="48" class="text-nn-ice"></iconify-icon>
@@ -115,14 +115,18 @@
     </div>
   </section>
   <script>
-    const SHEET_URL = 'https://script.google.com/macros/s/AKfycbwepStERwyStiupen23LNsg-9bYWUqVwsRICZ5d38cNCipR7ryuqeJEMbVoWT50U8OG/exec';
+    // Paste the Apps Script web app URL (apps-script/anin-register.gs) here once deployed.
+    // Until then the form uses the previous endpoint.
+    const ANIN_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz-0l8pZKoo8TRUJzMoPGV8pN3R3DePoEs5Rn26wUu1BdaACYLDeQ8MCGs_JJYihkv-8A/exec';
+    const SHEET_URL = ANIN_SCRIPT_URL || 'https://script.google.com/macros/s/AKfycbwepStERwyStiupen23LNsg-9bYWUqVwsRICZ5d38cNCipR7ryuqeJEMbVoWT50U8OG/exec';
     document.getElementById('nn-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = document.getElementById('nn-submit'), label = document.getElementById('nn-label');
       label.textContent = 'Submitting...'; btn.disabled = true;
       const data = Object.fromEntries(new FormData(e.target)); data.source = 'anin';
       try {
-        await fetch(SHEET_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data) });
+        // text/plain keeps this a "simple" request so Apps Script accepts it without a CORS preflight.
+        await fetch(SHEET_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(data) });
         document.getElementById('nn-form').classList.add('hidden');
         document.getElementById('nn-success').classList.replace('hidden','flex');
       } catch (err) {
@@ -159,11 +163,11 @@
     </g>
   </g>
 </svg></span><span class="font-semibold tracking-[0.18em]">ANIN</span></div>
-        <p class="text-sm text-nn-cream/55 max-w-sm leading-relaxed">African Nordic Innovation Network. A programme of Heave Ventures connecting founders, investors and institutions across Africa and the Nordics.</p>
+        <p class="text-sm text-nn-cream/55 max-w-sm leading-relaxed">African Nordic Innovation Network. An alliance supported by the Embassy of Nigeria in Sweden and Heave Ventures, connecting founders, investors, government and institutions across Africa and the Nordics.</p>
       </div>
       <div class="text-sm flex flex-col gap-3 text-nn-cream/60">
         <span class="text-[11px] uppercase tracking-widest text-nn-cream/40">Explore</span>
-        <a href="/events" class="hover:text-nn-cream">Events</a><a href="/articles" class="hover:text-nn-cream">Articles</a><a href="/about" class="hover:text-nn-cream">About</a><a href="/register" class="hover:text-nn-cream">Join the network</a>
+        <a href="/events" class="hover:text-nn-cream">Events</a><a href="/events/vasaa27" class="hover:text-nn-cream">Vaasa 2027</a><a href="/articles" class="hover:text-nn-cream">Articles</a><a href="/about" class="hover:text-nn-cream">About</a><a href="/register" class="hover:text-nn-cream">Join the network</a>
       </div>
       <div class="text-sm flex flex-col gap-3 text-nn-cream/60">
         <span class="text-[11px] uppercase tracking-widest text-nn-cream/40">Contact</span>
