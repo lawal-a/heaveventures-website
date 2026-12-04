@@ -33,9 +33,15 @@
     body { font-family: 'Inter', sans-serif; }
     .font-serif-news { font-family: 'Newsreader', serif; }
     .fade-up { opacity:0; transform:translateY(24px); }
+    .hero-slide { opacity:0; animation: heroFade 24s infinite; }
+    .hero-slide:nth-of-type(2) { animation-delay: 6s; }
+    .hero-slide:nth-of-type(3) { animation-delay: 12s; }
+    .hero-slide:nth-of-type(4) { animation-delay: 18s; }
+    @keyframes heroFade { 0% { opacity:0; } 6% { opacity:1; } 25% { opacity:1; } 31% { opacity:0; } 100% { opacity:0; } }
+    @media (prefers-reduced-motion: reduce) { .hero-slide { animation:none; } .hero-slide:first-of-type { opacity:1; } }
     .bg-culture { background-image:url('/bg-culture.svg'); background-size:400px 400px; opacity:.055; }
     .nn-input { background:#fff; border:1px solid rgba(11,17,24,.2); border-radius:4px; padding:13px 16px; font-size:.875rem; color:#0B1118; width:100%; outline:none; transition:border-color .2s; }
-    .nn-input::placeholder { color: rgba(11,17,24,.4); }
+    .nn-input::placeholder { color: rgba(11,17,24,.55); }
     .nn-input:focus { border-color: rgba(27,79,156,.7); }
     select.nn-input option { background:#fff; color:#0B1118; }
   </style>
@@ -72,7 +78,7 @@
     </g>
   </g>
 </svg></span>
-        <span class="leading-none"><span class="block text-lg font-semibold tracking-[0.18em]">ANIN</span><span class="block text-[10px] uppercase tracking-[0.2em] text-nn-cream/50 mt-1">African Nordic Innovation Network</span></span>
+        <span class="leading-none"><span class="block text-lg font-semibold tracking-[0.18em]">ANIN</span><span class="block text-[10px] uppercase tracking-[0.2em] text-nn-cream/65 mt-1">African Nordic Innovation Network</span></span>
       </a>
       <nav class="hidden md:flex items-center gap-9"><a href="/" class="text-sm text-nn-cream/60 hover:text-nn-cream transition-colors">Home</a><a href="/events.html" class="text-sm text-nn-cream font-medium transition-colors">Events</a><a href="/sectors.html" class="text-sm text-nn-cream/60 hover:text-nn-cream transition-colors">Sectors</a><a href="/articles.html" class="text-sm text-nn-cream/60 hover:text-nn-cream transition-colors">Articles</a><a href="/about.html" class="text-sm text-nn-cream/60 hover:text-nn-cream transition-colors">About</a></nav>
       <div class="flex items-center gap-3">
@@ -87,27 +93,37 @@
   </header>
   <main class="relative z-10 pt-20">
 
-  <section class="w-full px-6 md:px-12 lg:px-20 2xl:px-32 pt-20 pb-16 grid lg:grid-cols-[1.1fr_1fr] gap-14 items-center">
-    <div>
-    <div class="flex flex-wrap items-center gap-3 mb-6 fade-up"><iconify-icon icon="solar:bolt-linear" width="18" class="text-nn-ice"></iconify-icon><span class="text-xs uppercase tracking-widest text-nn-cream/65 font-medium">Energy programme</span><span class="text-[11px] uppercase tracking-widest rounded-[9999px] px-3 py-1 bg-nn-green/10 text-nn-green font-medium">Registration open</span></div>
-    <h1 class="text-5xl md:text-6xl 2xl:text-7xl font-normal tracking-tight leading-[1.05] fade-up">Vaasa EnergyWeek <br/><span class="font-serif-news italic font-light text-nn-cream/65">2027 delegation.</span></h1>
-    <p class="mt-8 text-lg text-nn-cream/60 max-w-2xl leading-relaxed fade-up">Join Nigerian and African energy leaders in Vaasa, Finland, for Vaasa EnergyWeek and the Nigeria–Finland Roundtable on Sustainable Energy Transition, Innovation and Partnership, championed by the Ambassador of Nigeria to Sweden.</p>
-    <div class="mt-8 flex flex-wrap gap-3 fade-up"><span class="text-[11px] uppercase tracking-widest border border-nn-cream/15 rounded-[9999px] px-3 py-1 text-nn-cream/60">15–18 March 2027</span><span class="text-[11px] uppercase tracking-widest border border-nn-cream/15 rounded-[9999px] px-3 py-1 text-nn-cream/60">Vaasa, Finland</span><span class="text-[11px] uppercase tracking-widest border border-nn-cream/15 rounded-[9999px] px-3 py-1 text-nn-cream/60">Roundtable: 16 March 2027</span></div>
-    <div class="mt-10 flex flex-wrap gap-4 fade-up">
-      <a href="#register" class="bg-nn-green hover:bg-[#00a063] text-white px-8 py-4 rounded-[4px] text-sm font-semibold transition-colors inline-flex items-center gap-2.5">Register now <iconify-icon icon="solar:arrow-down-linear" width="16"></iconify-icon></a>
-      <a href="#roundtable" class="border border-nn-cream/20 hover:border-nn-cream/50 px-8 py-4 rounded-[4px] text-sm font-medium transition-colors">See the roundtable</a>
+  <section class="relative -mt-20 min-h-[92vh] overflow-hidden">
+    <div class="absolute inset-0 z-0 bg-[#0B1118]">
+      <img src="/img/vaasa-entrance.jpg" class="hero-slide absolute inset-0 w-full h-full object-cover object-center scale-105" alt="" loading="eager" fetchpriority="high" />
+      <img src="/img/vaasa-panel.jpg" class="hero-slide absolute inset-0 w-full h-full object-cover object-center scale-105" alt="" loading="lazy" />
+      <img src="/img/vaasa-hall.jpg" class="hero-slide absolute inset-0 w-full h-full object-cover object-center scale-105" alt="" loading="lazy" />
+      <img src="/img/vaasa-networking.jpg" class="hero-slide absolute inset-0 w-full h-full object-cover object-center scale-105" alt="" loading="lazy" />
+      <div class="absolute inset-0 bg-gradient-to-r from-[#0B1118]/90 via-[#0B1118]/75 to-[#0B1118]/50"></div>
+      <div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white to-transparent"></div>
     </div>
-    </div>
-    <div class="relative fade-up">
-      <div class="absolute -inset-3 rounded-[8px] bg-gradient-to-br from-nn-green/15 via-transparent to-nn-ice/15 blur-xl"></div>
-      <img src="/img/vaasa-entrance.jpg" alt="EnergyWeek flags at the entrance of Vaasa City Hall" class="relative w-full aspect-[4/3] object-cover rounded-[6px] border border-nn-cream/10" fetchpriority="high" />
-      <span class="absolute bottom-3 right-3 text-[10px] uppercase tracking-widest bg-white/85 text-nn-cream/70 px-2.5 py-1 rounded-[3px]">EnergyWeek 2026</span>
+    <div class="relative z-10 w-full px-6 md:px-12 lg:px-20 2xl:px-32 pt-40 md:pt-48 pb-24 min-h-[92vh] flex flex-col justify-center">
+      <div class="flex flex-wrap items-center gap-3 mb-10 fade-up">
+        <span class="inline-flex items-center gap-1.5 bg-white/10 border border-white/25 rounded-[9999px] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-widest text-white"><iconify-icon icon="solar:map-point-wave-linear" width="13" class="text-[#9CC4F2]"></iconify-icon>Vaasa, Finland</span>
+        <span class="inline-flex items-center gap-1.5 bg-white/10 border border-white/25 rounded-[9999px] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-widest text-white"><iconify-icon icon="solar:calendar-linear" width="13" class="text-[#9CC4F2]"></iconify-icon>15–18 March 2027</span>
+        <span class="inline-flex items-center gap-1.5 bg-nn-green/30 border border-[#5fd39b]/40 rounded-[9999px] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-widest text-[#8ff0c0]"><span class="w-1.5 h-1.5 rounded-full bg-[#8ff0c0] animate-pulse"></span>Registration open</span>
+      </div>
+      <h1 class="text-5xl md:text-7xl lg:text-[5.5rem] font-semibold tracking-tight leading-[1.03] mb-8 max-w-5xl text-white fade-up">Vaasa EnergyWeek <br/><span class="font-serif-news italic font-light text-[#9CC4F2]">2027 delegation.</span></h1>
+      <p class="text-lg md:text-xl text-white/90 max-w-2xl leading-relaxed mb-12 fade-up">Join Nigerian and African energy leaders in Vaasa, Finland, for Vaasa EnergyWeek and the Nigeria–Finland Roundtable on Sustainable Energy Transition, Innovation and Partnership, championed by the Ambassador of Nigeria to Sweden.</p>
+      <div class="flex flex-wrap gap-4 fade-up">
+        <a href="#register" class="bg-nn-green hover:bg-[#00a063] text-white px-9 py-4 rounded-[4px] text-sm font-semibold transition-colors inline-flex items-center gap-2.5">Register now <iconify-icon icon="solar:arrow-down-linear" width="16"></iconify-icon></a>
+        <a href="#roundtable" class="border border-white/60 hover:border-white text-white px-9 py-4 rounded-[4px] text-sm font-medium transition-colors">See the roundtable</a>
+      </div>
+      <div class="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-2xl fade-up">
+        <div class="border-l-2 border-nn-green pl-5"><div class="text-2xl md:text-3xl font-semibold text-white">15–18 Mar</div><p class="text-[11px] uppercase tracking-widest text-white/80 font-semibold leading-tight mt-1">EnergyWeek 2027</p></div><div class="border-l-2 border-nn-green pl-5"><div class="text-2xl md:text-3xl font-semibold text-white">16 Mar</div><p class="text-[11px] uppercase tracking-widest text-white/80 font-semibold leading-tight mt-1">Nigeria–Finland Roundtable</p></div><div class="border-l-2 border-nn-green pl-5"><div class="text-2xl md:text-3xl font-semibold text-white">Vaasa</div><p class="text-[11px] uppercase tracking-widest text-white/80 font-semibold leading-tight mt-1">Finland</p></div>
+      </div>
+      <span class="absolute bottom-6 right-6 md:right-12 text-[10px] uppercase tracking-widest bg-black/50 text-white px-2.5 py-1 rounded-[3px]">EnergyWeek 2026</span>
     </div>
   </section>
 
   <section class="border-y border-nn-cream/10 bg-nn-green/5">
     <div class="w-full px-6 md:px-12 lg:px-20 2xl:px-32 py-14 grid grid-cols-2 md:grid-cols-4 gap-10">
-      <div><div class="text-3xl md:text-4xl font-light tracking-tight">~4,000</div><div class="mt-2 text-xs uppercase tracking-widest text-nn-cream/45">Energy professionals</div></div><div><div class="text-3xl md:text-4xl font-light tracking-tight">50</div><div class="mt-2 text-xs uppercase tracking-widest text-nn-cream/45">Countries represented</div></div><div><div class="text-3xl md:text-4xl font-light tracking-tight">100+</div><div class="mt-2 text-xs uppercase tracking-widest text-nn-cream/45">Speakers</div></div><div><div class="text-3xl md:text-4xl font-light tracking-tight">~200</div><div class="mt-2 text-xs uppercase tracking-widest text-nn-cream/45">Exhibiting companies</div></div>
+      <div><div class="text-3xl md:text-4xl font-light tracking-tight">~4,000</div><div class="mt-2 text-xs uppercase tracking-widest text-nn-cream/65">Energy professionals</div></div><div><div class="text-3xl md:text-4xl font-light tracking-tight">50</div><div class="mt-2 text-xs uppercase tracking-widest text-nn-cream/65">Countries represented</div></div><div><div class="text-3xl md:text-4xl font-light tracking-tight">100+</div><div class="mt-2 text-xs uppercase tracking-widest text-nn-cream/65">Speakers</div></div><div><div class="text-3xl md:text-4xl font-light tracking-tight">~200</div><div class="mt-2 text-xs uppercase tracking-widest text-nn-cream/65">Exhibiting companies</div></div>
     </div>
   </section>
 
@@ -119,12 +135,12 @@
     <div class="fade-up">
       <p class="text-nn-cream/65 leading-relaxed">EnergyWeek has brought the Nordic energy sector together in Vaasa since 2011. Over four days, experts, decision-makers and technology suppliers meet across wind and renewable energy, energy storage, clean gas, and data centre and energy infrastructure, with dozens of seminars and an exhibition at Vaasa City Hall.</p>
       <div class="mt-8 grid sm:grid-cols-2 gap-4">
-        <div class="border border-nn-cream/10 rounded-[4px] bg-nn-bg/60 p-6"><div class="text-xs uppercase tracking-widest text-nn-cream/45">Mon 15 March</div><div class="mt-2 font-medium">Energy &amp; Climate</div><div class="text-sm text-nn-cream/50 mt-1">Seminars (in Finnish)</div></div>
-        <div class="border border-nn-cream/10 rounded-[4px] bg-nn-bg/60 p-6"><div class="text-xs uppercase tracking-widest text-nn-ice">Tue 16 March</div><div class="mt-2 font-medium">Wind &amp; Renewable Energy</div><div class="text-sm text-nn-cream/50 mt-1">Exhibition, seminars, evening event. ANIN roundtable day.</div></div>
-        <div class="border border-nn-cream/10 rounded-[4px] bg-nn-bg/60 p-6"><div class="text-xs uppercase tracking-widest text-nn-cream/45">Wed 17 March</div><div class="mt-2 font-medium">Energy Storage &amp; Clean Gas</div><div class="text-sm text-nn-cream/50 mt-1">Exhibition, seminars, evening event</div></div>
-        <div class="border border-nn-cream/10 rounded-[4px] bg-nn-bg/60 p-6"><div class="text-xs uppercase tracking-widest text-nn-cream/45">Thu 18 March</div><div class="mt-2 font-medium">Data Centre Infrastructure &amp; Operations</div><div class="text-sm text-nn-cream/50 mt-1">Exhibition and seminars</div></div>
+        <div class="border border-nn-cream/10 rounded-[4px] bg-nn-bg/60 p-6"><div class="text-xs uppercase tracking-widest text-nn-cream/65">Mon 15 March</div><div class="mt-2 font-medium">Energy &amp; Climate</div><div class="text-sm text-nn-cream/65 mt-1">Seminars (in Finnish)</div></div>
+        <div class="border border-nn-cream/10 rounded-[4px] bg-nn-bg/60 p-6"><div class="text-xs uppercase tracking-widest text-nn-ice">Tue 16 March</div><div class="mt-2 font-medium">Wind &amp; Renewable Energy</div><div class="text-sm text-nn-cream/65 mt-1">Exhibition, seminars, evening event. ANIN roundtable day.</div></div>
+        <div class="border border-nn-cream/10 rounded-[4px] bg-nn-bg/60 p-6"><div class="text-xs uppercase tracking-widest text-nn-cream/65">Wed 17 March</div><div class="mt-2 font-medium">Energy Storage &amp; Clean Gas</div><div class="text-sm text-nn-cream/65 mt-1">Exhibition, seminars, evening event</div></div>
+        <div class="border border-nn-cream/10 rounded-[4px] bg-nn-bg/60 p-6"><div class="text-xs uppercase tracking-widest text-nn-cream/65">Thu 18 March</div><div class="mt-2 font-medium">Data Centre Infrastructure &amp; Operations</div><div class="text-sm text-nn-cream/65 mt-1">Exhibition and seminars</div></div>
       </div>
-      <p class="mt-6 text-sm text-nn-cream/50">Vaasa City Hall, Senaatinkatu 1, with seminars also at Ritz, Kirkkopuistikko 22. Visitors include energy company leaders, project developers, investors, researchers and government and regulatory officials.</p>
+      <p class="mt-6 text-sm text-nn-cream/65">Vaasa City Hall, Senaatinkatu 1, with seminars also at Ritz, Kirkkopuistikko 22. Visitors include energy company leaders, project developers, investors, researchers and government and regulatory officials.</p>
       
     </div>
   </section>
@@ -135,7 +151,7 @@
       <figure class="relative overflow-hidden rounded-[6px] border border-nn-cream/10 fade-up"><img src="/img/vaasa-networking.jpg" alt="Delegates networking at the EnergyWeek evening reception" loading="lazy" class="w-full h-full object-cover aspect-[4/3]" /></figure>
       <figure class="relative overflow-hidden rounded-[6px] border border-nn-cream/10 fade-up"><img src="/img/vaasa-hall.jpg" alt="Exhibition hall at EnergyWeek in Vaasa" loading="lazy" class="w-full h-full object-cover aspect-[4/3]" /></figure>
     </div>
-    <p class="mt-3 text-[11px] uppercase tracking-widest text-nn-cream/35">Photos: EnergyWeek 2026, Vaasa</p>
+    <p class="mt-3 text-[11px] uppercase tracking-widest text-nn-cream/65">Photos: EnergyWeek 2026, Vaasa</p>
   </section>
 
   <section id="benefits" class="border-y border-nn-cream/10 bg-nn-green/5 scroll-mt-24">
@@ -143,12 +159,12 @@
       <div class="flex items-center gap-3 mb-6 fade-up"><iconify-icon icon="solar:medal-ribbon-star-linear" width="18" class="text-nn-ice"></iconify-icon><span class="text-xs uppercase tracking-widest text-nn-cream/65 font-medium">Why join</span></div>
       <h2 class="text-4xl md:text-5xl font-normal tracking-tight leading-[1.15] fade-up">What the delegation <br/><span class="font-serif-news italic font-light text-nn-cream/65">opens up.</span></h2>
       <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <div class="border border-nn-cream/10 hover:border-nn-ice/40 rounded-[4px] bg-nn-bg/60 hover:bg-nn-ice/5 transition-all duration-500 p-8 fade-up"><iconify-icon icon="solar:cpu-bolt-linear" width="28" class="text-nn-ice"></iconify-icon><h3 class="mt-5 text-lg font-medium">Technology transfer</h3><p class="mt-2 text-sm text-nn-cream/55 leading-relaxed">Meet Finnish and Nordic technology suppliers, research institutions and universities to explore licensing, pilots and co-development of energy technology for African markets.</p></div>
-        <div class="border border-nn-cream/10 hover:border-nn-ice/40 rounded-[4px] bg-nn-bg/60 hover:bg-nn-ice/5 transition-all duration-500 p-8 fade-up"><iconify-icon icon="solar:handshake-linear" width="28" class="text-nn-ice"></iconify-icon><h3 class="mt-5 text-lg font-medium">Joint ventures &amp; research</h3><p class="mt-2 text-sm text-nn-cream/55 leading-relaxed">The roundtable is built to turn ideas and research themes into joint-venture projects and research collaboration between Nigerian and Finnish partners.</p></div>
-        <div class="border border-nn-cream/10 hover:border-nn-ice/40 rounded-[4px] bg-nn-bg/60 hover:bg-nn-ice/5 transition-all duration-500 p-8 fade-up"><iconify-icon icon="solar:buildings-2-linear" width="28" class="text-nn-ice"></iconify-icon><h3 class="mt-5 text-lg font-medium">Government &amp; policy access</h3><p class="mt-2 text-sm text-nn-cream/55 leading-relaxed">Hear the Ambassador of Nigeria to Sweden and Nigerian state energy officials, and meet Finnish policy and regulatory voices, around Nigeria’s Energy Transition Plan.</p></div>
-        <div class="border border-nn-cream/10 hover:border-nn-ice/40 rounded-[4px] bg-nn-bg/60 hover:bg-nn-ice/5 transition-all duration-500 p-8 fade-up"><iconify-icon icon="solar:wallet-money-linear" width="28" class="text-nn-ice"></iconify-icon><h3 class="mt-5 text-lg font-medium">Investment &amp; partnerships</h3><p class="mt-2 text-sm text-nn-cream/55 leading-relaxed">Meet project developers, investors and procurement teams active in solar, wind, hydrogen, storage, clean gas and energy infrastructure.</p></div>
-        <div class="border border-nn-cream/10 hover:border-nn-ice/40 rounded-[4px] bg-nn-bg/60 hover:bg-nn-ice/5 transition-all duration-500 p-8 fade-up"><iconify-icon icon="solar:users-group-rounded-linear" width="28" class="text-nn-ice"></iconify-icon><h3 class="mt-5 text-lg font-medium">B2B meetings</h3><p class="mt-2 text-sm text-nn-cream/55 leading-relaxed">Meet around 200 exhibiting companies face to face, with introductions and programming arranged by the ANIN team.</p></div>
-        <div class="border border-nn-cream/10 hover:border-nn-ice/40 rounded-[4px] bg-nn-bg/60 hover:bg-nn-ice/5 transition-all duration-500 p-8 fade-up"><iconify-icon icon="solar:book-bookmark-linear" width="28" class="text-nn-ice"></iconify-icon><h3 class="mt-5 text-lg font-medium">Finland’s energy resilience</h3><p class="mt-2 text-sm text-nn-cream/55 leading-relaxed">Learn first hand how Finland built a resilient, low-carbon energy system, and what Nigeria and Africa can adapt.</p></div>
+        <div class="border border-nn-cream/10 hover:border-nn-ice/40 rounded-[4px] bg-nn-bg/60 hover:bg-nn-ice/5 transition-all duration-500 p-8 fade-up"><iconify-icon icon="solar:cpu-bolt-linear" width="28" class="text-nn-ice"></iconify-icon><h3 class="mt-5 text-lg font-medium">Technology transfer</h3><p class="mt-2 text-sm text-nn-cream/70 leading-relaxed">Meet Finnish and Nordic technology suppliers, research institutions and universities to explore licensing, pilots and co-development of energy technology for African markets.</p></div>
+        <div class="border border-nn-cream/10 hover:border-nn-ice/40 rounded-[4px] bg-nn-bg/60 hover:bg-nn-ice/5 transition-all duration-500 p-8 fade-up"><iconify-icon icon="solar:handshake-linear" width="28" class="text-nn-ice"></iconify-icon><h3 class="mt-5 text-lg font-medium">Joint ventures &amp; research</h3><p class="mt-2 text-sm text-nn-cream/70 leading-relaxed">The roundtable is built to turn ideas and research themes into joint-venture projects and research collaboration between Nigerian and Finnish partners.</p></div>
+        <div class="border border-nn-cream/10 hover:border-nn-ice/40 rounded-[4px] bg-nn-bg/60 hover:bg-nn-ice/5 transition-all duration-500 p-8 fade-up"><iconify-icon icon="solar:buildings-2-linear" width="28" class="text-nn-ice"></iconify-icon><h3 class="mt-5 text-lg font-medium">Government &amp; policy access</h3><p class="mt-2 text-sm text-nn-cream/70 leading-relaxed">Hear the Ambassador of Nigeria to Sweden and Nigerian state energy officials, and meet Finnish policy and regulatory voices, around Nigeria’s Energy Transition Plan.</p></div>
+        <div class="border border-nn-cream/10 hover:border-nn-ice/40 rounded-[4px] bg-nn-bg/60 hover:bg-nn-ice/5 transition-all duration-500 p-8 fade-up"><iconify-icon icon="solar:wallet-money-linear" width="28" class="text-nn-ice"></iconify-icon><h3 class="mt-5 text-lg font-medium">Investment &amp; partnerships</h3><p class="mt-2 text-sm text-nn-cream/70 leading-relaxed">Meet project developers, investors and procurement teams active in solar, wind, hydrogen, storage, clean gas and energy infrastructure.</p></div>
+        <div class="border border-nn-cream/10 hover:border-nn-ice/40 rounded-[4px] bg-nn-bg/60 hover:bg-nn-ice/5 transition-all duration-500 p-8 fade-up"><iconify-icon icon="solar:users-group-rounded-linear" width="28" class="text-nn-ice"></iconify-icon><h3 class="mt-5 text-lg font-medium">B2B meetings</h3><p class="mt-2 text-sm text-nn-cream/70 leading-relaxed">Meet around 200 exhibiting companies face to face, with introductions and programming arranged by the ANIN team.</p></div>
+        <div class="border border-nn-cream/10 hover:border-nn-ice/40 rounded-[4px] bg-nn-bg/60 hover:bg-nn-ice/5 transition-all duration-500 p-8 fade-up"><iconify-icon icon="solar:book-bookmark-linear" width="28" class="text-nn-ice"></iconify-icon><h3 class="mt-5 text-lg font-medium">Finland’s energy resilience</h3><p class="mt-2 text-sm text-nn-cream/70 leading-relaxed">Learn first hand how Finland built a resilient, low-carbon energy system, and what Nigeria and Africa can adapt.</p></div>
       </div>
     </div>
   </section>
@@ -158,18 +174,18 @@
       <div>
         <div class="flex items-center gap-3 mb-6 fade-up"><iconify-icon icon="solar:users-group-two-rounded-linear" width="18" class="text-nn-ice"></iconify-icon><span class="text-xs uppercase tracking-widest text-nn-cream/65 font-medium">Side event, 16 March 2027</span></div>
         <h2 class="text-4xl font-normal tracking-tight leading-[1.15] fade-up">Nigeria–Finland <br/><span class="font-serif-news italic font-light text-nn-cream/65">Roundtable.</span></h2>
-        <p class="mt-4 text-lg text-nn-cream/55 fade-up">Sustainable Energy Transition, Innovation and Partnership</p>
-        <div class="mt-8 flex flex-col gap-2 text-sm text-nn-cream/55 fade-up">
-          <span class="text-[11px] uppercase tracking-widest text-nn-cream/40">Organisers</span>
+        <p class="mt-4 text-lg text-nn-cream/70 fade-up">Sustainable Energy Transition, Innovation and Partnership</p>
+        <div class="mt-8 flex flex-col gap-2 text-sm text-nn-cream/70 fade-up">
+          <span class="text-[11px] uppercase tracking-widest text-nn-cream/65">Organisers</span>
           <span>Heave Ventures</span><span>Embassy of Nigeria, Stockholm, Sweden</span><span>Vaasa University of Applied Sciences</span><span>and partners</span>
         </div>
       </div>
       <div class="fade-up">
         <p class="text-nn-cream/65 leading-relaxed">Nigeria is Africa’s largest economy and population, with some of the world’s highest rates of energy poverty. Its Energy Transition Plan targets net zero by 2060, an end to gas flaring by 2030 and 30 GW of grid-connected capacity with at least 30% renewables by 2030. That creates real room for partnership, co-creation and investment in solar, hydrogen, electric vehicles and the use of natural gas for development.</p>
         <p class="mt-4 text-nn-cream/65 leading-relaxed">The roundtable brings together experts, policymakers, researchers and energy companies from both countries to share knowledge and best practice, learn from Finland’s models of energy resilience, and agree concrete solutions, ideas and research themes that can move into joint ventures and research collaboration.</p>
-        <h3 class="mt-12 mb-2 text-xs uppercase tracking-widest text-nn-cream/45">Agenda</h3>
-        <ul class="border-t border-nn-cream/10"><li class="py-4 border-b border-nn-cream/10 last:border-0"><span class="font-medium">Registration, networking &amp; coffee</span></li><li class="py-4 border-b border-nn-cream/10 last:border-0"><span class="font-medium">Opening address</span><span class="block text-sm text-nn-cream/55 mt-1">Ambassador of Nigeria, H.E. Lola Akande</span><span class="block text-[11px] uppercase tracking-widest mt-1 text-nn-green">Confirmed</span></li><li class="py-4 border-b border-nn-cream/10 last:border-0"><span class="font-medium">Energy trends in Finland and Nigeria</span><span class="block text-sm text-nn-cream/55 mt-1">Prof. Adebayo Agbejule, Dept. of Mechanical Engineering, Vaasa University of Applied Sciences</span><span class="block text-[11px] uppercase tracking-widest mt-1 text-nn-green">Confirmed</span></li><li class="py-4 border-b border-nn-cream/10 last:border-0"><span class="font-medium">Goodwill messages</span><span class="block text-sm text-nn-cream/55 mt-1">Hon. Commissioner for Energy &amp; Mineral Resources, Lagos State; Hon. Commissioner for Energy, Taraba State</span><span class="block text-[11px] uppercase tracking-widest mt-1 text-nn-cream/45">To be confirmed</span></li><li class="py-4 border-b border-nn-cream/10 last:border-0"><span class="font-medium">The Energy Transition Plan and future opportunity: a stakeholder’s perspective</span><span class="block text-sm text-nn-cream/55 mt-1">Speaker to be confirmed</span><span class="block text-[11px] uppercase tracking-widest mt-1 text-nn-cream/45">To be confirmed</span></li><li class="py-4 border-b border-nn-cream/10 last:border-0"><span class="font-medium">Case studies</span><span class="block text-sm text-nn-cream/55 mt-1">A company from Nigeria and a company from Finland</span></li><li class="py-4 border-b border-nn-cream/10 last:border-0"><span class="font-medium">Questions &amp; answers</span></li><li class="py-4 border-b border-nn-cream/10 last:border-0"><span class="font-medium">Recommendations and way forward</span></li><li class="py-4 border-b border-nn-cream/10 last:border-0"><span class="font-medium">Closing remarks</span></li></ul>
-        <p class="mt-4 text-xs text-nn-cream/40">Programme and speakers are subject to change. Roundtable venue within Vaasa to be announced.</p>
+        <h3 class="mt-12 mb-2 text-xs uppercase tracking-widest text-nn-cream/65">Agenda</h3>
+        <ul class="border-t border-nn-cream/10"><li class="py-4 border-b border-nn-cream/10 last:border-0"><span class="font-medium">Registration, networking &amp; coffee</span></li><li class="py-4 border-b border-nn-cream/10 last:border-0"><span class="font-medium">Opening address</span><span class="block text-sm text-nn-cream/70 mt-1">Ambassador of Nigeria, H.E. Lola Akande</span><span class="block text-[11px] uppercase tracking-widest mt-1 text-nn-green">Confirmed</span></li><li class="py-4 border-b border-nn-cream/10 last:border-0"><span class="font-medium">Energy trends in Finland and Nigeria</span><span class="block text-sm text-nn-cream/70 mt-1">Prof. Adebayo Agbejule, Dept. of Mechanical Engineering, Vaasa University of Applied Sciences</span><span class="block text-[11px] uppercase tracking-widest mt-1 text-nn-green">Confirmed</span></li><li class="py-4 border-b border-nn-cream/10 last:border-0"><span class="font-medium">Goodwill messages</span><span class="block text-sm text-nn-cream/70 mt-1">Hon. Commissioner for Energy &amp; Mineral Resources, Lagos State; Hon. Commissioner for Energy, Taraba State</span><span class="block text-[11px] uppercase tracking-widest mt-1 text-nn-cream/65">To be confirmed</span></li><li class="py-4 border-b border-nn-cream/10 last:border-0"><span class="font-medium">The Energy Transition Plan and future opportunity: a stakeholder’s perspective</span><span class="block text-sm text-nn-cream/70 mt-1">Speaker to be confirmed</span><span class="block text-[11px] uppercase tracking-widest mt-1 text-nn-cream/65">To be confirmed</span></li><li class="py-4 border-b border-nn-cream/10 last:border-0"><span class="font-medium">Case studies</span><span class="block text-sm text-nn-cream/70 mt-1">A company from Nigeria and a company from Finland</span></li><li class="py-4 border-b border-nn-cream/10 last:border-0"><span class="font-medium">Questions &amp; answers</span></li><li class="py-4 border-b border-nn-cream/10 last:border-0"><span class="font-medium">Recommendations and way forward</span></li><li class="py-4 border-b border-nn-cream/10 last:border-0"><span class="font-medium">Closing remarks</span></li></ul>
+        <p class="mt-4 text-xs text-nn-cream/65">Programme and speakers are subject to change. Roundtable venue within Vaasa to be announced.</p>
       </div>
     </div>
   </section>
@@ -177,17 +193,17 @@
   <section id="package" class="w-full px-6 md:px-12 lg:px-20 2xl:px-32 py-24 scroll-mt-24">
     <div class="flex items-center gap-3 mb-6 fade-up"><iconify-icon icon="solar:ticket-linear" width="18" class="text-nn-ice"></iconify-icon><span class="text-xs uppercase tracking-widest text-nn-cream/65 font-medium">The package</span></div>
     <h2 class="text-4xl md:text-5xl font-normal tracking-tight leading-[1.15] fade-up">Energy learning &amp; <br/><span class="font-serif-news italic font-light text-nn-cream/65">trade partnership visit.</span></h2>
-    <p class="mt-6 text-nn-cream/55 max-w-3xl leading-relaxed fade-up">Both options cover trade partnerships, a visit to Finland and participation in Vaasa EnergyWeek. The only difference is your room.</p>
+    <p class="mt-6 text-nn-cream/70 max-w-3xl leading-relaxed fade-up">Both options cover trade partnerships, a visit to Finland and participation in Vaasa EnergyWeek. The only difference is your room.</p>
     <div class="mt-12 grid md:grid-cols-[1fr_1.4fr] gap-8 items-start">
       <div class="flex flex-col gap-6">
-        <div class="border border-nn-cream/10 bg-nn-bg/60 rounded-[4px] p-8 fade-up"><div class="text-xs uppercase tracking-widest text-nn-cream/45">Sharing a double room</div><h3 class="mt-2 text-xl font-medium">Double occupancy</h3><div class="mt-4 text-5xl font-light tracking-tight">€3,500</div><div class="mt-1 text-sm text-nn-cream/50">per person</div></div>
-        <div class="border border-nn-green/40 bg-nn-green/5 rounded-[4px] p-8 fade-up"><div class="text-xs uppercase tracking-widest text-nn-cream/45">Your own room</div><h3 class="mt-2 text-xl font-medium">Single occupancy</h3><div class="mt-4 text-5xl font-light tracking-tight">€4,100</div><div class="mt-1 text-sm text-nn-cream/50">per person</div></div>
+        <div class="border border-nn-cream/10 bg-nn-bg/60 rounded-[4px] p-8 fade-up"><div class="text-xs uppercase tracking-widest text-nn-cream/65">Sharing a double room</div><h3 class="mt-2 text-xl font-medium">Double occupancy</h3><div class="mt-4 text-5xl font-light tracking-tight">€3,500</div><div class="mt-1 text-sm text-nn-cream/65">per person</div></div>
+        <div class="border border-nn-green/40 bg-nn-green/5 rounded-[4px] p-8 fade-up"><div class="text-xs uppercase tracking-widest text-nn-cream/65">Your own room</div><h3 class="mt-2 text-xl font-medium">Single occupancy</h3><div class="mt-4 text-5xl font-light tracking-tight">€4,100</div><div class="mt-1 text-sm text-nn-cream/65">per person</div></div>
       </div>
       <div class="fade-up">
-        <h3 class="text-xs uppercase tracking-widest text-nn-cream/45 mb-2">We will provide</h3>
+        <h3 class="text-xs uppercase tracking-widest text-nn-cream/65 mb-2">We will provide</h3>
         <ul class="border-t border-nn-cream/10"><li class="flex gap-3 py-3 border-b border-nn-cream/10 last:border-0"><iconify-icon icon="solar:check-circle-linear" width="20" class="text-nn-green shrink-0 mt-0.5"></iconify-icon><span class="text-nn-cream/70">Visa assistance</span></li><li class="flex gap-3 py-3 border-b border-nn-cream/10 last:border-0"><iconify-icon icon="solar:check-circle-linear" width="20" class="text-nn-green shrink-0 mt-0.5"></iconify-icon><span class="text-nn-cream/70">Roundtable access: Nordic energy institutions, universities, the Nigerian Ambassador, and Nigerian institutions and officials</span></li><li class="flex gap-3 py-3 border-b border-nn-cream/10 last:border-0"><iconify-icon icon="solar:check-circle-linear" width="20" class="text-nn-green shrink-0 mt-0.5"></iconify-icon><span class="text-nn-cream/70">Accommodation (hotel apartment or Airbnb) for 7 nights</span></li><li class="flex gap-3 py-3 border-b border-nn-cream/10 last:border-0"><iconify-icon icon="solar:check-circle-linear" width="20" class="text-nn-green shrink-0 mt-0.5"></iconify-icon><span class="text-nn-cream/70">Local transportation (train and public transport) and airport logistics in Finland</span></li><li class="flex gap-3 py-3 border-b border-nn-cream/10 last:border-0"><iconify-icon icon="solar:check-circle-linear" width="20" class="text-nn-green shrink-0 mt-0.5"></iconify-icon><span class="text-nn-cream/70">Meals: breakfast and lunch</span></li><li class="flex gap-3 py-3 border-b border-nn-cream/10 last:border-0"><iconify-icon icon="solar:check-circle-linear" width="20" class="text-nn-green shrink-0 mt-0.5"></iconify-icon><span class="text-nn-cream/70">B2B meeting facilitation</span></li><li class="flex gap-3 py-3 border-b border-nn-cream/10 last:border-0"><iconify-icon icon="solar:check-circle-linear" width="20" class="text-nn-green shrink-0 mt-0.5"></iconify-icon><span class="text-nn-cream/70">Destination management services</span></li></ul>
         <div class="mt-6 border border-nn-gold/60 bg-nn-gold/10 rounded-[4px] p-5 flex gap-3"><iconify-icon icon="solar:passport-linear" width="22" class="text-nn-cream/70 shrink-0 mt-0.5"></iconify-icon><div class="text-sm leading-relaxed text-nn-cream/75"><span class="font-semibold text-nn-cream">Please note:</span> a valid Schengen visa is required to travel to Finland for non-US and non-EU citizens. Visa assistance and support are provided for participants who need a visa from the Embassy of Finland, through third-party service providers.</div></div>
-        <p class="mt-6 text-sm text-nn-cream/55 leading-relaxed">Need a special arrangement because of a disability or personal preference? Write to <a class="text-nn-ice hover:underline" href="mailto:theteam@heaveventures.com">theteam@heaveventures.com</a> and we will work with you.</p>
+        <p class="mt-6 text-sm text-nn-cream/70 leading-relaxed">Need a special arrangement because of a disability or personal preference? Write to <a class="text-nn-ice hover:underline" href="mailto:theteam@heaveventures.com">theteam@heaveventures.com</a> and we will work with you.</p>
       </div>
     </div>
   </section>
@@ -211,33 +227,33 @@
     <div>
       <div class="flex items-center gap-3 mb-6 fade-up"><iconify-icon icon="solar:ticket-linear" width="18" class="text-nn-ice"></iconify-icon><span class="text-xs uppercase tracking-widest text-nn-cream/65 font-medium">Register</span></div>
       <h2 class="text-4xl md:text-5xl font-normal tracking-tight leading-[1.1] fade-up">Join the <br/><span class="font-serif-news italic font-light text-nn-cream/65">delegation.</span></h2>
-      <p class="mt-6 text-nn-cream/55 max-w-md leading-relaxed fade-up">Delegates are welcome from energy companies, utilities, developers, investors, research institutions and government. Choose your room option and register your interest. Our team will confirm your place and send payment details.</p>
-      <div class="mt-8 text-sm text-nn-cream/50 flex flex-col gap-2 fade-up"><span class="flex items-center gap-2"><iconify-icon icon="solar:map-point-linear" width="16"></iconify-icon>Vaasa, Finland</span><span class="flex items-center gap-2"><iconify-icon icon="solar:calendar-linear" width="16"></iconify-icon>15–18 March 2027</span><span class="flex items-center gap-2"><iconify-icon icon="solar:letter-linear" width="16"></iconify-icon><a class="hover:underline" href="mailto:theteam@heaveventures.com">theteam@heaveventures.com</a></span></div>
+      <p class="mt-6 text-nn-cream/70 max-w-md leading-relaxed fade-up">Delegates are welcome from energy companies, utilities, developers, investors, research institutions and government. Choose your room option and register your interest. Our team will confirm your place and send payment details.</p>
+      <div class="mt-8 text-sm text-nn-cream/65 flex flex-col gap-2 fade-up"><span class="flex items-center gap-2"><iconify-icon icon="solar:map-point-linear" width="16"></iconify-icon>Vaasa, Finland</span><span class="flex items-center gap-2"><iconify-icon icon="solar:calendar-linear" width="16"></iconify-icon>15–18 March 2027</span><span class="flex items-center gap-2"><iconify-icon icon="solar:letter-linear" width="16"></iconify-icon><a class="hover:underline" href="mailto:theteam@heaveventures.com">theteam@heaveventures.com</a></span></div>
     </div>
     <div class="border border-nn-cream/10 hover:border-nn-ice/40 rounded-[4px] bg-nn-bg/60 hover:bg-nn-ice/5 transition-all duration-500 p-8 md:p-10 fade-up">
       <form id="vx-form" class="flex flex-col gap-4">
-        <div class="flex flex-col gap-2"><span class="text-[11px] uppercase tracking-widest text-nn-cream/45 font-semibold">Room option, per person <span class="text-nn-ice">*</span></span>
+        <div class="flex flex-col gap-2"><span class="text-[11px] uppercase tracking-widest text-nn-cream/65 font-semibold">Room option, per person <span class="text-nn-ice">*</span></span>
           <label class="cursor-pointer block"><input type="radio" name="package" value="Double occupancy (€3,500)" required class="peer sr-only" />
-          <span class="block border border-nn-cream/20 peer-checked:border-nn-green peer-checked:bg-nn-green/5 peer-focus-visible:ring-2 peer-focus-visible:ring-nn-ice rounded-[4px] p-5 transition-colors"><span class="flex items-baseline justify-between gap-4"><span class="font-medium">Double occupancy</span><span class="text-xl font-light">€3,500</span></span><span class="block text-xs text-nn-cream/50 mt-1">Per person, sharing a double room</span></span></label>
+          <span class="block border border-nn-cream/20 peer-checked:border-nn-green peer-checked:bg-nn-green/5 peer-focus-visible:ring-2 peer-focus-visible:ring-nn-ice rounded-[4px] p-5 transition-colors"><span class="flex items-baseline justify-between gap-4"><span class="font-medium">Double occupancy</span><span class="text-xl font-light">€3,500</span></span><span class="block text-xs text-nn-cream/65 mt-1">Per person, sharing a double room</span></span></label>
           <label class="cursor-pointer block"><input type="radio" name="package" value="Single occupancy (€4,100)" required class="peer sr-only" />
-          <span class="block border border-nn-cream/20 peer-checked:border-nn-green peer-checked:bg-nn-green/5 peer-focus-visible:ring-2 peer-focus-visible:ring-nn-ice rounded-[4px] p-5 transition-colors"><span class="flex items-baseline justify-between gap-4"><span class="font-medium">Single occupancy</span><span class="text-xl font-light">€4,100</span></span><span class="block text-xs text-nn-cream/50 mt-1">Per person, own room</span></span></label>
+          <span class="block border border-nn-cream/20 peer-checked:border-nn-green peer-checked:bg-nn-green/5 peer-focus-visible:ring-2 peer-focus-visible:ring-nn-ice rounded-[4px] p-5 transition-colors"><span class="flex items-baseline justify-between gap-4"><span class="font-medium">Single occupancy</span><span class="text-xl font-light">€4,100</span></span><span class="block text-xs text-nn-cream/65 mt-1">Per person, own room</span></span></label>
         </div>
-        <div class="grid grid-cols-2 gap-4"><div class="flex flex-col gap-1.5"><label class="text-[11px] uppercase tracking-widest text-nn-cream/45 font-semibold">First Name <span class="text-nn-ice">*</span></label><input name="first_name" type="text" placeholder="Ada" required class="nn-input" /></div><div class="flex flex-col gap-1.5"><label class="text-[11px] uppercase tracking-widest text-nn-cream/45 font-semibold">Last Name <span class="text-nn-ice">*</span></label><input name="last_name" type="text" placeholder="Okafor" required class="nn-input" /></div></div>
-        <div class="flex flex-col gap-1.5"><label class="text-[11px] uppercase tracking-widest text-nn-cream/45 font-semibold">Email Address <span class="text-nn-ice">*</span></label><input name="email" type="email" placeholder="ada@company.com" required class="nn-input" /></div>
-        <div class="flex flex-col gap-1.5"><label class="text-[11px] uppercase tracking-widest text-nn-cream/45 font-semibold">Phone / WhatsApp</label><input name="phone" type="tel" placeholder="+234 900 000 0000" class="nn-input" /></div>
-        <div class="flex flex-col gap-1.5"><label class="text-[11px] uppercase tracking-widest text-nn-cream/45 font-semibold">Organisation <span class="text-nn-ice">*</span></label><input name="organisation" type="text" placeholder="Company, ministry or institution" required class="nn-input" /></div>
-        <div class="flex flex-col gap-1.5"><label class="text-[11px] uppercase tracking-widest text-nn-cream/45 font-semibold">Job Title <span class="text-nn-ice">*</span></label><input name="job_title" type="text" placeholder="Role" required class="nn-input" /></div>
-        <div class="flex flex-col gap-1.5"><label class="text-[11px] uppercase tracking-widest text-nn-cream/45 font-semibold">Country <span class="text-nn-ice">*</span></label><input name="country" type="text" placeholder="Nigeria" required class="nn-input" /></div>
-        <div class="flex flex-col gap-1.5"><label class="text-[11px] uppercase tracking-widest text-nn-cream/45 font-semibold">I am a <span class="text-nn-ice">*</span></label>
+        <div class="grid grid-cols-2 gap-4"><div class="flex flex-col gap-1.5"><label class="text-[11px] uppercase tracking-widest text-nn-cream/65 font-semibold">First Name <span class="text-nn-ice">*</span></label><input name="first_name" type="text" placeholder="Ada" required class="nn-input" /></div><div class="flex flex-col gap-1.5"><label class="text-[11px] uppercase tracking-widest text-nn-cream/65 font-semibold">Last Name <span class="text-nn-ice">*</span></label><input name="last_name" type="text" placeholder="Okafor" required class="nn-input" /></div></div>
+        <div class="flex flex-col gap-1.5"><label class="text-[11px] uppercase tracking-widest text-nn-cream/65 font-semibold">Email Address <span class="text-nn-ice">*</span></label><input name="email" type="email" placeholder="ada@company.com" required class="nn-input" /></div>
+        <div class="flex flex-col gap-1.5"><label class="text-[11px] uppercase tracking-widest text-nn-cream/65 font-semibold">Phone / WhatsApp</label><input name="phone" type="tel" placeholder="+234 900 000 0000" class="nn-input" /></div>
+        <div class="flex flex-col gap-1.5"><label class="text-[11px] uppercase tracking-widest text-nn-cream/65 font-semibold">Organisation <span class="text-nn-ice">*</span></label><input name="organisation" type="text" placeholder="Company, ministry or institution" required class="nn-input" /></div>
+        <div class="flex flex-col gap-1.5"><label class="text-[11px] uppercase tracking-widest text-nn-cream/65 font-semibold">Job Title <span class="text-nn-ice">*</span></label><input name="job_title" type="text" placeholder="Role" required class="nn-input" /></div>
+        <div class="flex flex-col gap-1.5"><label class="text-[11px] uppercase tracking-widest text-nn-cream/65 font-semibold">Country <span class="text-nn-ice">*</span></label><input name="country" type="text" placeholder="Nigeria" required class="nn-input" /></div>
+        <div class="flex flex-col gap-1.5"><label class="text-[11px] uppercase tracking-widest text-nn-cream/65 font-semibold">I am a <span class="text-nn-ice">*</span></label>
           <select name="role" required class="nn-input"><option value="">Select</option><option>Energy company / Utility</option><option>Project developer</option><option>Investor</option><option>Government / Institution</option><option>Research / University</option><option>Founder / Startup</option><option>Other</option></select></div>
-        <div class="flex flex-col gap-1.5"><label class="text-[11px] uppercase tracking-widest text-nn-cream/45 font-semibold">Anything else?</label><textarea name="notes" rows="3" placeholder="Dietary needs, visa support, who you want to meet" class="nn-input resize-none"></textarea></div>
+        <div class="flex flex-col gap-1.5"><label class="text-[11px] uppercase tracking-widest text-nn-cream/65 font-semibold">Anything else?</label><textarea name="notes" rows="3" placeholder="Dietary needs, visa support, who you want to meet" class="nn-input resize-none"></textarea></div>
         <button type="submit" id="vx-submit" class="bg-nn-green hover:bg-[#00a063] text-white py-4 rounded-[4px] text-sm font-semibold transition-colors flex items-center justify-center gap-2 mt-2"><span id="vx-label">Register</span><iconify-icon icon="solar:arrow-right-linear" width="16"></iconify-icon></button>
-        <p class="text-[11px] text-nn-cream/35 text-center">By submitting you agree to be contacted by the ANIN team about this programme. No payment is taken on this page.</p>
+        <p class="text-[11px] text-nn-cream/65 text-center">By submitting you agree to be contacted by the ANIN team about this programme. No payment is taken on this page.</p>
       </form>
       <div id="vx-success" class="hidden flex-col items-center text-center py-12 gap-4">
         <iconify-icon icon="solar:check-circle-linear" width="48" class="text-nn-ice"></iconify-icon>
         <h3 class="text-xl font-medium">Registration received.</h3>
-        <p class="text-sm text-nn-cream/55 max-w-xs">Thank you. Our team will contact you shortly to confirm your place and share payment details.</p>
+        <p class="text-sm text-nn-cream/70 max-w-xs">Thank you. Our team will contact you shortly to confirm your place and share payment details.</p>
       </div>
     </div>
   </section>
@@ -295,20 +311,20 @@
     </g>
   </g>
 </svg></span><span class="font-semibold tracking-[0.18em]">ANIN</span></div>
-        <p class="text-sm text-nn-cream/55 max-w-sm leading-relaxed">African Nordic Innovation Network. An alliance supported by the Embassy of Nigeria in Sweden and Heave Ventures, connecting founders, investors, government and institutions across Africa and the Nordics.</p>
+        <p class="text-sm text-nn-cream/70 max-w-sm leading-relaxed">African Nordic Innovation Network. An alliance supported by the Embassy of Nigeria in Sweden and Heave Ventures, connecting founders, investors, government and institutions across Africa and the Nordics.</p>
       </div>
       <div class="text-sm flex flex-col gap-3 text-nn-cream/60">
-        <span class="text-[11px] uppercase tracking-widest text-nn-cream/40">Explore</span>
+        <span class="text-[11px] uppercase tracking-widest text-nn-cream/65">Explore</span>
         <a href="/events" class="hover:text-nn-cream">Events</a><a href="/events/vaasa27" class="hover:text-nn-cream">Vaasa 2027</a><a href="/articles" class="hover:text-nn-cream">Articles</a><a href="/about" class="hover:text-nn-cream">About</a><a href="/register" class="hover:text-nn-cream">Join the network</a>
       </div>
       <div class="text-sm flex flex-col gap-3 text-nn-cream/60">
-        <span class="text-[11px] uppercase tracking-widest text-nn-cream/40">Contact</span>
+        <span class="text-[11px] uppercase tracking-widest text-nn-cream/65">Contact</span>
         <a href="mailto:theteam@heaveventures.com" class="hover:text-nn-cream">theteam@heaveventures.com</a>
         <a href="https://heaveventures.com" class="hover:text-nn-cream">heaveventures.com</a>
         <span>Yaba, Lagos, Nigeria</span>
       </div>
     </div>
-    <div class="border-t border-nn-cream/10 py-5 text-center text-xs text-nn-cream/35">&copy; 2026 Heave Ventures. All rights reserved.</div>
+    <div class="border-t border-nn-cream/10 py-5 text-center text-xs text-nn-cream/65">&copy; 2026 Heave Ventures. All rights reserved.</div>
   </footer>
   <script>
     document.getElementById('menu-btn').addEventListener('click', () => document.getElementById('mobile-menu').classList.toggle('hidden'));
