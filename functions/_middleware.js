@@ -20,6 +20,9 @@ export async function onRequest({ request, env, next }) {
       return Response.redirect(url.origin + (path || '/') + url.search, 308);
     }
 
+    // Earlier misspelling of the Vaasa event URL.
+    if (path === '/events/vasaa27') return Response.redirect(url.origin + '/events/vaasa27' + url.search, 301);
+
     const target = new URL(url);
     target.pathname = '/anin' + (path === '/' ? '/' : path);
     const res = await env.ASSETS.fetch(new Request(target.toString(), request));

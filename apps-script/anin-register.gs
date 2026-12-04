@@ -1,24 +1,42 @@
 /**
- * ANIN — "Join the Network" registration backend (Google Apps Script).
+ * ANIN registration backend (Google Apps Script), used by:
+ *   - anin.heaveventures.com/register        -> tab "ANIN Network"
+ *   - anin.heaveventures.com/events/vaasa27  -> tab "Vaasa 2027"  (source starts with "anin-vaasa")
  *
- * SETUP (once):
- *  1. Create a Google Sheet (e.g. "ANIN Network Registrations").
- *  2. In the sheet: Extensions → Apps Script. Paste this whole file, replacing the default code. Save.
- *  3. Deploy → New deployment → type "Web app".
- *       Execute as: Me
- *       Who has access: Anyone
- *     Click Deploy and authorise when asked.
- *  4. Copy the Web app URL (ends in /exec) and give it to Claude / paste it into
- *     anin/register.html as ANIN_SCRIPT_URL.
- *  5. After any later edit to this script: Deploy → Manage deployments → edit → New version.
+ * SETUP (once):  paste into Extensions -> Apps Script of the registrations Sheet, then
+ *   Deploy -> New deployment -> Web app -> Execute as: Me, Access: Anyone.
+ * AFTER ANY EDIT: Deploy -> Manage deployments -> pencil -> Version: New version -> Deploy.
+ * (The /exec URL stays the same.)
  */
 
-const SHEET_NAME   = 'ANIN Network';
-const NOTIFY_EMAIL = 'theteam@heaveventures.com'; // set to '' to disable notification emails
-const HEADERS = [
-  'Timestamp', 'Source', 'First name', 'Last name', 'Email', 'Phone',
-  'Organisation', 'Role', 'Interested in', 'Notes', 'Duplicate email?'
-];
+const NOTIFY_EMAIL = 'theteam@heaveventures.com'; // '' disables notification emails
+
+const NETWORK = {
+  sheet: 'ANIN Network',
+  headers: ['Timestamp', 'Source', 'First name', 'Last name', 'Email', 'Phone',
+            'Organisation', 'Role', 'Interested in', 'Notes', 'Duplicate email?'],
+  row: (d, c, dup) => [new Date(), c(d.source) || 'anin', c(d.first_name), c(d.last_name),
+            c(d.email).toLowerCase(), c(d.phone), c(d.organisation), c(d.role),
+            c(d.interest), c(d.notes), dup],
+  emailCol: 5,
+  subject: (d, c) => 'New ANIN registration: ' + c(d.first_name) + ' ' + c(d.last_name) +
+            (c(d.organisation) ? ' (' + c(d.organisation) + ')' : ''),
+  fields: ['first_name', 'last_name', 'email', 'phone', 'organisation', 'role', 'interest', 'notes']
+};
+
+const VAASA = {
+  sheet: 'Vaasa 2027',
+  headers: ['Timestamp', 'Package', 'First name', 'Last name', 'Email', 'Phone', 'Organisation',
+            'Job title', 'Delegate type', 'Country', 'Notes', 'Duplicate email?', 'Status'],
+  row: (d, c, dup) => [new Date(), c(d.package), c(d.first_name), c(d.last_name),
+            c(d.email).toLowerCase(), c(d.phone), c(d.organisation), c(d.job_title),
+            c(d.delegate_type), c(d.country), c(d.notes), dup, 'New'],
+  emailCol: 5,
+  subject: (d, c) => 'Vaasa 2027 registration: ' + c(d.first_name) + ' ' + c(d.last_name) +
+            ' (' + c(d.package) + ')',
+  fields: ['package', 'first_name', 'last_name', 'email', 'phone', 'organisation',
+           'job_title', 'delegate_type', 'country', 'notes']
+};
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
@@ -30,43 +48,35 @@ function doPost(e) {
     let d;
     try { d = JSON.parse(raw); } catch (err) { d = (e && e.parameter) || {}; }
 
-    const clean = v => String(v == null ? '' : v).trim().slice(0, 2000);
-    const email = clean(d.email).toLowerCase();
-    if (!email || !clean(d.first_name)) {
-      return json({ ok: false, error: 'Missing required fields' });
-    }
+    const c = v => String(v == null ? '' : v).trim().slice(0, 2000);
+    const cfg = c(d.source).indexOf('anin-vaasa') === 0 ? VAASA : NETWORK;
+    const email = c(d.email).toLowerCase();
+    if (!email || !c(d.first_name)) return json({ ok: false, error: 'Missing required fields' });
 
     const ss = SpreadsheetApp.getActiveSpreadsheet();
-    let sheet = ss.getSheetByName(SHEET_NAME);
+    let sheet = ss.getSheetByName(cfg.sheet);
     if (!sheet) {
-      sheet = ss.insertSheet(SHEET_NAME);
-      sheet.appendRow(HEADERS);
+      sheet = ss.insertSheet(cfg.sheet);
+      sheet.appendRow(cfg.headers);
       sheet.setFrozenRows(1);
-      sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold');
+      sheet.getRange(1, 1, 1, cfg.headers.length).setFontWeight('bold');
     }
 
-    // Flag (but still keep) repeat sign-ups from the same email.
-    let duplicate = '';
+    // Flag (but keep) repeat sign-ups from the same email.
+    let dup = '';
     const last = sheet.getLastRow();
     if (last > 1) {
-      const emails = sheet.getRange(2, 5, last - 1, 1).getValues().flat();
-      if (emails.map(x => String(x).toLowerCase()).includes(email)) duplicate = 'Yes';
+      const emails = sheet.getRange(2, cfg.emailCol, last - 1, 1).getValues().flat();
+      if (emails.map(x => String(x).toLowerCase()).includes(email)) dup = 'Yes';
     }
 
-    sheet.appendRow([
-      new Date(), clean(d.source) || 'anin', clean(d.first_name), clean(d.last_name),
-      email, clean(d.phone), clean(d.organisation), clean(d.role),
-      clean(d.interest), clean(d.notes), duplicate
-    ]);
+    sheet.appendRow(cfg.row(d, c, dup));
 
     if (NOTIFY_EMAIL) {
       MailApp.sendEmail({
         to: NOTIFY_EMAIL,
-        subject: 'New ANIN registration: ' + clean(d.first_name) + ' ' + clean(d.last_name) +
-                 (clean(d.organisation) ? ' (' + clean(d.organisation) + ')' : ''),
-        body: HEADERS.slice(2, 10).map((h, i) => h + ': ' +
-              clean(d[['first_name','last_name','email','phone','organisation','role','interest','notes'][i]])).join('\n') +
-              '\n\nOpen the sheet: ' + ss.getUrl()
+        subject: cfg.subject(d, c),
+        body: cfg.fields.map(f => f + ': ' + c(d[f])).join('\n') + '\n\nOpen the sheet: ' + ss.getUrl()
       });
     }
     return json({ ok: true });
