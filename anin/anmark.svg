@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="150 235 300 400" width="300" height="400" role="img" aria-label="Africa Nordic Network">
+  <defs><mask id="m" maskUnits="userSpaceOnUse" x="140" y="230" width="320" height="410">
+    <path d="M170 250 H430 V410 C430 510 372 572 300 614 C228 572 170 510 170 410 Z" fill="#fff"/>
+    <rect x="247" y="230" width="16" height="410" fill="#000"/>
+    <rect x="140" y="392" width="320" height="16" fill="#000"/>
+    <path fill="#000" d="M255 352 L270.6 384.4 L303 400 L270.6 415.6 L255 448 L239.4 415.6 L207 400 L239.4 384.4Z"/>
+  </mask></defs>
+  <path d="M170 250 H430 V410 C430 510 372 572 300 614 C228 572 170 510 170 410 Z" fill="none" stroke="#F5A800" stroke-width="16" stroke-linejoin="round"/>
+  <path d="M170 250 H430 V410 C430 510 372 572 300 614 C228 572 170 510 170 410 Z" fill="#fff"/>
+  <g mask="url(#m)">
+    <rect x="165" y="245" width="90" height="155" fill="#0E6B43"/>
+    <rect x="255" y="245" width="180" height="155" fill="#1F6FD1"/>
+    <rect x="165" y="400" width="90" height="225" fill="#F5A800"/>
+    <rect x="255" y="400" width="180" height="225" fill="#0A2540"/>
+  </g>
+  <circle cx="255" cy="400" r="6" fill="#F5A800"/>
+  <path d="M170 250 H430 V410 C430 510 372 572 300 614 C228 572 170 510 170 410 Z" fill="none" stroke="#0A2540" stroke-width="4" stroke-linejoin="round"/>
+</svg>

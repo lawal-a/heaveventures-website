@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Join the Network — ANIN</title>
-  <meta name="description" content="Join the African Nordic Innovation Network." />
+  <title>Join the Network — Africa Nordic Network</title>
+  <meta name="description" content="Join Africa Nordic Network." />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -12,8 +12,8 @@
       theme: { extend: {
         fontFamily: { serif: ['Newsreader', 'Georgia', 'serif'] },
         colors: {
-          'nn-bg': '#FFFFFF', 'nn-green': '#008751', 'nn-ice': '#1B4F9C',
-          'nn-gold': '#F5C542', 'nn-cream': '#0B1118'
+          'nn-bg': '#FFFFFF', 'nn-green': '#0E6B43', 'nn-ice': '#1F6FD1',
+          'nn-gold': '#F5A800', 'nn-cream': '#0A2540'
         }
       } }
     }
@@ -23,7 +23,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,300;1,6..72,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;800&family=Newsreader:ital,opsz,wght@1,6..72,300;1,6..72,400&display=swap" rel="stylesheet" />
   <style>
     html { font-size: 16px; }
     @media (min-width:1536px){ html { font-size: 18px; } }
@@ -32,12 +32,13 @@
     @media (min-width:3000px){ html { font-size: 30px; } }
     body { font-family: 'Inter', sans-serif; }
     .font-serif-news { font-family: 'Newsreader', serif; }
+    .font-brand { font-family: 'Outfit', 'Avenir Next', 'Segoe UI', system-ui, sans-serif; }
     .fade-up { opacity:0; transform:translateY(24px); }
     .bg-culture { background-image:url('/bg-culture.svg'); background-size:400px 400px; opacity:.055; }
-    .nn-input { background:#fff; border:1px solid rgba(11,17,24,.2); border-radius:4px; padding:13px 16px; font-size:.875rem; color:#0B1118; width:100%; outline:none; transition:border-color .2s; }
-    .nn-input::placeholder { color: rgba(11,17,24,.4); }
+    .nn-input { background:#fff; border:1px solid rgba(10,37,64,.2); border-radius:4px; padding:13px 16px; font-size:.875rem; color:#0A2540; width:100%; outline:none; transition:border-color .2s; }
+    .nn-input::placeholder { color: rgba(10,37,64,.4); }
     .nn-input:focus { border-color: rgba(27,79,156,.7); }
-    select.nn-input option { background:#fff; color:#0B1118; }
+    select.nn-input option { background:#fff; color:#0A2540; }
   </style>
 </head>
 <body class="bg-nn-bg text-nn-cream antialiased overflow-x-hidden selection:bg-nn-green selection:text-white">
@@ -49,34 +50,12 @@
   <header class="fixed top-0 inset-x-0 z-50 border-b border-nn-cream/10 bg-nn-bg/75 backdrop-blur-md">
     <div class="w-full px-6 md:px-12 lg:px-20 2xl:px-32 h-20 flex items-center justify-between">
       <a href="/" class="flex items-center gap-3">
-        <span class="block w-14 h-14"><svg viewBox="0 0 140 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <g transform="rotate(-24 70 66)">
-    <rect x="68.5" y="8" width="3" height="116" rx="1.5" fill="#0B1118"/>
-    <circle cx="70" cy="7" r="3.2" fill="#0B1118"/>
-    <g>
-      <rect x="26" y="14" width="43" height="30" fill="#0B6B3A"/>
-      <circle cx="47.5" cy="29" r="11" fill="none" stroke="#F5C542" stroke-width="2.4" stroke-dasharray="2.6 1.6"/>
-      <circle cx="47.5" cy="29" r="6.5" fill="#F4F1EA"/>
-      <circle cx="47.5" cy="29" r="3" fill="#0B6B3A"/>
-    </g>
-  </g>
-  <g transform="rotate(24 70 66)">
-    <rect x="68.5" y="8" width="3" height="116" rx="1.5" fill="#0B1118"/>
-    <circle cx="70" cy="7" r="3.2" fill="#0B1118"/>
-    <g>
-      <rect x="71" y="14" width="44" height="30" fill="#14346B"/>
-      <rect x="71" y="25" width="44" height="8" fill="#9CC4F2"/>
-      <rect x="83" y="14" width="8" height="30" fill="#9CC4F2"/>
-      <rect x="71" y="28" width="44" height="2" fill="#F5C542"/>
-      <rect x="86" y="14" width="2" height="30" fill="#F5C542"/>
-    </g>
-  </g>
-</svg></span>
-        <span class="leading-none"><span class="block text-lg font-semibold tracking-[0.18em]">ANIN</span><span class="block text-[10px] uppercase tracking-[0.2em] text-nn-cream/50 mt-1">African Nordic Innovation Network</span></span>
+        <span class="block w-11 h-14"><img src="/anmark.svg" alt="" class="w-full h-full" /></span>
+        <span class="leading-none font-brand text-[17px] tracking-[0.03em]"><span class="block font-extrabold text-nn-cream">AFRICA NORDIC</span><span class="block font-normal text-[#4A6280] mt-0.5">NETWORK</span></span>
       </a>
       <nav class="hidden md:flex items-center gap-9"><a href="/" class="text-sm text-nn-cream/60 hover:text-nn-cream transition-colors">Home</a><a href="/events.html" class="text-sm text-nn-cream/60 hover:text-nn-cream transition-colors">Events</a><a href="/sectors.html" class="text-sm text-nn-cream/60 hover:text-nn-cream transition-colors">Sectors</a><a href="/articles.html" class="text-sm text-nn-cream/60 hover:text-nn-cream transition-colors">Articles</a><a href="/about.html" class="text-sm text-nn-cream/60 hover:text-nn-cream transition-colors">About</a></nav>
       <div class="flex items-center gap-3">
-        <a href="/register" class="hidden md:inline-block bg-nn-green hover:bg-[#00a063] text-white text-xs font-semibold uppercase tracking-widest px-5 py-3 rounded-[4px] transition-colors">Join the Network</a>
+        <a href="/register" class="hidden md:inline-block bg-nn-green hover:bg-[#1859A8] text-white text-xs font-semibold uppercase tracking-widest px-5 py-3 rounded-[4px] transition-colors">Join the Network</a>
         <button id="menu-btn" class="md:hidden p-2" aria-label="Menu"><iconify-icon icon="solar:hamburger-menu-linear" width="24"></iconify-icon></button>
       </div>
     </div>
@@ -90,7 +69,7 @@
   <section class="w-full px-6 md:px-12 lg:px-20 2xl:px-32 pt-20 pb-24 grid md:grid-cols-[1fr_1.1fr] gap-14">
     <div>
       <div class="flex items-center gap-3 mb-6 fade-up"><iconify-icon icon="solar:user-plus-linear" width="18" class="text-nn-ice"></iconify-icon><span class="text-xs uppercase tracking-widest text-nn-cream/65 font-medium">Join the network</span></div>
-      <h1 class="text-5xl md:text-6xl font-normal tracking-tight leading-[1.1] fade-up">Join <br/><span class="font-serif-news italic font-light text-nn-cream/65">ANIN.</span></h1>
+      <h1 class="text-5xl md:text-6xl font-normal tracking-tight leading-[1.1] fade-up">Join <br/><span class="font-serif-news italic font-light text-nn-cream/65">Africa Nordic Network.</span></h1>
       <p class="mt-6 text-nn-cream/55 max-w-md leading-relaxed fade-up">Tell us who you are and what you are looking for. We will contact you when programmes and events that fit open for registration.</p>
     </div>
     <div class="border border-nn-cream/10 hover:border-nn-ice/40 rounded-[4px] bg-nn-bg/60 hover:bg-nn-ice/5 transition-all duration-500 p-8 md:p-10 fade-up">
@@ -104,8 +83,8 @@
         <div class="flex flex-col gap-1.5"><label class="text-[11px] uppercase tracking-widest text-nn-cream/45 font-semibold">Interested in</label>
           <select name="interest" class="nn-input"><option value="">Anything</option><option>Startup delegations</option><option>Events &amp; summits</option><option>Energy sector</option><option>Food &amp; agriculture</option><option>Investment &amp; partnerships</option><option>Articles &amp; insights</option></select></div>
         <div class="flex flex-col gap-1.5"><label class="text-[11px] uppercase tracking-widest text-nn-cream/45 font-semibold">Anything else?</label><textarea name="notes" rows="3" class="nn-input resize-none"></textarea></div>
-        <button type="submit" id="nn-submit" class="bg-nn-green hover:bg-[#00a063] text-white py-4 rounded-[4px] text-sm font-semibold transition-colors flex items-center justify-center gap-2 mt-2"><span id="nn-label">Join the Network</span><iconify-icon icon="solar:arrow-right-linear" width="16"></iconify-icon></button>
-        <p class="text-[11px] text-nn-cream/35 text-center">By submitting you agree to be contacted by the ANIN team. No spam.</p>
+        <button type="submit" id="nn-submit" class="bg-nn-green hover:bg-[#1859A8] text-white py-4 rounded-[4px] text-sm font-semibold transition-colors flex items-center justify-center gap-2 mt-2"><span id="nn-label">Join the Network</span><iconify-icon icon="solar:arrow-right-linear" width="16"></iconify-icon></button>
+        <p class="text-[11px] text-nn-cream/35 text-center">By submitting you agree to be contacted by the Africa Nordic Network team. No spam.</p>
       </form>
       <div id="nn-success" class="hidden flex-col items-center text-center py-12 gap-4">
         <iconify-icon icon="solar:check-circle-linear" width="48" class="text-nn-ice"></iconify-icon>
@@ -140,30 +119,8 @@
   <footer class="relative z-10 border-t border-nn-cream/10 mt-8">
     <div class="w-full px-6 md:px-12 lg:px-20 2xl:px-32 py-14 grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
       <div>
-        <div class="flex items-center gap-3 mb-4"><span class="block w-12 h-12"><svg viewBox="0 0 140 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <g transform="rotate(-24 70 66)">
-    <rect x="68.5" y="8" width="3" height="116" rx="1.5" fill="#0B1118"/>
-    <circle cx="70" cy="7" r="3.2" fill="#0B1118"/>
-    <g>
-      <rect x="26" y="14" width="43" height="30" fill="#0B6B3A"/>
-      <circle cx="47.5" cy="29" r="11" fill="none" stroke="#F5C542" stroke-width="2.4" stroke-dasharray="2.6 1.6"/>
-      <circle cx="47.5" cy="29" r="6.5" fill="#F4F1EA"/>
-      <circle cx="47.5" cy="29" r="3" fill="#0B6B3A"/>
-    </g>
-  </g>
-  <g transform="rotate(24 70 66)">
-    <rect x="68.5" y="8" width="3" height="116" rx="1.5" fill="#0B1118"/>
-    <circle cx="70" cy="7" r="3.2" fill="#0B1118"/>
-    <g>
-      <rect x="71" y="14" width="44" height="30" fill="#14346B"/>
-      <rect x="71" y="25" width="44" height="8" fill="#9CC4F2"/>
-      <rect x="83" y="14" width="8" height="30" fill="#9CC4F2"/>
-      <rect x="71" y="28" width="44" height="2" fill="#F5C542"/>
-      <rect x="86" y="14" width="2" height="30" fill="#F5C542"/>
-    </g>
-  </g>
-</svg></span><span class="font-semibold tracking-[0.18em]">ANIN</span></div>
-        <p class="text-sm text-nn-cream/55 max-w-sm leading-relaxed">African Nordic Innovation Network. An alliance supported by Heave Ventures, connecting founders, investors, government and institutions across Africa and the Nordics.</p>
+        <div class="flex items-center gap-3 mb-4"><span class="block w-9 h-12"><img src="/anmark.svg" alt="" class="w-full h-full" /></span><span class="leading-none font-brand text-base tracking-[0.03em]"><span class="block font-extrabold">AFRICA NORDIC</span><span class="block font-normal text-[#4A6280]">NETWORK</span></span></div>
+        <p class="text-sm text-nn-cream/55 max-w-sm leading-relaxed">Africa Nordic Network. An alliance supported by Heave Ventures, connecting founders, investors, government and institutions across Africa and the Nordics.</p>
       </div>
       <div class="text-sm flex flex-col gap-3 text-nn-cream/60">
         <span class="text-[11px] uppercase tracking-widest text-nn-cream/40">Explore</span>
@@ -176,6 +133,7 @@
         <span>Yaba, Lagos, Nigeria</span>
       </div>
     </div>
+    <div class="border-t border-nn-cream/10 py-8 flex items-center justify-center"><img src="/nordic-swan.png" alt="Nordic cooperation emblem" class="h-12 w-auto" /></div>
     <div class="border-t border-nn-cream/10 py-5 text-center text-xs text-nn-cream/35">&copy; 2026 Heave Ventures. All rights reserved.</div>
   </footer>
   <script>
