@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Research areas | Heave Ventures</title>
+<meta name="description" content="The problems Heave Ventures is studying now: food systems, women-led enterprise, youth and AI skills, energy access, health and trade. Partners can fund an area, share data or bring a venture." />
+<meta property="og:title" content="Research areas | Heave Ventures" />
+<meta property="og:description" content="The problems Heave Ventures is studying now: food systems, women-led enterprise, youth and AI skills, energy access, health and trade. Partners can fund an area, share data or bring a venture." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://heaveventures.com/assets/img/hero-farmer.jpg" />
+<link rel="icon" type="image/png" href="/assets/logos/favicon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: { sans: ['"Red Hat Display"', 'system-ui', 'sans-serif'] },
+        colors: {
+          ink: '#1A1A1A', cream: '#FBFBF6',
+          forest: '#064A0A', leaf: '#1F6B1E', teal: '#0E7A6E', sun: '#FFD54F',
+          mint: '#D8ECD2', butter: '#FEF0C4', lilac: '#EBE1FB', violet: '#6D28D9',
+          aqua: '#D5F2EC', blush: '#FDE0DC', brick: '#B5433C', ochre: '#8A6508',
+          peach: '#FFE2CC', rust: '#B85C10'
+        }
+      }
+    }
+  }
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Red Hat Display', system-ui, sans-serif; background: #FBFBF6; color: #1A1A1A; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  /* Signature notched corners: top-right and bottom-left are cut */
+  .notch    { clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px)); }
+  .notch-sm { clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px)); }
+  .notch-xs { clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 7px 100%, 0 calc(100% - 7px)); }
+  .h-display { letter-spacing: -0.035em; line-height: 1.02; font-weight: 400; }
+  .h-section { letter-spacing: -0.03em; line-height: 1.08; font-weight: 400; }
+  .eyebrow { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; }
+  .btn { display: inline-flex; align-items: center; gap: .5rem; padding: .95rem 1.5rem; font-size: 14px; font-weight: 600; transition: filter .2s, transform .2s; }
+  .btn:hover { filter: brightness(.93); }
+  .btn:focus-visible, a:focus-visible, button:focus-visible { outline: 2px solid #1F6B1E; outline-offset: 3px; }
+  .navlink { font-size: 14px; padding: 4px 2px; border-bottom: 1.5px solid transparent; }
+  .navlink:hover, .navlink.active { border-bottom-color: #1F6B1E; }
+  .bullet { width: 8px; height: 10px; border-radius: 0 100% 0 100%; display: inline-block; flex: none; }
+  .grid > *, .flex > * { min-width: 0; }
+  h1, h2, h3, p { overflow-wrap: break-word; }
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+  /* Home: expanding service cards on large screens */
+  @media (min-width: 1024px) {
+    .wcard { flex: 1; transition: flex .5s ease; }
+    .wcard.active { flex: 2.6; }
+    .wcard:not(.active) .wdetail { display: none; }
+    .wcard:not(.active) .wspacer { min-height: 340px; }
+  }
+  [data-hidden="true"] { display: none !important; }
+</style>
+</head>
+<body>
+
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-3">Skip to content</a>
+<header class="sticky top-0 z-40 bg-cream/95 backdrop-blur border-b border-black/5">
+  <div class="max-w-[1180px] mx-auto px-6 h-[62px] flex items-center justify-between">
+    <a href="/" aria-label="Heave Ventures home"><img src="/assets/logos/heave-dark.png" alt="Heave Ventures" class="h-[22px] w-auto" width="392" height="48" /></a>
+    <nav class="hidden md:flex items-center gap-8" aria-label="Main">
+      <a href="what-we-do.html" class="navlink ">What we do</a><a href="research.html" class="navlink active">Research</a><a href="ventures.html" class="navlink ">Ventures</a><a href="about.html" class="navlink ">About</a>
+      <a href="https://hubone.heaveventures.com" target="_blank" rel="noopener" class="navlink">Book Hub One</a>
+      <a href="mailto:theteam@heaveventures.com" class="btn notch-sm bg-sun text-ink !py-2.5 !px-4 !text-[13px]">Work with us</a>
+    </nav>
+    <button id="menu-btn" class="md:hidden p-2" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <div id="mobile-menu" class="hidden md:hidden border-t border-black/10 bg-cream">
+    <nav class="max-w-[1180px] mx-auto px-6 py-3 flex flex-col text-[15px]" aria-label="Mobile">
+      <a href="what-we-do.html" class="py-3 border-b border-black/10">What we do</a><a href="research.html" class="py-3 border-b border-black/10">Research</a><a href="ventures.html" class="py-3 border-b border-black/10">Ventures</a><a href="about.html" class="py-3 border-b border-black/10">About</a>
+      <a href="https://hubone.heaveventures.com" target="_blank" rel="noopener" class="py-3 border-b border-black/10">Book Hub One</a>
+      <a href="mailto:theteam@heaveventures.com" class="btn notch-sm bg-sun text-ink mt-4 justify-center">Work with us</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="bg-cream">
+  <div class="max-w-[1180px] mx-auto px-6 py-14 md:py-20 grid md:grid-cols-2 gap-10 items-center">
+    <div><h1 class="h-display text-6xl md:text-7xl">Research areas</h1>
+      <p class="mt-7 max-w-md text-[15px] leading-relaxed text-black/75">These are the problems we are studying now. Each one shapes the programs we design, the ventures we incubate and the capital we raise. Partners can fund an area, share data or bring a venture.</p></div>
+    <div class="notch overflow-hidden aspect-[4/3]"><img src="/assets/img/coding.jpg" alt="A developer working at a desk with two screens" class="w-full h-full object-cover" fetchpriority="high" /></div>
+  </div>
+</section>
+<section class="bg-white">
+  <div class="max-w-[1180px] mx-auto px-6 py-16 md:py-20">
+    <div class="grid md:grid-cols-[1fr_auto] gap-8 items-end">
+      <h2 class="h-section text-4xl md:text-5xl">Where the gaps are</h2>
+      <p class="text-sm text-black/70 leading-relaxed max-w-xs">Filter by theme. Each card shows the evidence, what is missing, and the programs it drives.</p>
+    </div>
+    <div class="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filter research areas"><button type="button" data-filter="all" class="fchip notch-sm px-4 py-2.5 text-[13px] font-semibold bg-ink text-white" aria-pressed="true">All areas</button><button type="button" data-filter="food" class="fchip notch-sm px-4 py-2.5 text-[13px] font-semibold bg-[#EEF3E6] text-ink" aria-pressed="false">Food and trade</button><button type="button" data-filter="inclusion" class="fchip notch-sm px-4 py-2.5 text-[13px] font-semibold bg-[#EEF3E6] text-ink" aria-pressed="false">Inclusion</button><button type="button" data-filter="climate" class="fchip notch-sm px-4 py-2.5 text-[13px] font-semibold bg-[#EEF3E6] text-ink" aria-pressed="false">Climate and energy</button><button type="button" data-filter="health" class="fchip notch-sm px-4 py-2.5 text-[13px] font-semibold bg-[#EEF3E6] text-ink" aria-pressed="false">Health</button></div>
+    <div id="areas" class="mt-10 grid md:grid-cols-2 gap-6">
+      <article id="food" data-theme="food" class="area notch bg-white flex flex-col scroll-mt-24 reveal" style="outline:0">
+        <div class="aspect-[16/9] overflow-hidden"><img src="/assets/img/cassava.jpg" alt="Farmers in a cassava field" loading="lazy" class="w-full h-full object-cover" /></div>
+        <div class="p-7" style="background:#D8ECD2">
+          <div class="eyebrow" style="color:#1F6B1E">01 · Food and trade</div>
+          <h3 class="mt-4 text-2xl tracking-tight">Food systems and agri-finance</h3>
+          <div class="mt-3 text-6xl font-semibold tracking-tight leading-none" style="color:#1F6B1E">$73.5B</div>
+          <p class="mt-3 text-sm leading-snug max-w-sm">Finance that small and medium agribusinesses in sub-Saharan Africa need each year but do not get.</p>
+        </div>
+        <div class="p-7 flex-1 flex flex-col text-[15px] leading-relaxed border-x border-b border-black/5">
+          <h4 class="eyebrow" style="color:#1F6B1E">The problem</h4><p class="mt-2 text-black/80">About 309 million people in Africa faced hunger in 2025, one in five (FAO, 2026). Yet about 83% of the finance agribusinesses need goes unmet.</p>
+          <h4 class="eyebrow mt-5" style="color:#1F6B1E">What is missing</h4><p class="mt-2 text-black/80">AgriTechs in the missing middle are too big for grants and too risky for bank loans. Lenders and buyers lack verified data on them.</p>
+          <h4 class="eyebrow mt-5" style="color:#1F6B1E">Programs it drives</h4>
+          <div class="mt-3 flex flex-wrap gap-2"><span class="notch-xs text-[13px] font-medium px-3.5 py-2" style="background:#D8ECD2">AgriTech incubation</span><span class="notch-xs text-[13px] font-medium px-3.5 py-2" style="background:#D8ECD2">Investment readiness on Zimara</span><span class="notch-xs text-[13px] font-medium px-3.5 py-2" style="background:#D8ECD2">Lender-ready pipelines</span></div>
+          <p class="mt-auto pt-6 text-xs text-black/60 border-t border-black/10 mt-6">Source: FAO, 2026</p>
+        </div>
+      </article>
+      <article id="women" data-theme="inclusion" class="area notch bg-white flex flex-col scroll-mt-24 reveal" style="outline:0">
+        <div class="aspect-[16/9] overflow-hidden"><img src="/assets/img/market-street.jpg" alt="A street trader in Nigeria" loading="lazy" class="w-full h-full object-cover" /></div>
+        <div class="p-7" style="background:#FDE0DC">
+          <div class="eyebrow" style="color:#B5433C">02 · Inclusion</div>
+          <h3 class="mt-4 text-2xl tracking-tight">Women-led enterprise</h3>
+          <div class="mt-3 text-6xl font-semibold tracking-tight leading-none" style="color:#B5433C">$42B</div>
+          <p class="mt-3 text-sm leading-snug max-w-sm">Financing gap facing women in Africa, including $15.6B in agriculture alone.</p>
+        </div>
+        <div class="p-7 flex-1 flex flex-col text-[15px] leading-relaxed border-x border-b border-black/5">
+          <h4 class="eyebrow" style="color:#B5433C">The problem</h4><p class="mt-2 text-black/80">Africa has the highest share of women entrepreneurs in the world, yet women-led businesses receive a small share of credit and investment.</p>
+          <h4 class="eyebrow mt-5" style="color:#B5433C">What is missing</h4><p class="mt-2 text-black/80">Lending and investment that relies less on collateral, and founder support designed with women, not just offered to them.</p>
+          <h4 class="eyebrow mt-5" style="color:#B5433C">Programs it drives</h4>
+          <div class="mt-3 flex flex-wrap gap-2"><span class="notch-xs text-[13px] font-medium px-3.5 py-2" style="background:#FDE0DC">Women founder incubation</span><span class="notch-xs text-[13px] font-medium px-3.5 py-2" style="background:#FDE0DC">Lender and investor introductions</span></div>
+          <p class="mt-auto pt-6 text-xs text-black/60 border-t border-black/10 mt-6">Source: African Development Bank, AFAWA</p>
+        </div>
+      </article>
+      <article id="youth" data-theme="inclusion" class="area notch bg-white flex flex-col scroll-mt-24 reveal" style="outline:0">
+        <div class="aspect-[16/9] overflow-hidden"><img src="/assets/img/youth-laptop.jpg" alt="A young man working on a laptop" loading="lazy" class="w-full h-full object-cover" /></div>
+        <div class="p-7" style="background:#EBE1FB">
+          <div class="eyebrow" style="color:#6D28D9">03 · Inclusion</div>
+          <h3 class="mt-4 text-2xl tracking-tight">Youth, jobs and AI skills</h3>
+          <div class="mt-3 text-6xl font-semibold tracking-tight leading-none" style="color:#6D28D9">10–12M</div>
+          <p class="mt-3 text-sm leading-snug max-w-sm">Young Africans entering the labour market each year, for about 3 million formal jobs.</p>
+        </div>
+        <div class="p-7 flex-1 flex flex-col text-[15px] leading-relaxed border-x border-b border-black/5">
+          <h4 class="eyebrow" style="color:#6D28D9">The problem</h4><p class="mt-2 text-black/80">Each year far more young people look for work than there are formal jobs to fill.</p>
+          <h4 class="eyebrow mt-5" style="color:#6D28D9">What is missing</h4><p class="mt-2 text-black/80">Skills that employers and markets pay for now, including AI, and clear routes from a campus idea to a real company.</p>
+          <h4 class="eyebrow mt-5" style="color:#6D28D9">Programs it drives</h4>
+          <div class="mt-3 flex flex-wrap gap-2"><span class="notch-xs text-[13px] font-medium px-3.5 py-2" style="background:#EBE1FB">Campus and youth innovation</span><span class="notch-xs text-[13px] font-medium px-3.5 py-2" style="background:#EBE1FB">AI and business training</span><span class="notch-xs text-[13px] font-medium px-3.5 py-2" style="background:#EBE1FB">Hackathons</span></div>
+          <p class="mt-auto pt-6 text-xs text-black/60 border-t border-black/10 mt-6">Source: African Development Bank and ILO</p>
+        </div>
+      </article>
+      <article id="energy" data-theme="climate" class="area notch bg-white flex flex-col scroll-mt-24 reveal" style="outline:0">
+        <div class="aspect-[16/9] overflow-hidden"><img src="/assets/img/energy.jpg" alt="Silhouettes beside a solar street light" loading="lazy" class="w-full h-full object-cover" /></div>
+        <div class="p-7" style="background:#FEF0C4">
+          <div class="eyebrow" style="color:#8A6508">04 · Climate and energy</div>
+          <h3 class="mt-4 text-2xl tracking-tight">Energy access and climate</h3>
+          <div class="mt-3 text-6xl font-semibold tracking-tight leading-none" style="color:#8A6508">86.8M</div>
+          <p class="mt-3 text-sm leading-snug max-w-sm">Nigerians without electricity in 2023, the largest gap of any country.</p>
+        </div>
+        <div class="p-7 flex-1 flex flex-col text-[15px] leading-relaxed border-x border-b border-black/5">
+          <h4 class="eyebrow" style="color:#8A6508">The problem</h4><p class="mt-2 text-black/80">Nigeria has the world's largest electricity access gap, which holds back homes, clinics, farms and small businesses.</p>
+          <h4 class="eyebrow mt-5" style="color:#8A6508">What is missing</h4><p class="mt-2 text-black/80">Clean and off-grid energy ventures need technical validation, patient capital and links to global energy markets.</p>
+          <h4 class="eyebrow mt-5" style="color:#8A6508">Programs it drives</h4>
+          <div class="mt-3 flex flex-wrap gap-2"><span class="notch-xs text-[13px] font-medium px-3.5 py-2" style="background:#FEF0C4">Energy venture building</span><span class="notch-xs text-[13px] font-medium px-3.5 py-2" style="background:#FEF0C4">Nordic–African links via Africa Nordic Network</span><span class="notch-xs text-[13px] font-medium px-3.5 py-2" style="background:#FEF0C4">Vaasa EnergyWeek delegations</span></div>
+          <p class="mt-auto pt-6 text-xs text-black/60 border-t border-black/10 mt-6">Source: Tracking SDG7: The Energy Progress Report 2025</p>
+        </div>
+      </article>
+      <article id="health" data-theme="health" class="area notch bg-white flex flex-col scroll-mt-24 reveal" style="outline:0">
+        <div class="aspect-[16/9] overflow-hidden"><img src="/assets/img/doctor.jpg" alt="A smiling doctor in a white coat" loading="lazy" class="w-full h-full object-cover" /></div>
+        <div class="p-7" style="background:#D5F2EC">
+          <div class="eyebrow" style="color:#0E7A6E">05 · Health</div>
+          <h3 class="mt-4 text-2xl tracking-tight">Health people can afford</h3>
+          <div class="mt-3 text-6xl font-semibold tracking-tight leading-none" style="color:#0E7A6E">72%</div>
+          <p class="mt-3 text-sm leading-snug max-w-sm">Share of Nigeria's health spending paid out of pocket by households in 2023.</p>
+        </div>
+        <div class="p-7 flex-1 flex flex-col text-[15px] leading-relaxed border-x border-b border-black/5">
+          <h4 class="eyebrow" style="color:#0E7A6E">The problem</h4><p class="mt-2 text-black/80">Health costs push more than one million Nigerians into poverty every year.</p>
+          <h4 class="eyebrow mt-5" style="color:#0E7A6E">What is missing</h4><p class="mt-2 text-black/80">Health ventures need clinical validation and regulatory support. Many health and environmental laws exist on paper but are weakly enforced.</p>
+          <h4 class="eyebrow mt-5" style="color:#0E7A6E">Programs it drives</h4>
+          <div class="mt-3 flex flex-wrap gap-2"><span class="notch-xs text-[13px] font-medium px-3.5 py-2" style="background:#D5F2EC">HealthTech incubation</span><span class="notch-xs text-[13px] font-medium px-3.5 py-2" style="background:#D5F2EC">Clinical specialist network</span><span class="notch-xs text-[13px] font-medium px-3.5 py-2" style="background:#D5F2EC">Compliance and enforcement ventures</span></div>
+          <p class="mt-auto pt-6 text-xs text-black/60 border-t border-black/10 mt-6">Source: WHO Global Health Expenditure Database, via World Bank</p>
+        </div>
+      </article>
+      <article id="trade" data-theme="food" class="area notch bg-white flex flex-col scroll-mt-24 reveal" style="outline:0">
+        <div class="aspect-[16/9] overflow-hidden"><img src="/assets/img/market-crowd.jpg" alt="A busy open-air market" loading="lazy" class="w-full h-full object-cover" /></div>
+        <div class="p-7" style="background:#FFE2CC">
+          <div class="eyebrow" style="color:#B85C10">06 · Food and trade</div>
+          <h3 class="mt-4 text-2xl tracking-tight">Trade and export readiness</h3>
+          <div class="mt-3 text-6xl font-semibold tracking-tight leading-none" style="color:#B85C10">14.4%</div>
+          <p class="mt-3 text-sm leading-snug max-w-sm">Share of Africa's trade that happens between African countries. Africa makes up 3.3% of world exports.</p>
+        </div>
+        <div class="p-7 flex-1 flex flex-col text-[15px] leading-relaxed border-x border-b border-black/5">
+          <h4 class="eyebrow" style="color:#B85C10">The problem</h4><p class="mt-2 text-black/80">African producers capture a small share of world trade, and little of it moves between African countries.</p>
+          <h4 class="eyebrow mt-5" style="color:#B85C10">What is missing</h4><p class="mt-2 text-black/80">Help meeting export quality and traceability standards, reliable logistics, and verified supply that buyers can trust.</p>
+          <h4 class="eyebrow mt-5" style="color:#B85C10">Programs it drives</h4>
+          <div class="mt-3 flex flex-wrap gap-2"><span class="notch-xs text-[13px] font-medium px-3.5 py-2" style="background:#FFE2CC">Export-readiness ventures</span><span class="notch-xs text-[13px] font-medium px-3.5 py-2" style="background:#FFE2CC">Cross-border trade platforms</span></div>
+          <p class="mt-auto pt-6 text-xs text-black/60 border-t border-black/10 mt-6">Source: Afreximbank, African Trade Report 2025</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="bg-cream">
+  <div class="max-w-[1180px] mx-auto px-6 py-20 md:py-24">
+    <h2 class="h-section text-4xl md:text-5xl reveal">How to work with us</h2>
+    <div class="mt-10 grid md:grid-cols-3 gap-4">
+      <div class="notch bg-sun p-7 min-h-[200px] flex flex-col reveal"><div class="text-xs font-semibold">01</div>
+        <h3 class="mt-4 text-2xl tracking-tight">Fund a program</h3><p class="mt-3 text-sm leading-relaxed text-black/80">Back a cohort, a prize or a pilot in one of these areas. We design it, run it and measure it.</p>
+        <a href="mailto:theteam@heaveventures.com?subject=Fund%20a%20program" class="mt-auto pt-5 text-sm font-semibold">Get in touch →</a></div>
+      <div class="notch bg-[#A8DAC8] p-7 min-h-[200px] flex flex-col reveal"><div class="text-xs font-semibold">02</div>
+        <h3 class="mt-4 text-2xl tracking-tight">Share data or research</h3><p class="mt-3 text-sm leading-relaxed text-black/80">Bring datasets, field studies or expert time. We credit every contribution in our briefs.</p>
+        <a href="mailto:theteam@heaveventures.com?subject=Share%20data%20or%20research" class="mt-auto pt-5 text-sm font-semibold">Get in touch →</a></div>
+      <div class="notch bg-[#F8B4B0] p-7 min-h-[200px] flex flex-col reveal"><div class="text-xs font-semibold">03</div>
+        <h3 class="mt-4 text-2xl tracking-tight">Bring a venture</h3><p class="mt-3 text-sm leading-relaxed text-black/80">Building something that answers one of these problems? Tell us about it.</p>
+        <a href="mailto:theteam@heaveventures.com?subject=Bring%20a%20venture" class="mt-auto pt-5 text-sm font-semibold">Get in touch →</a></div></div>
+  </div>
+</section>
+
+<section class="bg-forest text-white">
+  <div class="max-w-[1180px] mx-auto px-6 py-20 md:py-24 reveal">
+    <h2 class="h-section text-4xl md:text-5xl">Suggest a research area</h2>
+    <p class="mt-5 max-w-md text-white/75 leading-relaxed">We add new areas when the evidence is strong and a partner wants to act on it.</p>
+    <div class="mt-9 flex flex-wrap gap-3">
+      <a href="mailto:theteam@heaveventures.com?subject=Suggest%20a%20research%20area" class="btn notch-sm bg-sun text-ink">Suggest an area <span aria-hidden="true">→</span></a>
+      <a href="tel:+2349022618668" class="btn notch-sm bg-white text-forest">+234 902 261 8668</a>
+    </div>
+    <p class="mt-8 text-sm text-white/65">theteam@heaveventures.com · Hub One, Yaba, Lagos</p>
+  </div>
+</section>
+
+</main>
+<footer class="bg-[#1A1A1A] text-white">
+  <div class="max-w-[1180px] mx-auto px-6 pt-14 pb-8">
+    <div class="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr_1.2fr]">
+      <div>
+        <img src="/assets/logos/heave-white.png" alt="Heave Ventures" class="h-[22px] w-auto" width="392" height="48" />
+        <p class="mt-5 text-sm text-white/65 leading-relaxed max-w-[260px]">Impact innovation firm for emerging markets. Research, advisory, venture building and investment.</p>
+      </div>
+      <div>
+        <h3 class="eyebrow text-sun">Pages</h3>
+        <ul class="mt-5 space-y-3 text-sm text-white/80">
+          <li><a class="hover:text-white" href="what-we-do.html">What we do</a></li>
+          <li><a class="hover:text-white" href="research.html">Research</a></li>
+          <li><a class="hover:text-white" href="ventures.html">Ventures</a></li>
+          <li><a class="hover:text-white" href="about.html">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="eyebrow text-sun">Portfolio</h3>
+        <ul class="mt-5 space-y-3 text-sm text-white/80">
+          <li><a href="https://krated.africa" target="_blank" rel="noopener" aria-label="Krated"><img src="/assets/logos/krated-white.png" alt="Krated" class="h-[26px] w-auto" /></a></li>
+          <li><a href="https://cratewings.com" target="_blank" rel="noopener" aria-label="CrateWings"><img src="/assets/logos/cratewings-white.png" alt="CrateWings" class="h-[26px] w-auto" /></a></li>
+          <li><a class="hover:text-white" href="ventures.html">And many more</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="eyebrow text-sun">Platforms</h3>
+        <ul class="mt-5 space-y-3 text-sm text-white/80">
+          <li><a class="hover:text-white" href="https://zimara.org" target="_blank" rel="noopener">Zimara</a></li>
+          <li><a class="hover:text-white" href="https://myventureos.com" target="_blank" rel="noopener">VentureOS</a></li>
+          <li><a class="hover:text-white" href="https://hubone.heaveventures.com" target="_blank" rel="noopener">Hub One</a></li>
+          <li><a class="hover:text-white" href="ventures.html#hub-one">Back office</a></li>
+          <li><a class="hover:text-white" href="https://anin.heaveventures.com" target="_blank" rel="noopener">Africa Nordic Network</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="eyebrow text-sun">Contact</h3>
+        <ul class="mt-5 space-y-3 text-sm text-white/80">
+          <li><a class="hover:text-white break-all" href="mailto:theteam@heaveventures.com">theteam@heaveventures.com</a></li>
+          <li><a class="hover:text-white" href="tel:+2349022618668">+234 902 261 8668</a></li>
+          <li>Hub One, Yaba, Lagos</li>
+        </ul>
+      </div>
+    </div>
+    <div class="mt-12 pt-6 border-t border-white/10 flex flex-wrap justify-between gap-3 text-xs text-white/60">
+      <span>© 2026 Heave Ventures</span><a href="/" class="hover:text-white">heaveventures.com</a>
+    </div>
+    <p class="mt-3 text-[11px] text-white/45 leading-relaxed">Photos via Pexels by Achor David, Victor Chijioke, David Iloba, Popoola Bolaji, Carmel Nsenga, Mad Knoxx Deluxe, Triple Lens Photography, Naboth Otieno and Ninthgrid.</p>
+  </div>
+</footer>
+<script>
+  // Mobile menu
+  const mb = document.getElementById('menu-btn'), mm = document.getElementById('mobile-menu');
+  mb.addEventListener('click', () => { const o = mm.classList.toggle('hidden') === false; mb.setAttribute('aria-expanded', o); });
+  // Scroll reveal
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  
+  // Research filter
+  const fchips = [...document.querySelectorAll('.fchip')], areas = [...document.querySelectorAll('.area')];
+  fchips.forEach(b => b.addEventListener('click', () => {
+    const f = b.dataset.filter;
+    fchips.forEach(x => { const on = x === b; x.setAttribute('aria-pressed', on); x.classList.toggle('bg-ink', on); x.classList.toggle('text-white', on); x.classList.toggle('bg-[#EEF3E6]', !on); x.classList.toggle('text-ink', !on); });
+    areas.forEach(a => a.dataset.hidden = (f !== 'all' && a.dataset.theme !== f));
+  }));
+  if (location.hash) { const t = document.querySelector(location.hash); if (t) setTimeout(() => t.scrollIntoView(), 50); }
+
+</script>
+</body>
+</html>

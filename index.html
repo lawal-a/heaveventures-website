@@ -1,993 +1,309 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Heave Ventures — Africa's Innovation Infrastructure</title>
-  <meta name="description" content="Heave Ventures designs, builds and operates Africa's innovation infrastructure — connecting the continent's largest institutions to the startup ecosystems solving their hardest problems." />
-
-  <link rel="icon" type="image/png" href="logo-dark.png" />
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { serif: ['Newsreader', 'Georgia', 'serif'] },
-          colors: {
-            'hv-green':  '#1F6B3A',
-            'hv-cream':  '#F5F0E6',
-            'hv-sage':   '#EDF5EF',
-            'hv-dark':   '#0E0E0E',
-          }
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Heave Ventures | Impact innovation for emerging markets</title>
+<meta name="description" content="Heave Ventures is an impact innovation firm for emerging markets. We work with public, private and philanthropic partners through research, advisory, venture building and investment." />
+<meta property="og:title" content="Heave Ventures | Impact innovation for emerging markets" />
+<meta property="og:description" content="Heave Ventures is an impact innovation firm for emerging markets. We work with public, private and philanthropic partners through research, advisory, venture building and investment." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://heaveventures.com/assets/img/hero-farmer.jpg" />
+<link rel="icon" type="image/png" href="/assets/logos/favicon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: { sans: ['"Red Hat Display"', 'system-ui', 'sans-serif'] },
+        colors: {
+          ink: '#1A1A1A', cream: '#FBFBF6',
+          forest: '#064A0A', leaf: '#1F6B1E', teal: '#0E7A6E', sun: '#FFD54F',
+          mint: '#D8ECD2', butter: '#FEF0C4', lilac: '#EBE1FB', violet: '#6D28D9',
+          aqua: '#D5F2EC', blush: '#FDE0DC', brick: '#B5433C', ochre: '#8A6508',
+          peach: '#FFE2CC', rust: '#B85C10'
         }
       }
     }
-  </script>
-
-  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet" />
-
-  <style>
-    body { font-family: 'Inter', sans-serif; }
-    .font-serif-news { font-family: 'Newsreader', serif; }
-
-    /* Blob morphing */
-    @keyframes blob {
-      0%,100% { border-radius: 62% 38% 46% 54% / 60% 44% 56% 40%; transform: translate(0,0) scale(1); }
-      33%      { border-radius: 40% 60% 54% 46% / 48% 58% 42% 52%; transform: translate(8px,-12px) scale(1.04); }
-      66%      { border-radius: 54% 46% 38% 62% / 40% 54% 46% 60%; transform: translate(-6px,8px) scale(0.97); }
-    }
-    @keyframes float-slow {
-      0%,100% { transform: translateY(0) rotate(0deg); }
-      50%      { transform: translateY(-18px) rotate(6deg); }
-    }
-    @keyframes float-med {
-      0%,100% { transform: translateY(0) rotate(0deg); }
-      50%      { transform: translateY(-10px) rotate(-8deg); }
-    }
-    @keyframes spin-slow { to { transform: rotate(360deg); } }
-
-    /* Modal */
-    #contact-modal.open { display: flex; }
-
-    /* Form inputs */
-    .hv-input {
-      background: #F8F7F4;
-      border: 1px solid rgba(0,0,0,0.1);
-      border-radius: 4px;
-      padding: 12px 16px;
-      font-size: 0.875rem;
-      color: #0E0E0E;
-      width: 100%;
-      outline: none;
-      transition: border-color 0.2s, background 0.2s;
-      font-family: 'Inter', sans-serif;
-    }
-    .hv-input::placeholder { color: rgba(14,14,14,0.35); }
-    .hv-input:focus { border-color: #1F6B3A; background: #fff; }
-    select.hv-input option { background: #fff; color: #0E0E0E; }
-  </style>
+  }
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Red Hat Display', system-ui, sans-serif; background: #FBFBF6; color: #1A1A1A; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  /* Signature notched corners: top-right and bottom-left are cut */
+  .notch    { clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px)); }
+  .notch-sm { clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px)); }
+  .notch-xs { clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 7px 100%, 0 calc(100% - 7px)); }
+  .h-display { letter-spacing: -0.035em; line-height: 1.02; font-weight: 400; }
+  .h-section { letter-spacing: -0.03em; line-height: 1.08; font-weight: 400; }
+  .eyebrow { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; }
+  .btn { display: inline-flex; align-items: center; gap: .5rem; padding: .95rem 1.5rem; font-size: 14px; font-weight: 600; transition: filter .2s, transform .2s; }
+  .btn:hover { filter: brightness(.93); }
+  .btn:focus-visible, a:focus-visible, button:focus-visible { outline: 2px solid #1F6B1E; outline-offset: 3px; }
+  .navlink { font-size: 14px; padding: 4px 2px; border-bottom: 1.5px solid transparent; }
+  .navlink:hover, .navlink.active { border-bottom-color: #1F6B1E; }
+  .bullet { width: 8px; height: 10px; border-radius: 0 100% 0 100%; display: inline-block; flex: none; }
+  .grid > *, .flex > * { min-width: 0; }
+  h1, h2, h3, p { overflow-wrap: break-word; }
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+  /* Home: expanding service cards on large screens */
+  @media (min-width: 1024px) {
+    .wcard { flex: 1; transition: flex .5s ease; }
+    .wcard.active { flex: 2.6; }
+    .wcard:not(.active) .wdetail { display: none; }
+    .wcard:not(.active) .wspacer { min-height: 340px; }
+  }
+  [data-hidden="true"] { display: none !important; }
+</style>
 </head>
+<body>
 
-<body class="bg-white text-[#0E0E0E] antialiased overflow-x-hidden selection:bg-[#1F6B3A] selection:text-white">
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-3">Skip to content</a>
+<header class="sticky top-0 z-40 bg-cream/95 backdrop-blur border-b border-black/5">
+  <div class="max-w-[1180px] mx-auto px-6 h-[62px] flex items-center justify-between">
+    <a href="/" aria-label="Heave Ventures home"><img src="/assets/logos/heave-dark.png" alt="Heave Ventures" class="h-[22px] w-auto" width="392" height="48" /></a>
+    <nav class="hidden md:flex items-center gap-8" aria-label="Main">
+      <a href="what-we-do.html" class="navlink ">What we do</a><a href="research.html" class="navlink ">Research</a><a href="ventures.html" class="navlink ">Ventures</a><a href="about.html" class="navlink ">About</a>
+      <a href="https://hubone.heaveventures.com" target="_blank" rel="noopener" class="navlink">Book Hub One</a>
+      <a href="mailto:theteam@heaveventures.com" class="btn notch-sm bg-sun text-ink !py-2.5 !px-4 !text-[13px]">Work with us</a>
+    </nav>
+    <button id="menu-btn" class="md:hidden p-2" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <div id="mobile-menu" class="hidden md:hidden border-t border-black/10 bg-cream">
+    <nav class="max-w-[1180px] mx-auto px-6 py-3 flex flex-col text-[15px]" aria-label="Mobile">
+      <a href="what-we-do.html" class="py-3 border-b border-black/10">What we do</a><a href="research.html" class="py-3 border-b border-black/10">Research</a><a href="ventures.html" class="py-3 border-b border-black/10">Ventures</a><a href="about.html" class="py-3 border-b border-black/10">About</a>
+      <a href="https://hubone.heaveventures.com" target="_blank" rel="noopener" class="py-3 border-b border-black/10">Book Hub One</a>
+      <a href="mailto:theteam@heaveventures.com" class="btn notch-sm bg-sun text-ink mt-4 justify-center">Work with us</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
 
-  <!-- ══════════════════ MODAL ══════════════════ -->
-  <div id="contact-modal" class="fixed inset-0 z-[200] hidden items-center justify-center p-4 md:p-8">
-    <div id="modal-backdrop" class="absolute inset-0 bg-black/50 backdrop-blur-sm"></div>
-    <div class="relative w-full max-w-2xl bg-white border border-black/8 rounded-[6px] overflow-hidden shadow-2xl">
-
-      <button id="modal-close" class="absolute top-5 right-5 text-black/30 hover:text-black transition-colors z-10">
-        <iconify-icon icon="solar:close-circle-linear" width="22"></iconify-icon>
-      </button>
-
-      <div class="border-b border-black/8 px-8 pt-8 pb-6">
-        <div class="flex items-center gap-2 mb-2">
-          <div class="w-1.5 h-1.5 rounded-full bg-[#1F6B3A]"></div>
-          <span class="text-[11px] uppercase tracking-widest text-[#1F6B3A] font-semibold">Get In Touch</span>
-        </div>
-        <h3 class="text-xl font-semibold text-[#0E0E0E]">Let's build together</h3>
+<section class="bg-cream">
+  <div class="max-w-[1180px] mx-auto px-6 pt-14 md:pt-20 pb-20 md:pb-28 grid md:grid-cols-2 gap-12 items-center">
+    <div>
+      <h1 class="h-display text-[44px] sm:text-6xl md:text-[68px]">We enable innovation for underserved people and the planet.</h1>
+      <p class="mt-7 max-w-md text-[15px] leading-relaxed text-black/75">Heave Ventures is an impact innovation firm for emerging markets. We work with public, private and philanthropic partners through research, advisory, venture building and investment.</p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <a href="research.html" class="btn notch-sm bg-leaf text-white">Explore our research</a>
+        <a href="mailto:theteam@heaveventures.com" class="btn notch-sm bg-sun text-ink">Work with us</a>
       </div>
+    </div>
+    <div class="notch overflow-hidden aspect-[4/3]"><img src="/assets/img/hero-farmer.jpg" alt="A smiling farmer holding sacks of produce in a field of tomatoes" class="w-full h-full object-cover" fetchpriority="high" /></div>
+  </div>
+</section>
 
-      <div class="grid grid-cols-1 md:grid-cols-2">
-        <div class="p-8 border-b md:border-b-0 md:border-r border-black/8 flex flex-col gap-5 bg-[#F8F7F4]">
-          <div class="w-9 h-9 rounded-[4px] bg-[#1F6B3A]/10 flex items-center justify-center">
-            <iconify-icon icon="solar:letter-linear" width="18" class="text-[#1F6B3A]"></iconify-icon>
-          </div>
-          <div>
-            <h4 class="text-sm font-semibold text-[#0E0E0E] mb-1.5">Email Directly</h4>
-            <p class="text-xs text-black/50 leading-relaxed">Opens your email client with a ready-to-send message.</p>
-          </div>
-          <p class="text-xs font-semibold text-[#1F6B3A]">theteam@heaveventures.com</p>
-          <a href="mailto:theteam@heaveventures.com?subject=Enquiry via heaveventures.com&body=Hi Heave Ventures team,%0D%0A%0D%0AI would like to discuss working together.%0D%0A%0D%0AName:%0D%0ACompany:%0D%0AHow can you help me:%0D%0A"
-             class="mt-auto bg-[#0E0E0E] hover:bg-[#1F6B3A] text-white px-5 py-3 rounded-[4px] text-xs font-semibold transition-colors flex items-center gap-2 w-fit">
-            Open Email Client <iconify-icon icon="solar:arrow-right-up-linear" width="14"></iconify-icon>
-          </a>
+<section class="bg-white" id="what-we-do">
+  <div class="max-w-[1180px] mx-auto px-6 py-20 md:py-24">
+    <h2 class="h-section text-4xl md:text-5xl reveal">What we do</h2>
+    <div id="wcards" class="mt-10 flex flex-col lg:flex-row gap-3">
+      <article class="wcard notch bg-teal text-white p-7 flex flex-col active" tabindex="0" aria-label="Research">
+        <div class="text-xs font-semibold tracking-wider">01</div>
+        <h3 class="mt-3 text-2xl leading-tight tracking-tight">Research</h3>
+        <div class="wspacer flex-1"></div>
+        <div class="wdetail mt-10">
+          <p class="text-2xl leading-snug tracking-tight">Understand the problem before funding a solution.</p>
+          <p class="mt-4 text-sm opacity-85 leading-relaxed">We map markets, users and ecosystems with real data, and design the monitoring and evaluation that proves what worked.</p>
+          <ul class="mt-6 space-y-2.5 text-sm"><li class="flex items-center gap-3"><span class="bullet" style="background:#fff"></span>Ecosystem and market mapping</li><li class="flex items-center gap-3"><span class="bullet" style="background:#fff"></span>Field and user research</li><li class="flex items-center gap-3"><span class="bullet" style="background:#fff"></span>Monitoring and evaluation</li></ul>
+          <a href="what-we-do.html#research" class="inline-block mt-7 text-sm font-semibold underline underline-offset-4 text-white">How we do it →</a>
         </div>
-
-        <div class="p-8 flex flex-col gap-4">
-          <div class="w-9 h-9 rounded-[4px] bg-[#1F6B3A]/10 flex items-center justify-center">
-            <iconify-icon icon="solar:document-text-linear" width="18" class="text-[#1F6B3A]"></iconify-icon>
-          </div>
-          <h4 class="text-sm font-semibold text-[#0E0E0E]">Send a Message</h4>
-          <form id="contact-form" class="flex flex-col gap-3">
-            <input name="name"    type="text"  placeholder="Your name"              required class="hv-input" />
-            <input name="email"   type="email" placeholder="Email address"          required class="hv-input" />
-            <input name="company" type="text"  placeholder="Company / Organisation"          class="hv-input" />
-            <select name="interest" class="hv-input">
-              <option value="">How can we help?</option>
-              <option>Project Delivery</option>
-              <option>Program Management</option>
-              <option>Hub / Labs Management</option>
-              <option>Event Management</option>
-              <option>Platform Development</option>
-              <option>AI-Native Implementation</option>
-              <option>Other</option>
-            </select>
-            <textarea name="message" placeholder="Brief message..." rows="3" class="hv-input resize-none"></textarea>
-            <button type="submit" id="form-submit"
-              class="bg-[#1F6B3A] hover:bg-[#186030] text-white px-5 py-3 rounded-[4px] text-xs font-semibold transition-colors flex items-center justify-center gap-2">
-              <span id="btn-label">Send Message</span>
-              <iconify-icon icon="solar:arrow-right-linear" width="14"></iconify-icon>
-            </button>
-          </form>
-          <div id="form-success" class="hidden flex-col items-center text-center py-6 gap-3">
-            <iconify-icon icon="solar:check-circle-linear" width="36" class="text-[#1F6B3A]"></iconify-icon>
-            <p class="text-[#0E0E0E] font-semibold text-sm">Message sent!</p>
-            <p class="text-xs text-black/45">We'll be in touch within 24 hours.</p>
-          </div>
+      </article>
+      <article class="wcard notch bg-butter text-ink p-7 flex flex-col " tabindex="0" aria-label="Advisory">
+        <div class="text-xs font-semibold tracking-wider">02</div>
+        <h3 class="mt-3 text-2xl leading-tight tracking-tight">Advisory</h3>
+        <div class="wspacer flex-1"></div>
+        <div class="wdetail mt-10">
+          <p class="text-2xl leading-snug tracking-tight">Programs that lead to real deals and lasting results.</p>
+          <p class="mt-4 text-sm opacity-85 leading-relaxed">We design and run innovation programs for corporates, governments and development partners.</p>
+          <ul class="mt-6 space-y-2.5 text-sm"><li class="flex items-center gap-3"><span class="bullet" style="background:#8A6508"></span>Open innovation strategy</li><li class="flex items-center gap-3"><span class="bullet" style="background:#8A6508"></span>Program design and management</li><li class="flex items-center gap-3"><span class="bullet" style="background:#8A6508"></span>Investment readiness training</li></ul>
+          <a href="what-we-do.html#advisory" class="inline-block mt-7 text-sm font-semibold underline underline-offset-4 text-ink">How we do it →</a>
         </div>
-      </div>
+      </article>
+      <article class="wcard notch bg-mint text-ink p-7 flex flex-col " tabindex="0" aria-label="Venture studio">
+        <div class="text-xs font-semibold tracking-wider">03</div>
+        <h3 class="mt-3 text-2xl leading-tight tracking-tight">Venture studio</h3>
+        <div class="wspacer flex-1"></div>
+        <div class="wdetail mt-10">
+          <p class="text-2xl leading-snug tracking-tight">We incubate founders from idea to first revenue.</p>
+          <p class="mt-4 text-sm opacity-85 leading-relaxed">Our studio supports founders at the earliest stage, before most investors get involved.</p>
+          <ul class="mt-6 space-y-2.5 text-sm"><li class="flex items-center gap-3"><span class="bullet" style="background:#1F6B1E"></span>Incubation for early-stage startups</li><li class="flex items-center gap-3"><span class="bullet" style="background:#1F6B1E"></span>Product and tech build</li><li class="flex items-center gap-3"><span class="bullet" style="background:#1F6B1E"></span>First customers and first revenue</li></ul>
+          <a href="what-we-do.html#venture-studio" class="inline-block mt-7 text-sm font-semibold underline underline-offset-4 text-ink">How we do it →</a>
+        </div>
+      </article>
+      <article class="wcard notch bg-lilac text-ink p-7 flex flex-col " tabindex="0" aria-label="Investment">
+        <div class="text-xs font-semibold tracking-wider">04</div>
+        <h3 class="mt-3 text-2xl leading-tight tracking-tight">Investment</h3>
+        <div class="wspacer flex-1"></div>
+        <div class="wdetail mt-10">
+          <p class="text-2xl leading-snug tracking-tight">Capital that follows proven work.</p>
+          <p class="mt-4 text-sm opacity-85 leading-relaxed">We back the founders we know best with seed grants, and design fund and blended-finance structures.</p>
+          <ul class="mt-6 space-y-2.5 text-sm"><li class="flex items-center gap-3"><span class="bullet" style="background:#6D28D9"></span>Seed grants for incubated startups</li><li class="flex items-center gap-3"><span class="bullet" style="background:#6D28D9"></span>Fund and blended-finance design</li><li class="flex items-center gap-3"><span class="bullet" style="background:#6D28D9"></span>Deal-ready venture pipelines</li></ul>
+          <a href="what-we-do.html#investment" class="inline-block mt-7 text-sm font-semibold underline underline-offset-4 text-ink">How we do it →</a>
+        </div>
+      </article>
     </div>
   </div>
+</section>
 
-  <!-- ══════════════════ HEADER ══════════════════ -->
-  <header id="nav" class="sticky top-0 z-40 w-full border-b border-black/8 bg-white/90 backdrop-blur-md transition-shadow duration-300">
-    <div class="max-w-[1400px] mx-auto px-6 md:px-12 flex items-center justify-between h-[72px]">
-
-      <a href="#" class="flex items-center">
-        <img src="logo-dark.png" alt="Heave Ventures" class="h-9 w-auto" />
-      </a>
-
-      <nav class="hidden md:flex items-center gap-9 text-sm text-black/55 font-medium">
-        <a href="#about"    class="hover:text-[#1F6B3A] transition-colors">About</a>
-        <a href="#services" class="hover:text-[#1F6B3A] transition-colors">Services</a>
-        <a href="#approach" class="hover:text-[#1F6B3A] transition-colors">Approach</a>
-        <a href="#clients"  class="hover:text-[#1F6B3A] transition-colors">Clients</a>
-        <a href="#work"     class="hover:text-[#1F6B3A] transition-colors">Work</a>
-      </nav>
-
-      <button data-modal="contact"
-        class="hidden md:flex items-center gap-2 bg-[#1F6B3A] hover:bg-[#186030] text-white text-xs font-semibold uppercase tracking-widest px-6 py-2.5 rounded-[4px] transition-colors cursor-pointer">
-        Let's Build
-      </button>
-
-      <button id="menu-btn" class="md:hidden text-[#0E0E0E] p-1">
-        <iconify-icon icon="solar:hamburger-menu-linear" width="24"></iconify-icon>
-      </button>
-    </div>
-
-    <div id="mobile-menu" class="hidden md:hidden border-t border-black/8 px-6 py-4 bg-white">
-      <nav class="flex flex-col text-sm text-black/60">
-        <a href="#about"    class="py-3 border-b border-black/6 hover:text-[#1F6B3A] transition-colors">About</a>
-        <a href="#services" class="py-3 border-b border-black/6 hover:text-[#1F6B3A] transition-colors">Services</a>
-        <a href="#approach" class="py-3 border-b border-black/6 hover:text-[#1F6B3A] transition-colors">Approach</a>
-        <a href="#clients"  class="py-3 border-b border-black/6 hover:text-[#1F6B3A] transition-colors">Clients</a>
-        <a href="#work"     class="py-3 border-b border-black/6 hover:text-[#1F6B3A] transition-colors">Work</a>
-        <button data-modal="contact" class="py-3 text-[#1F6B3A] font-semibold text-left cursor-pointer">Let's Build →</button>
-      </nav>
-    </div>
-  </header>
-
-  <!-- ══════════════════ HERO ══════════════════ -->
-  <section class="relative min-h-[92vh] flex items-center overflow-hidden bg-white">
-
-    <!-- Dynamic background -->
-    <div class="absolute inset-0 pointer-events-none">
-      <!-- Dot grid -->
-      <div class="absolute inset-0 opacity-[0.055]"
-           style="background-image:radial-gradient(#0E0E0E 1px,transparent 1px);background-size:30px 30px;"></div>
-      <!-- Primary blob -->
-      <div class="absolute top-[-8%] right-[-4%] w-[580px] h-[580px] bg-[#1F6B3A]/10 blur-[90px]"
-           style="animation:blob 9s ease-in-out infinite;"></div>
-      <!-- Secondary blob -->
-      <div class="absolute bottom-[-5%] left-[-2%] w-[380px] h-[380px] bg-[#1F6B3A]/7 blur-[70px]"
-           style="animation:blob 13s ease-in-out infinite reverse 3s;"></div>
-      <!-- Floating shapes -->
-      <div class="absolute top-[22%] right-[12%] w-14 h-14 border-2 border-[#1F6B3A]/15 rounded-[4px]"
-           style="animation:float-slow 7s ease-in-out infinite;"></div>
-      <div class="absolute top-[55%] right-[6%] w-7 h-7 bg-[#1F6B3A]/10 rounded-full"
-           style="animation:float-med 5s ease-in-out infinite;"></div>
-      <div class="absolute top-[38%] left-[3%] w-10 h-10 border border-[#1F6B3A]/12 rotate-45"
-           style="animation:float-slow 9s ease-in-out infinite 2s;"></div>
-      <div class="absolute top-[70%] left-[20%] w-5 h-5 bg-[#1F6B3A]/8 rounded-full"
-           style="animation:float-med 6s ease-in-out infinite 1s;"></div>
-      <!-- Spinning ring -->
-      <div class="absolute top-[15%] right-[30%] w-20 h-20 border border-dashed border-[#1F6B3A]/12 rounded-full"
-           style="animation:spin-slow 18s linear infinite;"></div>
-    </div>
-
-    <div class="relative z-10 max-w-[1400px] mx-auto px-6 md:px-12 w-full py-24 md:py-32">
-      <div class="flex flex-col lg:flex-row justify-between gap-16 lg:gap-8 items-start">
-
-        <div class="lg:w-[58%]">
-          <h1 class="text-5xl md:text-[4.5rem] lg:text-[5rem] font-bold tracking-tight leading-[1.04] mb-8 text-[#0E0E0E]">
-            <span class="overflow-hidden inline-block pb-1"><span class="reveal-word inline-block">We design,</span></span>
-            <span class="overflow-hidden inline-block pb-1"><span class="reveal-word inline-block"> build and</span></span><br class="hidden sm:block"/>
-            <span class="overflow-hidden inline-block pb-1"><span class="reveal-word inline-block">operate Africa's</span></span><br/>
-            <span class="overflow-hidden inline-block pb-1"><span class="reveal-word inline-block">innovation</span></span>
-            <span class="overflow-hidden inline-block pb-1">
-              <span class="reveal-word inline-block font-serif-news italic font-light text-[#1F6B3A]">infrastructure.</span>
-            </span>
-          </h1>
-
-          <p class="text-lg md:text-xl text-black/55 max-w-xl leading-relaxed mb-12 fade-up">
-            Connecting the continent's largest institutions to the startup and talent ecosystems solving their hardest problems, across Nigeria, Francophone West Africa and East Africa.
-          </p>
-
-          <div class="flex flex-wrap gap-4 fade-up">
-            <a href="#work"
-               class="bg-[#0E0E0E] hover:bg-[#1F6B3A] text-white px-8 py-4 rounded-[4px] text-sm font-semibold transition-colors flex items-center gap-2.5">
-              Explore Our Work
-              <iconify-icon icon="solar:arrow-right-linear" width="17"></iconify-icon>
-            </a>
-            <button data-modal="contact"
-               class="border-2 border-[#1F6B3A] text-[#1F6B3A] hover:bg-[#1F6B3A] hover:text-white px-8 py-4 rounded-[4px] text-sm font-semibold transition-all cursor-pointer flex items-center gap-2">
-              Let's Build Together
-            </button>
-          </div>
-        </div>
-
-        <!-- Stats -->
-        <div class="lg:w-[30%] flex flex-col gap-8 lg:pt-4">
-          <div class="fade-up border-l-2 border-[#1F6B3A]/30 pl-6">
-            <p class="text-[11px] uppercase tracking-widest text-black/40 font-semibold mb-1">Years of Open Innovation</p>
-            <div class="font-serif-news italic font-light text-[#0E0E0E] tracking-tight flex items-baseline gap-0.5 text-[4.5rem] leading-none">
-              7<span class="text-[2.5rem] text-[#1F6B3A] font-bold not-italic" style="font-family:'Inter',sans-serif">+</span>
-            </div>
-          </div>
-          <div class="fade-up border-l-2 border-[#1F6B3A]/30 pl-6">
-            <p class="text-[11px] uppercase tracking-widest text-black/40 font-semibold mb-1">Startups in Community</p>
-            <div class="font-serif-news italic font-light text-[#0E0E0E] tracking-tight flex items-baseline gap-0.5 text-[4.5rem] leading-none">
-              25<span class="text-[2.5rem] text-[#1F6B3A] font-bold not-italic" style="font-family:'Inter',sans-serif">k</span>
-            </div>
-          </div>
-          <div class="fade-up border-l-2 border-[#1F6B3A]/30 pl-6">
-            <p class="text-[11px] uppercase tracking-widest text-black/40 font-semibold mb-1">Active Regions</p>
-            <div class="font-serif-news italic font-light text-[#0E0E0E] tracking-tight text-[4.5rem] leading-none">3</div>
-          </div>
-          <div class="fade-up border-l-2 border-[#1F6B3A]/30 pl-6 pt-1">
-            <p class="text-xs text-black/40 leading-relaxed">HQ in Yaba, Lagos. Active across Nigeria, Francophone West Africa and East Africa.</p>
-          </div>
-        </div>
-
+<section class="bg-cream">
+  <div class="max-w-[1180px] mx-auto px-6 py-20 md:py-24">
+    <div class="grid md:grid-cols-2 gap-8 items-end">
+      <h2 class="h-section text-4xl md:text-5xl reveal">Our research areas</h2>
+      <div class="reveal">
+        <p class="text-sm text-black/70 leading-relaxed max-w-sm">Every program we run starts with a problem we have researched. We share the evidence so partners can fund, build or invest alongside us.</p>
+        <a href="research.html" class="btn notch-sm bg-ink text-white mt-5 !py-2.5 !text-[13px]">See all six areas →</a>
       </div>
     </div>
-  </section>
-
-  <!-- ── Divider: white → cream (diagonal) ─────── -->
-  <div class="relative h-14 md:h-20 overflow-hidden bg-white">
-    <div class="absolute inset-0 bg-[#F5F0E6]" style="clip-path:polygon(0 100%,100% 0,100% 100%)"></div>
-  </div>
-
-  <!-- ══════════════════ WHY WE EXIST ══════════════════ -->
-  <section id="about" class="relative bg-[#F5F0E6] py-24 md:py-32">
-    <div class="max-w-[1400px] mx-auto px-6 md:px-12">
-
-      <div class="flex items-center gap-3 mb-14 fade-up">
-        <iconify-icon icon="solar:buildings-3-linear" width="18" class="text-[#1F6B3A]"></iconify-icon>
-        <span class="text-xs uppercase tracking-widest text-[#1F6B3A] font-semibold">Why We Exist</span>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-end mb-16">
-        <h2 class="text-4xl md:text-5xl font-bold tracking-tight leading-[1.12] text-[#0E0E0E] fade-up">
-          Three problems <br/>
-          <span class="font-serif-news italic font-light text-black/45">Africa refused to wait for.</span>
-        </h2>
-        <p class="text-base text-black/55 leading-relaxed max-w-md fade-up">
-          The continent's largest institutions are being disrupted. Innovation programmes keep dying. Western frameworks simply don't work here. We built Heave Ventures to fix all three.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-
-        <div class="bg-white rounded-[6px] p-10 shadow-sm border border-black/5 hover:shadow-md hover:border-[#1F6B3A]/20 transition-all duration-500 group fade-up">
-          <div class="text-6xl font-serif-news italic font-light text-[#1F6B3A]/18 mb-6 leading-none group-hover:text-[#1F6B3A]/30 transition-colors duration-500">01</div>
-          <h3 class="text-lg font-semibold text-[#0E0E0E] mb-4 leading-snug">Africa's Biggest Institutions Are Being Disrupted</h3>
-          <p class="text-sm text-black/52 leading-relaxed">Banks, telcos, insurers and energy companies face startup disruption from every direction. Most have no structured way to engage, co-build, or invest in the solutions threatening them.</p>
+    <div class="mt-10 grid md:grid-cols-3 gap-4 reveal">
+      
+      <article class="notch bg-mint flex flex-col">
+        <div class="aspect-[4/3] overflow-hidden"><img src="/assets/img/cassava.jpg" alt="Farmers standing in a cassava field" loading="lazy" class="w-full h-full object-cover" /></div>
+        <div class="p-7 flex-1 flex flex-col">
+          <div class="eyebrow" style="color:#1F6B1E">Food systems</div>
+          <div class="mt-5 text-6xl font-semibold tracking-tight leading-none" style="color:#1F6B1E">$73.5B</div>
+          <p class="mt-4 text-[15px] leading-snug">yearly finance gap for small and medium agribusinesses in sub-Saharan Africa.</p>
+          <div class="mt-auto pt-6 flex items-end justify-between gap-4 text-xs">
+            <span class="text-black/60">Source: FAO, 2026</span>
+            <a href="research.html#food" class="font-semibold whitespace-nowrap" style="color:#1F6B1E">Read the brief →</a>
+          </div>
         </div>
-
-        <div class="bg-white rounded-[6px] p-10 shadow-sm border border-black/5 hover:shadow-md hover:border-[#1F6B3A]/20 transition-all duration-500 group fade-up">
-          <div class="text-6xl font-serif-news italic font-light text-[#1F6B3A]/18 mb-6 leading-none group-hover:text-[#1F6B3A]/30 transition-colors duration-500">02</div>
-          <h3 class="text-lg font-semibold text-[#0E0E0E] mb-4 leading-snug">Innovation Programmes Die Without Infrastructure</h3>
-          <p class="text-sm text-black/52 leading-relaxed">Most innovation in Africa stops at the hackathon. Without programme continuity, hub management, and commercial pathways, good ideas never become real businesses.</p>
+      </article>
+      
+      <article class="notch bg-blush flex flex-col">
+        <div class="aspect-[4/3] overflow-hidden"><img src="/assets/img/market-street.jpg" alt="A street trader with a cart of cassava in Nigeria" loading="lazy" class="w-full h-full object-cover" /></div>
+        <div class="p-7 flex-1 flex flex-col">
+          <div class="eyebrow" style="color:#B5433C">Women-led enterprise</div>
+          <div class="mt-5 text-6xl font-semibold tracking-tight leading-none" style="color:#B5433C">$42B</div>
+          <p class="mt-4 text-[15px] leading-snug">financing gap facing women in Africa.</p>
+          <div class="mt-auto pt-6 flex items-end justify-between gap-4 text-xs">
+            <span class="text-black/60">Source: African Development Bank</span>
+            <a href="research.html#women" class="font-semibold whitespace-nowrap" style="color:#B5433C">Read the brief →</a>
+          </div>
         </div>
-
-        <div class="bg-white rounded-[6px] p-10 shadow-sm border border-black/5 hover:shadow-md hover:border-[#1F6B3A]/20 transition-all duration-500 group fade-up">
-          <div class="text-6xl font-serif-news italic font-light text-[#1F6B3A]/18 mb-6 leading-none group-hover:text-[#1F6B3A]/30 transition-colors duration-500">03</div>
-          <h3 class="text-lg font-semibold text-[#0E0E0E] mb-4 leading-snug">The Silicon Valley Model Does Not Fit Africa's Tropical Savannah</h3>
-          <p class="text-sm text-black/52 leading-relaxed">Western frameworks don't map onto African market realities. Informal networks, infrastructure gaps, policy constraints, and trust dynamics require a native approach.</p>
+      </article>
+      
+      <article class="notch bg-butter flex flex-col">
+        <div class="aspect-[4/3] overflow-hidden"><img src="/assets/img/energy.jpg" alt="Two silhouetted figures beside a solar street light at sunset" loading="lazy" class="w-full h-full object-cover" /></div>
+        <div class="p-7 flex-1 flex flex-col">
+          <div class="eyebrow" style="color:#8A6508">Energy access</div>
+          <div class="mt-5 text-6xl font-semibold tracking-tight leading-none" style="color:#8A6508">86.8M</div>
+          <p class="mt-4 text-[15px] leading-snug">Nigerians lived without electricity in 2023, the most of any country.</p>
+          <div class="mt-auto pt-6 flex items-end justify-between gap-4 text-xs">
+            <span class="text-black/60">Source: Tracking SDG7, 2025</span>
+            <a href="research.html#energy" class="font-semibold whitespace-nowrap" style="color:#8A6508">Read the brief →</a>
+          </div>
         </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Divider: cream → white (reverse diagonal) ─ -->
-  <div class="relative h-14 md:h-20 overflow-hidden bg-[#F5F0E6]">
-    <div class="absolute inset-0 bg-white" style="clip-path:polygon(0 0,100% 100%,100% 100%,0 100%)"></div>
-  </div>
-
-  <!-- ══════════════════ SERVICES ══════════════════ -->
-  <section id="services" class="relative bg-white py-24 md:py-32">
-    <div class="max-w-[1400px] mx-auto px-6 md:px-12">
-
-      <div class="flex items-center gap-3 mb-14 fade-up">
-        <iconify-icon icon="solar:widget-5-linear" width="18" class="text-[#1F6B3A]"></iconify-icon>
-        <span class="text-xs uppercase tracking-widest text-[#1F6B3A] font-semibold">What We Do</span>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-end mb-16">
-        <h2 class="text-4xl md:text-5xl font-bold tracking-tight leading-[1.12] text-[#0E0E0E] fade-up">
-          Six capabilities. <br/>
-          <span class="font-serif-news italic font-light text-black/45">One end-to-end partner.</span>
-        </h2>
-        <p class="text-base text-black/52 leading-relaxed max-w-md fade-up">
-          We don't pick one lane. Our model spans the full innovation lifecycle, from strategy to delivery, from digital platforms to physical hubs.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-
-        <div class="group border border-black/8 hover:border-[#1F6B3A]/40 rounded-[6px] p-10 hover:bg-[#EDF5EF] transition-all duration-500 fade-up flex flex-col gap-5">
-          <div class="w-10 h-10 rounded-[4px] bg-[#1F6B3A]/8 flex items-center justify-center group-hover:bg-[#1F6B3A]/15 transition-all">
-            <iconify-icon icon="solar:lightbulb-bolt-linear" width="20" class="text-[#1F6B3A]"></iconify-icon>
-          </div>
-          <div class="flex-1">
-            <h3 class="text-base font-semibold text-[#0E0E0E] mb-2">Project Delivery</h3>
-            <p class="text-sm text-black/50 leading-relaxed">End-to-end design and delivery of corporate innovation sprints, venture builds, and open innovation engagements.</p>
-          </div>
-          <span class="text-[11px] text-[#1F6B3A] uppercase tracking-widest font-semibold group-hover:tracking-[0.18em] transition-all">Learn More →</span>
-        </div>
-
-        <div class="group border border-black/8 hover:border-[#1F6B3A]/40 rounded-[6px] p-10 hover:bg-[#EDF5EF] transition-all duration-500 fade-up flex flex-col gap-5">
-          <div class="w-10 h-10 rounded-[4px] bg-[#1F6B3A]/8 flex items-center justify-center group-hover:bg-[#1F6B3A]/15 transition-all">
-            <iconify-icon icon="solar:calendar-linear" width="20" class="text-[#1F6B3A]"></iconify-icon>
-          </div>
-          <div class="flex-1">
-            <h3 class="text-base font-semibold text-[#0E0E0E] mb-2">Program Management</h3>
-            <p class="text-sm text-black/50 leading-relaxed">Full management of hackathons, incubation programmes, and acceleration cohorts from design to demo day.</p>
-          </div>
-          <span class="text-[11px] text-[#1F6B3A] uppercase tracking-widest font-semibold group-hover:tracking-[0.18em] transition-all">Learn More →</span>
-        </div>
-
-        <div class="group border border-black/8 hover:border-[#1F6B3A]/40 rounded-[6px] p-10 hover:bg-[#EDF5EF] transition-all duration-500 fade-up flex flex-col gap-5">
-          <div class="w-10 h-10 rounded-[4px] bg-[#1F6B3A]/8 flex items-center justify-center group-hover:bg-[#1F6B3A]/15 transition-all">
-            <iconify-icon icon="solar:buildings-2-linear" width="20" class="text-[#1F6B3A]"></iconify-icon>
-          </div>
-          <div class="flex-1">
-            <h3 class="text-base font-semibold text-[#0E0E0E] mb-2">Hub / Labs Management</h3>
-            <p class="text-sm text-black/50 leading-relaxed">Design and operation of physical and virtual innovation sandboxes, turning space into productive infrastructure.</p>
-          </div>
-          <span class="text-[11px] text-[#1F6B3A] uppercase tracking-widest font-semibold group-hover:tracking-[0.18em] transition-all">Learn More →</span>
-        </div>
-
-        <div class="group border border-black/8 hover:border-[#1F6B3A]/40 rounded-[6px] p-10 hover:bg-[#EDF5EF] transition-all duration-500 fade-up flex flex-col gap-5">
-          <div class="w-10 h-10 rounded-[4px] bg-[#1F6B3A]/8 flex items-center justify-center group-hover:bg-[#1F6B3A]/15 transition-all">
-            <iconify-icon icon="solar:microphone-3-linear" width="20" class="text-[#1F6B3A]"></iconify-icon>
-          </div>
-          <div class="flex-1">
-            <h3 class="text-base font-semibold text-[#0E0E0E] mb-2">Event Management</h3>
-            <p class="text-sm text-black/50 leading-relaxed">Demo days, ecosystem meetups, and marquee innovation events that build community and attract deal flow.</p>
-          </div>
-          <span class="text-[11px] text-[#1F6B3A] uppercase tracking-widest font-semibold group-hover:tracking-[0.18em] transition-all">Learn More →</span>
-        </div>
-
-        <div class="group border border-black/8 hover:border-[#1F6B3A]/40 rounded-[6px] p-10 hover:bg-[#EDF5EF] transition-all duration-500 fade-up flex flex-col gap-5">
-          <div class="w-10 h-10 rounded-[4px] bg-[#1F6B3A]/8 flex items-center justify-center group-hover:bg-[#1F6B3A]/15 transition-all">
-            <iconify-icon icon="solar:monitor-smartphone-linear" width="20" class="text-[#1F6B3A]"></iconify-icon>
-          </div>
-          <div class="flex-1">
-            <h3 class="text-base font-semibold text-[#0E0E0E] mb-2">Platform Development</h3>
-            <p class="text-sm text-black/50 leading-relaxed">Websites, web apps, and proprietary platforms including VentureOS and Zimara.org, powering our programmes and our clients'.</p>
-          </div>
-          <span class="text-[11px] text-[#1F6B3A] uppercase tracking-widest font-semibold group-hover:tracking-[0.18em] transition-all">Learn More →</span>
-        </div>
-
-        <div class="group border border-black/8 hover:border-[#1F6B3A]/40 rounded-[6px] p-10 hover:bg-[#EDF5EF] transition-all duration-500 fade-up flex flex-col gap-5">
-          <div class="w-10 h-10 rounded-[4px] bg-[#1F6B3A]/8 flex items-center justify-center group-hover:bg-[#1F6B3A]/15 transition-all">
-            <iconify-icon icon="solar:cpu-bolt-linear" width="20" class="text-[#1F6B3A]"></iconify-icon>
-          </div>
-          <div class="flex-1">
-            <h3 class="text-base font-semibold text-[#0E0E0E] mb-2">AI-Native Implementation</h3>
-            <p class="text-sm text-black/50 leading-relaxed">Designing and deploying AI tools, workflows, and open innovation technology stacks for institutions and communities. This is how we work, not a feature we added.</p>
-          </div>
-          <span class="text-[11px] text-[#1F6B3A] uppercase tracking-widest font-semibold group-hover:tracking-[0.18em] transition-all">Our Focus →</span>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Divider: full-width green label strip ───── -->
-  <div class="relative bg-[#1F6B3A] py-5 overflow-hidden">
-    <div class="absolute inset-0 opacity-[0.08]" style="background-image:radial-gradient(white 1px,transparent 1px);background-size:24px 24px;"></div>
-    <div class="max-w-[1400px] mx-auto px-6 md:px-12 flex items-center justify-between">
-      <span class="text-xs uppercase tracking-[0.2em] text-white/60 font-semibold">How We Work</span>
-      <div class="flex items-center gap-3">
-        <div class="w-4 h-[1px] bg-white/30"></div>
-        <div class="w-1.5 h-1.5 rounded-full bg-white/50"></div>
-        <div class="w-4 h-[1px] bg-white/30"></div>
-      </div>
-      <span class="text-xs uppercase tracking-[0.2em] text-white/60 font-semibold">Our Approach</span>
+      </article>
     </div>
   </div>
+</section>
 
-  <!-- ══════════════════ APPROACH ══════════════════ -->
-  <section id="approach" class="relative bg-white py-24 md:py-32">
-    <div class="max-w-[1400px] mx-auto px-6 md:px-12">
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-start">
-        <div class="fade-up">
-          <div class="flex items-center gap-3 mb-6">
-            <iconify-icon icon="solar:map-point-wave-linear" width="18" class="text-[#1F6B3A]"></iconify-icon>
-            <span class="text-xs uppercase tracking-widest text-[#1F6B3A] font-semibold">Five Phases</span>
-          </div>
-          <h2 class="text-4xl md:text-5xl font-bold tracking-tight leading-[1.12] text-[#0E0E0E] mb-6">Our Approach</h2>
-          <p class="text-base text-black/52 leading-relaxed max-w-sm">
-            From initial diagnosis to complete capability transfer. We don't template; we design for each client's specific context.
-          </p>
-        </div>
-
-        <div class="flex flex-col">
-          <div class="flex gap-6 pb-8 mb-0 group cursor-default fade-up relative">
-            <div class="flex flex-col items-center gap-0 shrink-0">
-              <div class="w-8 h-8 rounded-full bg-[#1F6B3A] text-white text-xs font-bold flex items-center justify-center shrink-0">1</div>
-              <div class="w-[1px] flex-1 bg-gradient-to-b from-[#1F6B3A]/40 to-[#1F6B3A]/10 mt-2 min-h-[40px]"></div>
-            </div>
-            <div class="flex-1 pb-8">
-              <h3 class="text-base font-semibold text-[#0E0E0E] mb-1.5 group-hover:text-[#1F6B3A] transition-colors">Diagnose</h3>
-              <p class="text-sm text-black/50 leading-relaxed">Map the institution's innovation maturity, strategic gaps, and ecosystem connectivity. Define what Corporate-Startup Fit looks like for this client.</p>
-            </div>
-          </div>
-          <div class="flex gap-6 pb-8 group cursor-default fade-up">
-            <div class="flex flex-col items-center gap-0 shrink-0">
-              <div class="w-8 h-8 rounded-full bg-[#1F6B3A] text-white text-xs font-bold flex items-center justify-center shrink-0">2</div>
-              <div class="w-[1px] flex-1 bg-gradient-to-b from-[#1F6B3A]/40 to-[#1F6B3A]/10 mt-2 min-h-[40px]"></div>
-            </div>
-            <div class="flex-1 pb-8">
-              <h3 class="text-base font-semibold text-[#0E0E0E] mb-1.5 group-hover:text-[#1F6B3A] transition-colors">Design</h3>
-              <p class="text-sm text-black/50 leading-relaxed">Architect the programme including the open innovation model, pipeline structure, governance framework, and metrics. We don't template; we design.</p>
-            </div>
-          </div>
-          <div class="flex gap-6 pb-8 group cursor-default fade-up">
-            <div class="flex flex-col items-center gap-0 shrink-0">
-              <div class="w-8 h-8 rounded-full bg-[#1F6B3A] text-white text-xs font-bold flex items-center justify-center shrink-0">3</div>
-              <div class="w-[1px] flex-1 bg-gradient-to-b from-[#1F6B3A]/40 to-[#1F6B3A]/10 mt-2 min-h-[40px]"></div>
-            </div>
-            <div class="flex-1 pb-8">
-              <h3 class="text-base font-semibold text-[#0E0E0E] mb-1.5 group-hover:text-[#1F6B3A] transition-colors">Build</h3>
-              <p class="text-sm text-black/50 leading-relaxed">Stand up the infrastructure including digital platforms, physical hubs, programme workflows, and AI tooling. Execution with zero outsourcing opacity.</p>
-            </div>
-          </div>
-          <div class="flex gap-6 pb-8 group cursor-default fade-up">
-            <div class="flex flex-col items-center gap-0 shrink-0">
-              <div class="w-8 h-8 rounded-full bg-[#1F6B3A] text-white text-xs font-bold flex items-center justify-center shrink-0">4</div>
-              <div class="w-[1px] flex-1 bg-gradient-to-b from-[#1F6B3A]/40 to-[#1F6B3A]/10 mt-2 min-h-[40px]"></div>
-            </div>
-            <div class="flex-1 pb-8">
-              <h3 class="text-base font-semibold text-[#0E0E0E] mb-1.5 group-hover:text-[#1F6B3A] transition-colors">Run</h3>
-              <p class="text-sm text-black/50 leading-relaxed">Run the programme end-to-end: cohort intake, mentor networks, corporate matchmaking, investor connections, and continuous reporting.</p>
-            </div>
-          </div>
-          <div class="flex gap-6 group cursor-default fade-up">
-            <div class="w-8 h-8 rounded-full bg-[#1F6B3A] text-white text-xs font-bold flex items-center justify-center shrink-0">5</div>
-            <div class="flex-1">
-              <h3 class="text-base font-semibold text-[#0E0E0E] mb-1.5 group-hover:text-[#1F6B3A] transition-colors">Transfer</h3>
-              <p class="text-sm text-black/50 leading-relaxed">Transfer capability. Train client teams. Leave behind a self-sustaining innovation operation, not a dependency on Heave.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
+<section class="bg-white">
+  <div class="max-w-[1180px] mx-auto px-6 py-20 md:py-24">
+    <h2 class="h-section text-4xl md:text-5xl max-w-[620px] reveal">Our alumni startups are now valued in the multi-millions of US dollars.</h2>
+    <div class="mt-14 grid sm:grid-cols-2 gap-x-10 gap-y-14">
+      
+      <div class="reveal"><div class="h-[5px] w-12 -skew-x-[30deg]" style="background:#7DBE86"></div>
+        <div class="mt-7 text-7xl md:text-8xl font-semibold tracking-tight leading-none" style="color:#1F6B1E">10,000+</div>
+        <p class="mt-4 text-sm text-black/70 max-w-[210px]">entrepreneurs trained</p></div>
+      
+      <div class="reveal"><div class="h-[5px] w-12 -skew-x-[30deg]" style="background:#A8DAC8"></div>
+        <div class="mt-7 text-7xl md:text-8xl font-semibold tracking-tight leading-none" style="color:#0E7A6E">50,000+</div>
+        <p class="mt-4 text-sm text-black/70 max-w-[210px]">startups in our ecosystem database</p></div>
+      
+      <div class="reveal"><div class="h-[5px] w-12 -skew-x-[30deg]" style="background:#C9B4F5"></div>
+        <div class="mt-7 text-7xl md:text-8xl font-semibold tracking-tight leading-none" style="color:#6D28D9">12</div>
+        <p class="mt-4 text-sm text-black/70 max-w-[210px]">startups incubated in 2025 and 2026</p></div>
+      
+      <div class="reveal"><div class="h-[5px] w-12 -skew-x-[30deg]" style="background:#FFD54F"></div>
+        <div class="mt-7 text-7xl md:text-8xl font-semibold tracking-tight leading-none" style="color:#B85C10">$43K</div>
+        <p class="mt-4 text-sm text-black/70 max-w-[210px]">in grants to founders since 2023</p></div>
     </div>
-  </section>
-
-  <!-- ── Divider: white → sage (wave SVG) ──────── -->
-  <div class="w-full overflow-hidden -mb-px bg-white">
-    <svg viewBox="0 0 1440 72" fill="none" preserveAspectRatio="none" class="w-full h-12 md:h-[72px] block">
-      <path d="M0 72V30C180 60 360 0 540 28C720 56 900 12 1080 32C1260 52 1380 20 1440 30V72H0Z" fill="#EDF5EF"/>
-    </svg>
   </div>
+</section>
 
-  <!-- ══════════════════ CLIENTS ══════════════════ -->
-  <section id="clients" class="relative bg-[#EDF5EF] py-24 md:py-32">
-    <div class="max-w-[1400px] mx-auto px-6 md:px-12">
-
-      <div class="flex items-center gap-3 mb-14 fade-up">
-        <iconify-icon icon="solar:users-group-two-rounded-linear" width="18" class="text-[#1F6B3A]"></iconify-icon>
-        <span class="text-xs uppercase tracking-widest text-[#1F6B3A] font-semibold">Our Clients</span>
-      </div>
-
-      <div class="mb-14 fade-up">
-        <h2 class="text-4xl md:text-5xl font-bold tracking-tight leading-[1.12] text-[#0E0E0E]">
-          Who We <span class="font-serif-news italic font-light text-black/40">Serve.</span>
-        </h2>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-
-        <div class="bg-white rounded-[6px] p-8 shadow-sm border border-black/5 hover:shadow-md hover:border-[#1F6B3A]/25 transition-all duration-400 fade-up flex flex-col gap-4">
-          <iconify-icon icon="solar:buildings-linear" width="26" class="text-[#1F6B3A]"></iconify-icon>
-          <h3 class="text-sm font-bold text-[#0E0E0E]">Corporates</h3>
-          <p class="text-xs text-black/50 leading-relaxed">Banks, telcos, FMCG, energy and insurance companies that need structured startup engagement and digital innovation.</p>
-        </div>
-
-        <div class="bg-white rounded-[6px] p-8 shadow-sm border border-black/5 hover:shadow-md hover:border-[#1F6B3A]/25 transition-all duration-400 fade-up flex flex-col gap-4">
-          <iconify-icon icon="solar:global-linear" width="26" class="text-[#1F6B3A]"></iconify-icon>
-          <h3 class="text-sm font-bold text-[#0E0E0E]">DFIs</h3>
-          <p class="text-xs text-black/50 leading-relaxed">IFC, AfDB, SMEDAN, CBN and bilateral DFIs seeking deployment infrastructure for MSME and innovation mandates.</p>
-        </div>
-
-        <div class="bg-white rounded-[6px] p-8 shadow-sm border border-black/5 hover:shadow-md hover:border-[#1F6B3A]/25 transition-all duration-400 fade-up flex flex-col gap-4">
-          <iconify-icon icon="solar:city-linear" width="26" class="text-[#1F6B3A]"></iconify-icon>
-          <h3 class="text-sm font-bold text-[#0E0E0E]">Government</h3>
-          <p class="text-xs text-black/50 leading-relaxed">Ministries, state agencies, and trade bodies with formal innovation, digitisation, or SME mandate goals.</p>
-        </div>
-
-        <div class="bg-white rounded-[6px] p-8 shadow-sm border border-black/5 hover:shadow-md hover:border-[#1F6B3A]/25 transition-all duration-400 fade-up flex flex-col gap-4">
-          <iconify-icon icon="solar:chart-square-linear" width="26" class="text-[#1F6B3A]"></iconify-icon>
-          <h3 class="text-sm font-bold text-[#0E0E0E]">Market Entry</h3>
-          <p class="text-xs text-black/50 leading-relaxed">Multinationals who need local ecosystem intelligence, trusted partnerships, and supplier or distributor development.</p>
-        </div>
-
-        <div class="bg-white rounded-[6px] p-8 shadow-sm border border-black/5 hover:shadow-md hover:border-[#1F6B3A]/25 transition-all duration-400 fade-up flex flex-col gap-4">
-          <iconify-icon icon="solar:book-2-linear" width="26" class="text-[#1F6B3A]"></iconify-icon>
-          <h3 class="text-sm font-bold text-[#0E0E0E]">Universities</h3>
-          <p class="text-xs text-black/50 leading-relaxed">Institutions building tech transfer offices, student venture pipelines, and industry-academia collaboration.</p>
-        </div>
-
-      </div>
+<section class="bg-forest text-white">
+  <div class="max-w-[1180px] mx-auto px-6 py-20 md:py-24 reveal">
+    <h2 class="h-section text-4xl md:text-5xl">Work with us</h2>
+    <p class="mt-5 max-w-md text-white/75 leading-relaxed">Tell us what you are working on. We will get back to you shortly.</p>
+    <div class="mt-9 flex flex-wrap gap-3">
+      <a href="mailto:theteam@heaveventures.com" class="btn notch-sm bg-sun text-ink">Email the team <span aria-hidden="true">→</span></a>
+      <a href="tel:+2349022618668" class="btn notch-sm bg-white text-forest">+234 902 261 8668</a>
     </div>
-  </section>
-
-  <!-- ── Divider: sage → white (reverse wave) ──── -->
-  <div class="w-full overflow-hidden -mt-px bg-[#EDF5EF]">
-    <svg viewBox="0 0 1440 72" fill="none" preserveAspectRatio="none" class="w-full h-12 md:h-[72px] block">
-      <path d="M0 0V42C180 12 360 72 540 44C720 16 900 60 1080 40C1260 20 1380 52 1440 42V0H0Z" fill="white"/>
-    </svg>
+    <p class="mt-8 text-sm text-white/65">theteam@heaveventures.com · Hub One, Yaba, Lagos</p>
   </div>
+</section>
 
-  <!-- ══════════════════ CASE STUDIES ══════════════════ -->
-  <section id="work" class="relative bg-white py-24 md:py-32">
-    <div class="max-w-[1400px] mx-auto px-6 md:px-12">
-
-      <div class="flex items-center gap-3 mb-14 fade-up">
-        <iconify-icon icon="solar:folder-open-linear" width="18" class="text-[#1F6B3A]"></iconify-icon>
-        <span class="text-xs uppercase tracking-widest text-[#1F6B3A] font-semibold">Case Studies</span>
-      </div>
-
-      <div class="mb-14 fade-up">
-        <h2 class="text-4xl md:text-5xl font-bold tracking-tight leading-[1.12] text-[#0E0E0E]">
-          Projects we <span class="font-serif-news italic font-light text-black/40">deliver.</span>
-        </h2>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-10">
-
-        <div class="group border border-black/8 hover:border-[#1F6B3A]/30 rounded-[6px] p-12 bg-white hover:bg-[#EDF5EF] flex flex-col gap-7 transition-all duration-500 shadow-sm hover:shadow-md fade-up">
-          <span class="text-[11px] uppercase tracking-widest text-[#1F6B3A] font-bold bg-[#1F6B3A]/8 border border-[#1F6B3A]/18 rounded-full px-3 py-1.5 w-fit">Hackathon &amp; Program Management</span>
-          <h3 class="text-2xl font-bold text-[#0E0E0E] leading-snug">Youth Banking Innovation Program</h3>
-          <p class="text-sm text-black/52 leading-relaxed">End-to-end design and execution of a national youth fintech challenge for a leading Nigerian bank, from brief to demo day.</p>
-          <ul class="flex flex-col gap-3 flex-1">
-            <li class="flex items-start gap-3 text-sm text-black/48">
-              <iconify-icon icon="solar:check-circle-linear" width="15" class="text-[#1F6B3A] shrink-0 mt-0.5"></iconify-icon>
-              Programme design covering theme, judging criteria, prize structure and partnership activation
-            </li>
-            <li class="flex items-start gap-3 text-sm text-black/48">
-              <iconify-icon icon="solar:check-circle-linear" width="15" class="text-[#1F6B3A] shrink-0 mt-0.5"></iconify-icon>
-              Venture sourcing including marketing, applications, screening and cohort curation
-            </li>
-            <li class="flex items-start gap-3 text-sm text-black/48">
-              <iconify-icon icon="solar:check-circle-linear" width="15" class="text-[#1F6B3A] shrink-0 mt-0.5"></iconify-icon>
-              Bespoke scoring platform with public voting and automated evaluation
-            </li>
-            <li class="flex items-start gap-3 text-sm text-black/48">
-              <iconify-icon icon="solar:check-circle-linear" width="15" class="text-[#1F6B3A] shrink-0 mt-0.5"></iconify-icon>
-              Demo Day with branded event, live judging, media coverage and alumni activation
-            </li>
-          </ul>
-          <a href="https://innovatex.africa" target="_blank" rel="noopener" class="flex items-center gap-2 text-sm text-[#1F6B3A] font-semibold group-hover:gap-3 transition-all">
-            Innovatex.africa <iconify-icon icon="solar:arrow-right-up-linear" width="15"></iconify-icon>
-          </a>
-        </div>
-
-        <div class="group border border-black/8 hover:border-[#1F6B3A]/30 rounded-[6px] p-12 bg-white hover:bg-[#EDF5EF] flex flex-col gap-7 transition-all duration-500 shadow-sm hover:shadow-md fade-up">
-          <span class="text-[11px] uppercase tracking-widest text-[#1F6B3A] font-bold bg-[#1F6B3A]/8 border border-[#1F6B3A]/18 rounded-full px-3 py-1.5 w-fit">Hub Operationalization &amp; Management</span>
-          <h3 class="text-2xl font-bold text-[#0E0E0E] leading-snug">Hub One, Yaba Lagos</h3>
-          <p class="text-sm text-black/52 leading-relaxed">Design, launch and ongoing operation of a premium co-working and innovation hub in Lagos' tech district.</p>
-          <ul class="flex flex-col gap-3 flex-1">
-            <li class="flex items-start gap-3 text-sm text-black/48">
-              <iconify-icon icon="solar:check-circle-linear" width="15" class="text-[#1F6B3A] shrink-0 mt-0.5"></iconify-icon>
-              Membership model, programming calendar and community management framework
-            </li>
-            <li class="flex items-start gap-3 text-sm text-black/48">
-              <iconify-icon icon="solar:check-circle-linear" width="15" class="text-[#1F6B3A] shrink-0 mt-0.5"></iconify-icon>
-              30 workstations, 7 space types, 2 private offices and 24/7 AI infrastructure
-            </li>
-            <li class="flex items-start gap-3 text-sm text-black/48">
-              <iconify-icon icon="solar:check-circle-linear" width="15" class="text-[#1F6B3A] shrink-0 mt-0.5"></iconify-icon>
-              Weekly events, resident cohorts and mentor-in-residence activations
-            </li>
-            <li class="flex items-start gap-3 text-sm text-black/48">
-              <iconify-icon icon="solar:check-circle-linear" width="15" class="text-[#1F6B3A] shrink-0 mt-0.5"></iconify-icon>
-              Real-time impact reporting on startups supported, jobs created and deals closed
-            </li>
-          </ul>
-          <a href="https://hubone.heaveventures.com" target="_blank" rel="noopener" class="flex items-center gap-2 text-sm text-[#1F6B3A] font-semibold group-hover:gap-3 transition-all">
-            hubone.heaveventures.com <iconify-icon icon="solar:arrow-right-up-linear" width="15"></iconify-icon>
-          </a>
-        </div>
-
-      </div>
-
-      <!-- Inline CTA -->
-      <div class="bg-[#F5F0E6] rounded-[6px] p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border border-black/5 fade-up">
-        <div>
-          <p class="text-[11px] uppercase tracking-widest text-[#1F6B3A] font-semibold mb-1.5">Work With Us</p>
-          <h3 class="text-xl font-bold text-[#0E0E0E]">Your institution is being disrupted. Let's do something about it.</h3>
-          <p class="text-sm text-black/48 mt-1">We've run programmes across Nigeria, West Africa and East Africa. Most engagements start with one conversation.</p>
-        </div>
-        <button data-modal="contact"
-          class="bg-[#1F6B3A] hover:bg-[#186030] text-white px-8 py-4 rounded-[4px] text-sm font-semibold transition-colors flex items-center gap-2.5 shrink-0 cursor-pointer">
-          Get In Touch <iconify-icon icon="solar:arrow-right-linear" width="16"></iconify-icon>
-        </button>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ── Divider: white → dark green (angled) ──── -->
-  <div class="relative h-16 md:h-24 overflow-hidden bg-white">
-    <div class="absolute inset-0 bg-[#0F3B1E]" style="clip-path:polygon(0 100%,100% 0,100% 100%)"></div>
-  </div>
-
-  <!-- ══════════════════ ZIMARA ══════════════════ -->
-  <section class="relative bg-[#0F3B1E] py-24 md:py-32 overflow-hidden">
-
-    <div class="absolute inset-0 pointer-events-none opacity-[0.06]"
-         style="background-image:radial-gradient(white 1px,transparent 1px);background-size:28px 28px;"></div>
-    <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-[#1F6B3A] rounded-full blur-[120px] opacity-40"></div>
-
-    <div class="relative max-w-[1400px] mx-auto px-6 md:px-12">
-
-      <div class="flex items-center gap-3 mb-14 fade-up">
-        <iconify-icon icon="solar:code-square-linear" width="18" class="text-[#6ee07e]"></iconify-icon>
-        <span class="text-xs uppercase tracking-widest text-[#6ee07e] font-semibold">Proprietary Software</span>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-
-        <div class="fade-up">
-          <h2 class="text-4xl md:text-5xl font-bold tracking-tight leading-[1.12] text-white mb-8">
-            Built our own IP. <br/>
-            <span class="font-serif-news italic font-light text-white/45">On purpose.</span>
-          </h2>
-          <p class="text-base text-white/60 leading-relaxed max-w-md mb-10">
-            Most African OI firms have no proprietary software. We built Zimara.org, a live platform that runs a Venture Fundability Simulation as though an investor were reviewing each venture. The platform audits, surfaces the gaps, then trains founders on exactly what's holding them back.
-          </p>
-          <a href="https://zimara.org" target="_blank" rel="noopener"
-             class="inline-flex items-center gap-2.5 bg-white hover:bg-[#E7E2DA] text-[#0F3B1E] px-8 py-4 rounded-[4px] text-sm font-bold transition-colors">
-            Visit Zimara.org <iconify-icon icon="solar:arrow-right-up-linear" width="15"></iconify-icon>
-          </a>
-        </div>
-
-        <div class="bg-[#1a4d28] border border-white/10 rounded-[6px] p-10 fade-up">
-          <div class="mb-8 pb-8 border-b border-white/10">
-            <h3 class="text-2xl font-bold text-[#6ee07e] mb-1">Zimara.org</h3>
-            <p class="text-xs font-bold text-white/75 uppercase tracking-widest">Train. Score. Finance.</p>
-            <p class="text-xs italic text-white/55 mt-1 font-serif-news">Africa's Venture Fundability Engine</p>
-          </div>
-          <div class="grid grid-cols-2 gap-x-6 gap-y-7">
-            <div>
-              <iconify-icon icon="solar:chart-square-linear" width="20" class="text-[#6ee07e] mb-3 block"></iconify-icon>
-              <h4 class="text-sm font-semibold text-white mb-1.5">Fundability Simulation</h4>
-              <p class="text-xs text-white/45 leading-relaxed">Simulates how an investor would review a venture, surfacing gaps across 6 readiness pillars.</p>
-            </div>
-            <div>
-              <iconify-icon icon="solar:star-shine-linear" width="20" class="text-[#6ee07e] mb-3 block"></iconify-icon>
-              <h4 class="text-sm font-semibold text-white mb-1.5">The Zimara Score</h4>
-              <p class="text-xs text-white/45 leading-relaxed">Proprietary venture readiness score. Forward-looking, lender-trusted, and richer than any credit bureau output.</p>
-            </div>
-            <div>
-              <iconify-icon icon="solar:book-open-linear" width="20" class="text-[#6ee07e] mb-3 block"></iconify-icon>
-              <h4 class="text-sm font-semibold text-white mb-1.5">Venture Training</h4>
-              <p class="text-xs text-white/45 leading-relaxed">Trains ventures on specific gaps identified in their audit across financial literacy, operations, governance and more.</p>
-            </div>
-            <div>
-              <iconify-icon icon="solar:handshake-linear" width="20" class="text-[#6ee07e] mb-3 block"></iconify-icon>
-              <h4 class="text-sm font-semibold text-white mb-1.5">Open for Partnership</h4>
-              <p class="text-xs text-white/45 leading-relaxed">Co-brand, fund the facility, or run a 90-day pilot cohort with ventures in your ecosystem.</p>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Divider: dark green → cream (stepped) ─── -->
-  <div class="relative h-16 md:h-24 overflow-hidden bg-[#0F3B1E]">
-    <div class="absolute inset-0 bg-[#F5F0E6]" style="clip-path:polygon(0 0,100% 100%,0 100%)"></div>
-  </div>
-
-  <!-- ══════════════════ WHY HEAVE ══════════════════ -->
-  <section class="relative bg-[#F5F0E6] py-24 md:py-32">
-    <div class="max-w-[1400px] mx-auto px-6 md:px-12">
-
-      <div class="flex items-center gap-3 mb-14 fade-up">
-        <iconify-icon icon="solar:shield-check-linear" width="18" class="text-[#1F6B3A]"></iconify-icon>
-        <span class="text-xs uppercase tracking-widest text-[#1F6B3A] font-semibold">Why Heave Ventures</span>
-      </div>
-
-      <div class="mb-14 fade-up">
-        <h2 class="text-4xl md:text-5xl font-bold tracking-tight leading-[1.12] text-[#0E0E0E]">
-          What makes us <br/>
-          <span class="font-serif-news italic font-light text-black/40">genuinely different.</span>
-        </h2>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-
-        <div class="bg-white rounded-[6px] p-8 border border-black/6 shadow-sm hover:shadow-md hover:border-[#1F6B3A]/25 transition-all duration-500 fade-up">
-          <div class="text-[5rem] font-serif-news italic font-light text-[#1F6B3A]/15 mb-3 leading-none">01</div>
-          <h3 class="text-sm font-bold text-[#0E0E0E] mb-3">A Published Methodology</h3>
-          <p class="text-xs text-black/50 leading-relaxed">The "Open-Innovation is African" framework gives every Heave engagement a proven intellectual backbone. We don't use borrowed Western templates; we wrote the book.</p>
-        </div>
-
-        <div class="bg-white rounded-[6px] p-8 border border-black/6 shadow-sm hover:shadow-md hover:border-[#1F6B3A]/25 transition-all duration-500 fade-up">
-          <div class="text-[5rem] font-serif-news italic font-light text-[#1F6B3A]/15 mb-3 leading-none">02</div>
-          <h3 class="text-sm font-bold text-[#0E0E0E] mb-3">Proprietary Software</h3>
-          <p class="text-xs text-black/50 leading-relaxed">Zimara.org is a live platform with its own venture scoring model and financing pipeline. Most African OI firms have no IP of their own.</p>
-        </div>
-
-        <div class="bg-white rounded-[6px] p-8 border border-black/6 shadow-sm hover:shadow-md hover:border-[#1F6B3A]/25 transition-all duration-500 fade-up">
-          <div class="text-[5rem] font-serif-news italic font-light text-[#1F6B3A]/15 mb-3 leading-none">03</div>
-          <h3 class="text-sm font-bold text-[#0E0E0E] mb-3">Native to Africa, Globally Connected</h3>
-          <p class="text-xs text-black/50 leading-relaxed">Deep Nigeria roots with active cross-border programming in Francophone West Africa and beyond. We don't map African markets onto foreign models.</p>
-        </div>
-
-        <div class="bg-white rounded-[6px] p-8 border border-black/6 shadow-sm hover:shadow-md hover:border-[#1F6B3A]/25 transition-all duration-500 fade-up">
-          <div class="text-[5rem] font-serif-news italic font-light text-[#1F6B3A]/15 mb-3 leading-none">04</div>
-          <h3 class="text-sm font-bold text-[#0E0E0E] mb-3">AI-Native</h3>
-          <p class="text-xs text-black/50 leading-relaxed">Every Heave engagement includes AI-native tooling from programme automation to ecosystem intelligence dashboards. This isn't a feature we're adding; it's how we work.</p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Divider: cream → white ─────────────────── -->
-  <div class="relative h-14 md:h-20 overflow-hidden bg-[#F5F0E6]">
-    <div class="absolute inset-0 bg-white" style="clip-path:polygon(0 0,100% 100%,100% 100%,0 100%)"></div>
-  </div>
-
-  <!-- ══════════════════ TESTIMONIAL ══════════════════ -->
-  <section class="relative bg-white py-24 md:py-32 overflow-hidden">
-    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[#1F6B3A]/30 to-transparent"></div>
-    <div class="max-w-[1400px] mx-auto px-6 md:px-12">
-      <div class="flex flex-col md:flex-row gap-16 items-start relative">
-        <div class="absolute top-0 right-0 text-black/4 hidden md:block pointer-events-none">
-          <iconify-icon icon="solar:quote-right-linear" width="120" height="120"></iconify-icon>
-        </div>
-
-        <div class="md:w-1/5 flex flex-col items-start gap-5 fade-up">
-          <div class="w-14 h-14 rounded-full bg-[#EDF5EF] border border-[#1F6B3A]/20 flex items-center justify-center">
-            <iconify-icon icon="solar:user-linear" width="24" class="text-[#1F6B3A]"></iconify-icon>
-          </div>
-          <div>
-            <h4 class="text-[#0E0E0E] font-semibold text-sm mb-1">Innovation Partner</h4>
-            <p class="text-[11px] uppercase tracking-widest text-black/40 font-semibold">Leading Nigerian Bank</p>
-          </div>
-        </div>
-
-        <div class="md:w-4/5 fade-up">
-          <p class="text-2xl md:text-[2.2rem] font-normal leading-[1.38] tracking-tight text-[#0E0E0E]">
-            "Working with Heave Ventures was a paradigm shift. They stripped away the noise and helped us build a structured engagement model with the startup ecosystem, from sourcing to commercial pilot in under 90 days. The result is a repeatable innovation engine we now own."
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Divider: white → dark (sharp angled) ──── -->
-  <div class="relative h-16 md:h-24 overflow-hidden bg-white">
-    <div class="absolute inset-0 bg-[#0E0E0E]" style="clip-path:polygon(0 100%,100% 0,100% 100%)"></div>
-  </div>
-
-  <!-- ══════════════════ CONTACT ══════════════════ -->
-  <section id="contact" class="relative bg-[#0E0E0E] py-32 md:py-48 overflow-hidden">
-    <div class="absolute inset-0 pointer-events-none opacity-[0.06]"
-         style="background-image:radial-gradient(white 1px,transparent 1px);background-size:30px 30px;"></div>
-    <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-[#1F6B3A]/15 rounded-full blur-[100px]"></div>
-
-    <div class="relative max-w-[1400px] mx-auto px-6 md:px-12 text-center">
-      <div class="inline-flex items-center gap-2 mb-12 fade-up">
-        <div class="w-1.5 h-1.5 rounded-full bg-[#6ee07e]"></div>
-        <span class="text-xs uppercase tracking-widest text-[#6ee07e] font-semibold">Get In Touch</span>
-      </div>
-
-      <h2 class="text-5xl md:text-7xl lg:text-[5.75rem] font-bold tracking-tight leading-[1.04] mb-10 text-white fade-up">
-        Let's build <br/>
-        <span class="font-serif-news italic font-light text-[#6ee07e]">together.</span>
-      </h2>
-
-      <p class="text-lg text-white/45 max-w-md mx-auto leading-relaxed mb-14 fade-up">
-        Ready to design, build, or operate your innovation infrastructure? We'd love to hear from you.
-      </p>
-
-      <div class="flex flex-wrap justify-center gap-4 fade-up">
-        <button data-modal="contact"
-           class="bg-white hover:bg-[#E7E2DA] text-[#0E0E0E] px-10 py-5 rounded-[4px] text-sm font-bold transition-colors flex items-center gap-2.5 cursor-pointer">
-          Get In Touch
-          <iconify-icon icon="solar:letter-linear" width="17"></iconify-icon>
-        </button>
-        <a href="tel:+2349022618668"
-           class="border border-white/20 hover:border-[#6ee07e] text-white hover:text-[#6ee07e] px-10 py-5 rounded-[4px] text-sm font-normal transition-all flex items-center gap-2.5">
-          +234 902 261 8668
-          <iconify-icon icon="solar:phone-linear" width="17"></iconify-icon>
-        </a>
-      </div>
-
-      <p class="text-xs text-white/22 mt-10 fade-up">www.heaveventures.com · Yaba, Lagos, Nigeria</p>
-    </div>
-  </section>
-
-  <!-- ══════════════════ FOOTER ══════════════════ -->
-  <footer class="bg-[#0E0E0E] border-t border-white/8">
-    <div class="max-w-[1400px] mx-auto px-6 md:px-12 py-16 grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-white/8">
-
+</main>
+<footer class="bg-[#1A1A1A] text-white">
+  <div class="max-w-[1180px] mx-auto px-6 pt-14 pb-8">
+    <div class="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr_1.2fr]">
       <div>
-        <img src="logo-dark.png" alt="Heave Ventures" class="h-8 w-auto mb-5" style="filter:invert(1) brightness(2);" />
-        <p class="text-xs text-white/35 leading-relaxed max-w-[200px]">Designing, building and operating Africa's innovation infrastructure.</p>
+        <img src="/assets/logos/heave-white.png" alt="Heave Ventures" class="h-[22px] w-auto" width="392" height="48" />
+        <p class="mt-5 text-sm text-white/65 leading-relaxed max-w-[260px]">Impact innovation firm for emerging markets. Research, advisory, venture building and investment.</p>
       </div>
-
       <div>
-        <h5 class="text-[11px] uppercase tracking-widest text-[#6ee07e] font-semibold mb-5">Company</h5>
-        <div class="flex flex-col gap-3">
-          <a href="#about"    class="text-xs text-white/65 hover:text-white transition-colors">About</a>
-          <a href="#services" class="text-xs text-white/65 hover:text-white transition-colors">Services</a>
-          <a href="#approach" class="text-xs text-white/65 hover:text-white transition-colors">Approach</a>
-          <a href="#clients"  class="text-xs text-white/65 hover:text-white transition-colors">Clients</a>
-          <a href="#work"     class="text-xs text-white/65 hover:text-white transition-colors">Case Studies</a>
-        </div>
+        <h3 class="eyebrow text-sun">Pages</h3>
+        <ul class="mt-5 space-y-3 text-sm text-white/80">
+          <li><a class="hover:text-white" href="what-we-do.html">What we do</a></li>
+          <li><a class="hover:text-white" href="research.html">Research</a></li>
+          <li><a class="hover:text-white" href="ventures.html">Ventures</a></li>
+          <li><a class="hover:text-white" href="about.html">About</a></li>
+        </ul>
       </div>
-
       <div>
-        <h5 class="text-[11px] uppercase tracking-widest text-[#6ee07e] font-semibold mb-5">Platforms</h5>
-        <div class="flex flex-col gap-3">
-          <a href="https://zimara.org" target="_blank" rel="noopener" class="text-xs text-white/65 hover:text-white transition-colors flex items-center gap-1.5">Zimara.org <iconify-icon icon="solar:arrow-right-up-linear" width="11"></iconify-icon></a>
-          <a href="https://hubone.heaveventures.com" target="_blank" rel="noopener" class="text-xs text-white/65 hover:text-white transition-colors flex items-center gap-1.5">Hub One <iconify-icon icon="solar:arrow-right-up-linear" width="11"></iconify-icon></a>
-          <a href="https://innovatex.africa" target="_blank" rel="noopener" class="text-xs text-white/65 hover:text-white transition-colors flex items-center gap-1.5">InnovateX <iconify-icon icon="solar:arrow-right-up-linear" width="11"></iconify-icon></a>
-          <a href="#" class="text-xs text-white/65 hover:text-white transition-colors">VentureOS</a>
-        </div>
+        <h3 class="eyebrow text-sun">Portfolio</h3>
+        <ul class="mt-5 space-y-3 text-sm text-white/80">
+          <li><a href="https://krated.africa" target="_blank" rel="noopener" aria-label="Krated"><img src="/assets/logos/krated-white.png" alt="Krated" class="h-[26px] w-auto" /></a></li>
+          <li><a href="https://cratewings.com" target="_blank" rel="noopener" aria-label="CrateWings"><img src="/assets/logos/cratewings-white.png" alt="CrateWings" class="h-[26px] w-auto" /></a></li>
+          <li><a class="hover:text-white" href="ventures.html">And many more</a></li>
+        </ul>
       </div>
-
       <div>
-        <h5 class="text-[11px] uppercase tracking-widest text-[#6ee07e] font-semibold mb-5">Connect</h5>
-        <div class="flex flex-col gap-3">
-          <a href="mailto:theteam@heaveventures.com" class="text-xs text-white/65 hover:text-white transition-colors break-all">theteam@heaveventures.com</a>
-          <a href="tel:+2349022618668" class="text-xs text-white/65 hover:text-white transition-colors">+234 902 261 8668</a>
-          <span class="text-xs text-white/22">Yaba, Lagos, Nigeria</span>
-        </div>
+        <h3 class="eyebrow text-sun">Platforms</h3>
+        <ul class="mt-5 space-y-3 text-sm text-white/80">
+          <li><a class="hover:text-white" href="https://zimara.org" target="_blank" rel="noopener">Zimara</a></li>
+          <li><a class="hover:text-white" href="https://myventureos.com" target="_blank" rel="noopener">VentureOS</a></li>
+          <li><a class="hover:text-white" href="https://hubone.heaveventures.com" target="_blank" rel="noopener">Hub One</a></li>
+          <li><a class="hover:text-white" href="ventures.html#hub-one">Back office</a></li>
+          <li><a class="hover:text-white" href="https://anin.heaveventures.com" target="_blank" rel="noopener">Africa Nordic Network</a></li>
+        </ul>
       </div>
-
+      <div>
+        <h3 class="eyebrow text-sun">Contact</h3>
+        <ul class="mt-5 space-y-3 text-sm text-white/80">
+          <li><a class="hover:text-white break-all" href="mailto:theteam@heaveventures.com">theteam@heaveventures.com</a></li>
+          <li><a class="hover:text-white" href="tel:+2349022618668">+234 902 261 8668</a></li>
+          <li>Hub One, Yaba, Lagos</li>
+        </ul>
+      </div>
     </div>
-
-    <div class="max-w-[1400px] mx-auto px-6 md:px-12 py-6 flex flex-col md:flex-row justify-between items-center gap-3">
-      <p class="text-xs text-white/22">© 2026 Heave Ventures. All rights reserved.</p>
-      <p class="text-xs text-white/14 font-serif-news italic">We design. We build. We operate.</p>
+    <div class="mt-12 pt-6 border-t border-white/10 flex flex-wrap justify-between gap-3 text-xs text-white/60">
+      <span>© 2026 Heave Ventures</span><a href="/" class="hover:text-white">heaveventures.com</a>
     </div>
-  </footer>
+    <p class="mt-3 text-[11px] text-white/45 leading-relaxed">Photos via Pexels by Achor David, Victor Chijioke, David Iloba, Popoola Bolaji, Carmel Nsenga, Mad Knoxx Deluxe, Triple Lens Photography, Naboth Otieno and Ninthgrid.</p>
+  </div>
+</footer>
+<script>
+  // Mobile menu
+  const mb = document.getElementById('menu-btn'), mm = document.getElementById('mobile-menu');
+  mb.addEventListener('click', () => { const o = mm.classList.toggle('hidden') === false; mb.setAttribute('aria-expanded', o); });
+  // Scroll reveal
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  
+  // Expanding service cards (desktop)
+  const wcards = [...document.querySelectorAll('.wcard')];
+  const setActive = c => wcards.forEach(x => x.classList.toggle('active', x === c));
+  wcards.forEach(c => { c.addEventListener('mouseenter', () => setActive(c)); c.addEventListener('focus', () => setActive(c)); c.addEventListener('click', () => setActive(c)); });
 
-  <!-- ══════════════════ SCRIPTS ══════════════════ -->
-  <script>
-    // Mobile menu
-    document.getElementById('menu-btn').addEventListener('click', () => {
-      document.getElementById('mobile-menu').classList.toggle('hidden');
-    });
-    document.querySelectorAll('#mobile-menu a').forEach(a =>
-      a.addEventListener('click', () => document.getElementById('mobile-menu').classList.add('hidden'))
-    );
-
-    // Modal
-    const modal    = document.getElementById('contact-modal');
-    const closeBtn = document.getElementById('modal-close');
-    const backdrop = document.getElementById('modal-backdrop');
-
-    function openModal() {
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.body.style.overflow = 'hidden';
-    }
-    function closeModal() {
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      document.body.style.overflow = '';
-    }
-
-    document.querySelectorAll('[data-modal="contact"]').forEach(el =>
-      el.addEventListener('click', openModal)
-    );
-    closeBtn.addEventListener('click', closeModal);
-    backdrop.addEventListener('click', closeModal);
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
-
-    // Form submission
-    // SETUP: Replace the URL below with your Google Apps Script web app URL
-    // Script code:
-    //   function doPost(e) {
-    //     var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-    //     var data  = JSON.parse(e.postData.contents);
-    //     sheet.appendRow([new Date(), data.name, data.email, data.company, data.interest, data.message]);
-    //     return ContentService.createTextOutput(JSON.stringify({result:'success'}))
-    //       .setMimeType(ContentService.MimeType.JSON);
-    //   }
-    const SHEET_URL = 'YOUR_GOOGLE_APPS_SCRIPT_URL';
-
-    document.getElementById('contact-form').addEventListener('submit', async function(e) {
-      e.preventDefault();
-      const btn   = document.getElementById('form-submit');
-      const label = document.getElementById('btn-label');
-      label.textContent = 'Sending...';
-      btn.disabled = true;
-
-      try {
-        await fetch(SHEET_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(Object.fromEntries(new FormData(e.target)))
-        });
-        document.getElementById('contact-form').style.display = 'none';
-        document.getElementById('form-success').style.display  = 'flex';
-      } catch (err) {
-        label.textContent = 'Send Message';
-        btn.disabled = false;
-        alert('Something went wrong. Please email us at theteam@heaveventures.com');
-      }
-    });
-
-    // Nav shadow on scroll
-    window.addEventListener('scroll', () => {
-      document.getElementById('nav').classList.toggle('shadow-sm', window.scrollY > 10);
-    }, { passive: true });
-
-    // GSAP
-    document.addEventListener('DOMContentLoaded', () => {
-      gsap.registerPlugin(ScrollTrigger);
-
-      gsap.fromTo('.reveal-word',
-        { y: '105%', rotateZ: 1.2, opacity: 0 },
-        { y: '0%', rotateZ: 0, opacity: 1, duration: 1.0, stagger: 0.08, ease: 'power4.out', delay: 0.15 }
-      );
-
-      gsap.utils.toArray('.fade-up').forEach(el => {
-        gsap.fromTo(el,
-          { y: 32, opacity: 0 },
-          {
-            y: 0, opacity: 1, duration: 0.75, ease: 'power3.out',
-            scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' }
-          }
-        );
-      });
-    });
-  </script>
-
+</script>
 </body>
 </html>

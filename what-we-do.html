@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>What we do | Heave Ventures</title>
+<meta name="description" content="Research, advisory, venture studio and investment, with our own technology in every project. How Heave Ventures works with partners and founders." />
+<meta property="og:title" content="What we do | Heave Ventures" />
+<meta property="og:description" content="Research, advisory, venture studio and investment, with our own technology in every project. How Heave Ventures works with partners and founders." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://heaveventures.com/assets/img/hero-farmer.jpg" />
+<link rel="icon" type="image/png" href="/assets/logos/favicon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: { sans: ['"Red Hat Display"', 'system-ui', 'sans-serif'] },
+        colors: {
+          ink: '#1A1A1A', cream: '#FBFBF6',
+          forest: '#064A0A', leaf: '#1F6B1E', teal: '#0E7A6E', sun: '#FFD54F',
+          mint: '#D8ECD2', butter: '#FEF0C4', lilac: '#EBE1FB', violet: '#6D28D9',
+          aqua: '#D5F2EC', blush: '#FDE0DC', brick: '#B5433C', ochre: '#8A6508',
+          peach: '#FFE2CC', rust: '#B85C10'
+        }
+      }
+    }
+  }
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Red Hat Display', system-ui, sans-serif; background: #FBFBF6; color: #1A1A1A; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  /* Signature notched corners: top-right and bottom-left are cut */
+  .notch    { clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px)); }
+  .notch-sm { clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px)); }
+  .notch-xs { clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 7px 100%, 0 calc(100% - 7px)); }
+  .h-display { letter-spacing: -0.035em; line-height: 1.02; font-weight: 400; }
+  .h-section { letter-spacing: -0.03em; line-height: 1.08; font-weight: 400; }
+  .eyebrow { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; }
+  .btn { display: inline-flex; align-items: center; gap: .5rem; padding: .95rem 1.5rem; font-size: 14px; font-weight: 600; transition: filter .2s, transform .2s; }
+  .btn:hover { filter: brightness(.93); }
+  .btn:focus-visible, a:focus-visible, button:focus-visible { outline: 2px solid #1F6B1E; outline-offset: 3px; }
+  .navlink { font-size: 14px; padding: 4px 2px; border-bottom: 1.5px solid transparent; }
+  .navlink:hover, .navlink.active { border-bottom-color: #1F6B1E; }
+  .bullet { width: 8px; height: 10px; border-radius: 0 100% 0 100%; display: inline-block; flex: none; }
+  .grid > *, .flex > * { min-width: 0; }
+  h1, h2, h3, p { overflow-wrap: break-word; }
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+  /* Home: expanding service cards on large screens */
+  @media (min-width: 1024px) {
+    .wcard { flex: 1; transition: flex .5s ease; }
+    .wcard.active { flex: 2.6; }
+    .wcard:not(.active) .wdetail { display: none; }
+    .wcard:not(.active) .wspacer { min-height: 340px; }
+  }
+  [data-hidden="true"] { display: none !important; }
+</style>
+</head>
+<body>
+
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-3">Skip to content</a>
+<header class="sticky top-0 z-40 bg-cream/95 backdrop-blur border-b border-black/5">
+  <div class="max-w-[1180px] mx-auto px-6 h-[62px] flex items-center justify-between">
+    <a href="/" aria-label="Heave Ventures home"><img src="/assets/logos/heave-dark.png" alt="Heave Ventures" class="h-[22px] w-auto" width="392" height="48" /></a>
+    <nav class="hidden md:flex items-center gap-8" aria-label="Main">
+      <a href="what-we-do.html" class="navlink active">What we do</a><a href="research.html" class="navlink ">Research</a><a href="ventures.html" class="navlink ">Ventures</a><a href="about.html" class="navlink ">About</a>
+      <a href="https://hubone.heaveventures.com" target="_blank" rel="noopener" class="navlink">Book Hub One</a>
+      <a href="mailto:theteam@heaveventures.com" class="btn notch-sm bg-sun text-ink !py-2.5 !px-4 !text-[13px]">Work with us</a>
+    </nav>
+    <button id="menu-btn" class="md:hidden p-2" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <div id="mobile-menu" class="hidden md:hidden border-t border-black/10 bg-cream">
+    <nav class="max-w-[1180px] mx-auto px-6 py-3 flex flex-col text-[15px]" aria-label="Mobile">
+      <a href="what-we-do.html" class="py-3 border-b border-black/10">What we do</a><a href="research.html" class="py-3 border-b border-black/10">Research</a><a href="ventures.html" class="py-3 border-b border-black/10">Ventures</a><a href="about.html" class="py-3 border-b border-black/10">About</a>
+      <a href="https://hubone.heaveventures.com" target="_blank" rel="noopener" class="py-3 border-b border-black/10">Book Hub One</a>
+      <a href="mailto:theteam@heaveventures.com" class="btn notch-sm bg-sun text-ink mt-4 justify-center">Work with us</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="bg-cream">
+  <div class="max-w-[1180px] mx-auto px-6 py-14 md:py-20 grid md:grid-cols-2 gap-10 items-center">
+    <div>
+      <h1 class="h-display text-6xl md:text-7xl">What we do</h1>
+      <p class="mt-7 max-w-md text-[15px] leading-relaxed text-black/75">Research tells us where the problem is. Advisory turns it into a program. The studio builds the ventures. Investment carries them forward. Our own technology runs through all four.</p>
+    </div>
+    <div class="notch overflow-hidden aspect-[16/9] md:ml-auto w-full"><img src="/assets/img/team.jpg" alt="Three colleagues reviewing work on a laptop" class="w-full h-full object-cover object-top" fetchpriority="high" /></div>
+  </div>
+</section>
+<div class="bg-white">
+
+<section id="research" class="scroll-mt-20">
+  <div class="max-w-[1180px] mx-auto px-6 py-14 md:py-16 border-t border-black/10 first:border-0 grid md:grid-cols-[1fr_1.35fr] gap-10 md:gap-14 items-start">
+    <div class="notch bg-aqua overflow-hidden reveal">
+      <div class="aspect-[4/3] overflow-hidden"><img src="/assets/img/market-crowd.jpg" alt="A crowded market scene" loading="lazy" class="w-full h-full object-cover" /></div>
+      <div class="p-7">
+        <div class="eyebrow" style="color:#0E7A6E">01</div>
+        <h3 class="mt-1 text-4xl tracking-tight" style="color:#0E7A6E">Research</h3>
+        <div class="mt-5 text-5xl font-semibold tracking-tight">50,000+</div>
+        <p class="mt-1 text-xs text-black/70 max-w-[210px]">startups in our ecosystem database</p>
+      </div>
+    </div>
+    <div class="reveal">
+      <h2 class="h-section text-3xl md:text-4xl">Understand the problem before funding a solution.</h2>
+      <p class="mt-5 text-[15px] leading-relaxed text-black/70">We map markets, users and ecosystems with real data, so programs and investments start from evidence. We publish what we find as open research areas, and we design the monitoring and evaluation that proves what worked.</p>
+      <ul class="mt-8 border-t border-black/10"><li class="flex items-center gap-3 py-3.5 border-b border-black/10 text-[15px]"><span class="bullet" style="background:#0E7A6E"></span>Ecosystem and market mapping</li><li class="flex items-center gap-3 py-3.5 border-b border-black/10 text-[15px]"><span class="bullet" style="background:#0E7A6E"></span>Field and user research</li><li class="flex items-center gap-3 py-3.5 border-b border-black/10 text-[15px]"><span class="bullet" style="background:#0E7A6E"></span>Monitoring and evaluation frameworks</li><li class="flex items-center gap-3 py-3.5 border-b border-black/10 text-[15px]"><span class="bullet" style="background:#0E7A6E"></span>Startup scouting from our database</li></ul>
+      <a href="mailto:theteam@heaveventures.com" class="btn notch-sm bg-sun text-ink mt-8">Work with us</a>
+    </div>
+  </div>
+</section>
+
+<section id="advisory" class="scroll-mt-20">
+  <div class="max-w-[1180px] mx-auto px-6 py-14 md:py-16 border-t border-black/10 first:border-0 grid md:grid-cols-[1fr_1.35fr] gap-10 md:gap-14 items-start">
+    <div class="notch bg-butter overflow-hidden reveal">
+      <div class="aspect-[4/3] overflow-hidden"><img src="/assets/img/cassava.jpg" alt="Founders standing in a cassava field" loading="lazy" class="w-full h-full object-cover" /></div>
+      <div class="p-7">
+        <div class="eyebrow" style="color:#8A6508">02</div>
+        <h3 class="mt-1 text-4xl tracking-tight" style="color:#8A6508">Advisory</h3>
+        <div class="mt-5 text-5xl font-semibold tracking-tight">10,000+</div>
+        <p class="mt-1 text-xs text-black/70 max-w-[210px]">entrepreneurs trained across our programs</p>
+      </div>
+    </div>
+    <div class="reveal">
+      <h2 class="h-section text-3xl md:text-4xl">Programs that lead to real deals and lasting results.</h2>
+      <p class="mt-5 text-[15px] leading-relaxed text-black/70">We design and run innovation programs for corporates, governments and development partners. Partners gain ventures they can lend to, invest in or buy from, and results they can measure and report.</p>
+      <ul class="mt-8 border-t border-black/10"><li class="flex items-center gap-3 py-3.5 border-b border-black/10 text-[15px]"><span class="bullet" style="background:#8A6508"></span>Open innovation strategy</li><li class="flex items-center gap-3 py-3.5 border-b border-black/10 text-[15px]"><span class="bullet" style="background:#8A6508"></span>Program design and management</li><li class="flex items-center gap-3 py-3.5 border-b border-black/10 text-[15px]"><span class="bullet" style="background:#8A6508"></span>Investment readiness training</li><li class="flex items-center gap-3 py-3.5 border-b border-black/10 text-[15px]"><span class="bullet" style="background:#8A6508"></span>Hackathons, demo days and delegations</li><li class="flex items-center gap-3 py-3.5 border-b border-black/10 text-[15px]"><span class="bullet" style="background:#8A6508"></span>Market entry into Nigeria</li></ul>
+      
+    </div>
+  </div>
+</section>
+
+<section id="venture-studio" class="scroll-mt-20">
+  <div class="max-w-[1180px] mx-auto px-6 py-14 md:py-16 border-t border-black/10 first:border-0 grid md:grid-cols-[1fr_1.35fr] gap-10 md:gap-14 items-start">
+    <div class="notch bg-mint overflow-hidden reveal">
+      <div class="aspect-[4/3] overflow-hidden"><img src="/assets/img/coding.jpg" alt="A developer working at a desk with two screens" loading="lazy" class="w-full h-full object-cover" /></div>
+      <div class="p-7">
+        <div class="eyebrow" style="color:#1F6B1E">03</div>
+        <h3 class="mt-1 text-4xl tracking-tight" style="color:#1F6B1E">Venture studio</h3>
+        <div class="mt-5 text-5xl font-semibold tracking-tight">12</div>
+        <p class="mt-1 text-xs text-black/70 max-w-[210px]">startups incubated in 2025 and 2026</p>
+      </div>
+    </div>
+    <div class="reveal">
+      <h2 class="h-section text-3xl md:text-4xl">We incubate founders from idea to first revenue.</h2>
+      <p class="mt-5 text-[15px] leading-relaxed text-black/70">Our studio supports founders at the earliest stage, before most investors get involved. We help with product development, founders' agreements, banking, first customers and the records that make a startup ready for investment.</p>
+      <ul class="mt-8 border-t border-black/10"><li class="flex items-center gap-3 py-3.5 border-b border-black/10 text-[15px]"><span class="bullet" style="background:#1F6B1E"></span>Incubation for early-stage startups</li><li class="flex items-center gap-3 py-3.5 border-b border-black/10 text-[15px]"><span class="bullet" style="background:#1F6B1E"></span>Product and tech build</li><li class="flex items-center gap-3 py-3.5 border-b border-black/10 text-[15px]"><span class="bullet" style="background:#1F6B1E"></span>Legal, finance and governance set-up</li><li class="flex items-center gap-3 py-3.5 border-b border-black/10 text-[15px]"><span class="bullet" style="background:#1F6B1E"></span>First customers and first revenue</li></ul>
+      <div class="mt-8"><div class="eyebrow text-leaf">Our portfolio companies</div><div class="mt-4 flex flex-wrap items-center gap-8"><a href="https://krated.africa" target="_blank" rel="noopener"><img src="/assets/logos/krated-dark.png" alt="Krated" class="h-9 w-auto" /></a><a href="https://cratewings.com" target="_blank" rel="noopener"><img src="/assets/logos/cratewings-dark.png" alt="CrateWings" class="h-9 w-auto" /></a><a href="ventures.html" class="text-sm font-semibold text-leaf underline underline-offset-4">and many more →</a></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="investment" class="scroll-mt-20">
+  <div class="max-w-[1180px] mx-auto px-6 py-14 md:py-16 border-t border-black/10 first:border-0 grid md:grid-cols-[1fr_1.35fr] gap-10 md:gap-14 items-start">
+    <div class="notch bg-lilac overflow-hidden reveal">
+      <div class="aspect-[4/3] overflow-hidden"><img src="/assets/img/market-street.jpg" alt="A street trader with a cart of cassava" loading="lazy" class="w-full h-full object-cover" /></div>
+      <div class="p-7">
+        <div class="eyebrow" style="color:#6D28D9">04</div>
+        <h3 class="mt-1 text-4xl tracking-tight" style="color:#6D28D9">Investment</h3>
+        <div class="mt-5 text-5xl font-semibold tracking-tight">$43K</div>
+        <p class="mt-1 text-xs text-black/70 max-w-[210px]">in grants to founders since 2023</p>
+      </div>
+    </div>
+    <div class="reveal">
+      <h2 class="h-section text-3xl md:text-4xl">Capital that follows proven work.</h2>
+      <p class="mt-5 text-[15px] leading-relaxed text-black/70">We back the founders we know best with seed grants. We also design fund and blended-finance structures with banks and DFIs, so good ventures can reach their next round.</p>
+      <ul class="mt-8 border-t border-black/10"><li class="flex items-center gap-3 py-3.5 border-b border-black/10 text-[15px]"><span class="bullet" style="background:#6D28D9"></span>Seed grants for incubated startups</li><li class="flex items-center gap-3 py-3.5 border-b border-black/10 text-[15px]"><span class="bullet" style="background:#6D28D9"></span>Fund and blended-finance design</li><li class="flex items-center gap-3 py-3.5 border-b border-black/10 text-[15px]"><span class="bullet" style="background:#6D28D9"></span>Investor and lender introductions</li><li class="flex items-center gap-3 py-3.5 border-b border-black/10 text-[15px]"><span class="bullet" style="background:#6D28D9"></span>Deal-ready venture pipelines</li></ul>
+      
+    </div>
+  </div>
+</section>
+</div>
+
+<section class="bg-cream">
+  <div class="max-w-[1180px] mx-auto px-6 py-20 md:py-24">
+    <div class="grid md:grid-cols-2 gap-8 items-end"><h2 class="h-section text-4xl md:text-5xl reveal">Our platforms</h2>
+      <p class="text-sm text-black/70 leading-relaxed max-w-sm reveal">Our team builds software. Every program we run uses tools we built and own, so partners see live data instead of waiting for end-of-year reports.</p></div>
+    <div class="mt-10 grid md:grid-cols-2 gap-4">
+      <a href="https://zimara.org" target="_blank" rel="noopener" class="notch bg-forest text-white p-8 flex flex-col min-h-[280px] reveal">
+        <div class="eyebrow text-sun">Platform · zimara.org</div>
+        <h3 class="mt-5 text-4xl tracking-tight">Zimara</h3>
+        <p class="mt-4 text-sm text-white/80 leading-relaxed max-w-md">Our digital business support platform. Founders follow a structured journey, and we review evidence of real progress before anyone is certified.</p>
+        <div class="mt-auto pt-8 flex flex-wrap gap-2"><span class="notch-xs bg-white text-ink text-[13px] font-medium px-3.5 py-2">Assess</span><span class="notch-xs bg-white text-ink text-[13px] font-medium px-3.5 py-2">Learn</span><span class="notch-xs bg-white text-ink text-[13px] font-medium px-3.5 py-2">Pledge</span><span class="notch-xs bg-white text-ink text-[13px] font-medium px-3.5 py-2">Prove</span><span class="notch-xs bg-white text-ink text-[13px] font-medium px-3.5 py-2">Progress</span></div>
+      </a>
+      <a href="https://myventureos.com" target="_blank" rel="noopener" class="notch bg-lilac p-8 flex flex-col min-h-[280px] reveal">
+        <div class="eyebrow text-violet">Platform · myventureos.com</div>
+        <h3 class="mt-5 text-4xl tracking-tight">VentureOS</h3>
+        <p class="mt-4 text-sm text-black/75 leading-relaxed max-w-md">A five-day sprint that takes founders from an idea through customer discovery, market analysis and team building to a pitch deck, with review from our mentor network.</p>
+        <div class="mt-auto pt-8 grid grid-cols-5 gap-1.5"><span class="h-2 bg-violet"></span><span class="h-2 bg-violet"></span><span class="h-2 bg-[#9B6FEA]"></span><span class="h-2 bg-[#C9B4F5]"></span><span class="h-2 bg-white"></span></div>
+      </a>
+      <div class="notch bg-butter p-8 min-h-[220px] reveal">
+        <div class="eyebrow text-ochre">Our approach</div>
+        <h3 class="mt-4 text-3xl tracking-tight">How we use AI</h3>
+        <p class="mt-4 text-sm text-black/75 leading-relaxed max-w-md">We use AI across our research, programs and portfolio support. This lets a lean team work quickly and base decisions on data.</p>
+      </div>
+      <div class="notch bg-aqua p-8 min-h-[220px] reveal">
+        <div class="eyebrow text-teal">Space · Yaba, Lagos</div>
+        <h3 class="mt-4 text-3xl tracking-tight">Hub One</h3>
+        <p class="mt-4 text-sm text-black/75 leading-relaxed max-w-md">The innovation hub we manage in Yaba, where founders work, meet investors and join our programs and community meetups. Any SME, MSME or startup can also use our back office.</p>
+        <div class="mt-6 flex flex-wrap items-center gap-5"><a href="https://hubone.heaveventures.com" target="_blank" rel="noopener" class="btn notch-sm bg-leaf text-white !py-2.5 !text-[13px]">Book a space →</a><a href="ventures.html#hub-one" class="text-sm font-semibold text-teal underline underline-offset-4">Get back office support →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-white">
+  <div class="max-w-[1180px] mx-auto px-6 py-20 md:py-24">
+    <h2 class="h-section text-4xl md:text-5xl reveal">How we run a project</h2>
+    <ol class="mt-14 grid sm:grid-cols-2 md:grid-cols-5 gap-x-6 gap-y-10">
+      <li class="reveal"><div class="flex items-center"><span class="notch-sm w-10 h-10 grid place-items-center text-sm font-semibold" style="background:#A8DAC8">1</span><span class="hidden md:block flex-1 h-[3px]" style="background:#A8DAC8"></span></div>
+        <h3 class="mt-7 text-xl">Diagnose</h3><p class="mt-2 text-sm text-black/65 leading-relaxed max-w-[210px]">Study the problem with data before anyone proposes a fix.</p></li>
+      <li class="reveal"><div class="flex items-center"><span class="notch-sm w-10 h-10 grid place-items-center text-sm font-semibold" style="background:#FFD54F">2</span><span class="hidden md:block flex-1 h-[3px]" style="background:#FFD54F"></span></div>
+        <h3 class="mt-7 text-xl">Design</h3><p class="mt-2 text-sm text-black/65 leading-relaxed max-w-[210px]">Shape the program, venture or fund around what we found.</p></li>
+      <li class="reveal"><div class="flex items-center"><span class="notch-sm w-10 h-10 grid place-items-center text-sm font-semibold" style="background:#F8B4B0">3</span><span class="hidden md:block flex-1 h-[3px]" style="background:#F8B4B0"></span></div>
+        <h3 class="mt-7 text-xl">Build</h3><p class="mt-2 text-sm text-black/65 leading-relaxed max-w-[210px]">Recruit founders, build the product and set up the technology.</p></li>
+      <li class="reveal"><div class="flex items-center"><span class="notch-sm w-10 h-10 grid place-items-center text-sm font-semibold" style="background:#C9B4F5">4</span><span class="hidden md:block flex-1 h-[3px]" style="background:#C9B4F5"></span></div>
+        <h3 class="mt-7 text-xl">Run</h3><p class="mt-2 text-sm text-black/65 leading-relaxed max-w-[210px]">Operate it day to day, measuring results from week one.</p></li>
+      <li class="reveal"><div class="flex items-center"><span class="notch-sm w-10 h-10 grid place-items-center text-sm font-semibold" style="background:#7DBE86">5</span><span class="hidden md:block flex-1 h-[3px]" style="background:#7DBE86"></span></div>
+        <h3 class="mt-7 text-xl">Transfer</h3><p class="mt-2 text-sm text-black/65 leading-relaxed max-w-[210px]">Hand over a working system your team can run without us.</p></li></ol>
+  </div>
+</section>
+
+<section class="bg-forest text-white">
+  <div class="max-w-[1180px] mx-auto px-6 py-20 md:py-24 reveal">
+    <h2 class="h-section text-4xl md:text-5xl">Talk to us about a program</h2>
+    <p class="mt-5 max-w-md text-white/75 leading-relaxed">Tell us the problem, the people you want to reach and the change you want to see.</p>
+    <div class="mt-9 flex flex-wrap gap-3">
+      <a href="mailto:theteam@heaveventures.com" class="btn notch-sm bg-sun text-ink">Start a conversation <span aria-hidden="true">→</span></a>
+      <a href="tel:+2349022618668" class="btn notch-sm bg-white text-forest">+234 902 261 8668</a>
+    </div>
+    <p class="mt-8 text-sm text-white/65">theteam@heaveventures.com · Hub One, Yaba, Lagos</p>
+  </div>
+</section>
+
+</main>
+<footer class="bg-[#1A1A1A] text-white">
+  <div class="max-w-[1180px] mx-auto px-6 pt-14 pb-8">
+    <div class="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr_1.2fr]">
+      <div>
+        <img src="/assets/logos/heave-white.png" alt="Heave Ventures" class="h-[22px] w-auto" width="392" height="48" />
+        <p class="mt-5 text-sm text-white/65 leading-relaxed max-w-[260px]">Impact innovation firm for emerging markets. Research, advisory, venture building and investment.</p>
+      </div>
+      <div>
+        <h3 class="eyebrow text-sun">Pages</h3>
+        <ul class="mt-5 space-y-3 text-sm text-white/80">
+          <li><a class="hover:text-white" href="what-we-do.html">What we do</a></li>
+          <li><a class="hover:text-white" href="research.html">Research</a></li>
+          <li><a class="hover:text-white" href="ventures.html">Ventures</a></li>
+          <li><a class="hover:text-white" href="about.html">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="eyebrow text-sun">Portfolio</h3>
+        <ul class="mt-5 space-y-3 text-sm text-white/80">
+          <li><a href="https://krated.africa" target="_blank" rel="noopener" aria-label="Krated"><img src="/assets/logos/krated-white.png" alt="Krated" class="h-[26px] w-auto" /></a></li>
+          <li><a href="https://cratewings.com" target="_blank" rel="noopener" aria-label="CrateWings"><img src="/assets/logos/cratewings-white.png" alt="CrateWings" class="h-[26px] w-auto" /></a></li>
+          <li><a class="hover:text-white" href="ventures.html">And many more</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="eyebrow text-sun">Platforms</h3>
+        <ul class="mt-5 space-y-3 text-sm text-white/80">
+          <li><a class="hover:text-white" href="https://zimara.org" target="_blank" rel="noopener">Zimara</a></li>
+          <li><a class="hover:text-white" href="https://myventureos.com" target="_blank" rel="noopener">VentureOS</a></li>
+          <li><a class="hover:text-white" href="https://hubone.heaveventures.com" target="_blank" rel="noopener">Hub One</a></li>
+          <li><a class="hover:text-white" href="ventures.html#hub-one">Back office</a></li>
+          <li><a class="hover:text-white" href="https://anin.heaveventures.com" target="_blank" rel="noopener">Africa Nordic Network</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="eyebrow text-sun">Contact</h3>
+        <ul class="mt-5 space-y-3 text-sm text-white/80">
+          <li><a class="hover:text-white break-all" href="mailto:theteam@heaveventures.com">theteam@heaveventures.com</a></li>
+          <li><a class="hover:text-white" href="tel:+2349022618668">+234 902 261 8668</a></li>
+          <li>Hub One, Yaba, Lagos</li>
+        </ul>
+      </div>
+    </div>
+    <div class="mt-12 pt-6 border-t border-white/10 flex flex-wrap justify-between gap-3 text-xs text-white/60">
+      <span>© 2026 Heave Ventures</span><a href="/" class="hover:text-white">heaveventures.com</a>
+    </div>
+    <p class="mt-3 text-[11px] text-white/45 leading-relaxed">Photos via Pexels by Achor David, Victor Chijioke, David Iloba, Popoola Bolaji, Carmel Nsenga, Mad Knoxx Deluxe, Triple Lens Photography, Naboth Otieno and Ninthgrid.</p>
+  </div>
+</footer>
+<script>
+  // Mobile menu
+  const mb = document.getElementById('menu-btn'), mm = document.getElementById('mobile-menu');
+  mb.addEventListener('click', () => { const o = mm.classList.toggle('hidden') === false; mb.setAttribute('aria-expanded', o); });
+  // Scroll reveal
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  
+</script>
+</body>
+</html>
